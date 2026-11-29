@@ -5607,6 +5607,128 @@ k['note'] = _nb(k['note']).replace(_a, "4 trimestres de chômage validés sans c
 m['estimates'].append({"source": LPRS_S, "year": 2026, "value": "« " + CIT_LPR + " »", "low_md": None, "high_md": None, "url": LPRS})
 assert (k['central'], k['low'], k['high']) == _k0
 
+# --- review 69 : revue du 29/11 (29/11/2026) ; registre S300, S432 (mis à jour), S438 et suivants
+D['asof'] = '29 novembre 2026'
+# (1) Le Pen, programme Outre-mer (conférence de presse du RN, 27/11/2026 ; Outremers360, franceinfo, LCP, Le Monde) :
+#     - octroi de mer : contenu publié (ne viser que les produits concurrents de la production locale, recettes des collectivités compensées « à
+#       l'euro près », 1,8 Md€ selon le camp) ; aucun chiffrage indépendant : chiffre du camp ±50 % inchangé, note et proposition mises à jour ;
+#     - loi-programme sur 12 ans, effort de l'État « relevé de 10 %, soit près de 3 milliards d'euros supplémentaires d'ici 2032 » (J. Bardella) :
+#       dépense chiffrée par le camp (≥ 1 Md€) : fiche nouvelle. Objectif en niveau à fin de mandat : 70 % en 2030 (règle des objectifs), dépense
+#       sans chiffrage indépendant : chiffre du camp ±50 % (0,7 × 3 = 2,1 ; 1,05 à 3,15). Recoupement : 10 % de l'effort de l'État pour les
+#       outre-mer, environ 28 Md€ dans le PLF 2027 (document de politique transversale « Outre-mer »), ≈ 2,8 Md€ : même ordre de grandeur que le
+#       chiffre du camp, lu comme un niveau annuel atteint en 2032 (LCP : « près de trois milliards d'euros sur le quinquennat »). Verdict : loi de
+#       programmation et lois de finances, faisable (financement non précisé dans la mesure) ; aucune autre fiche d'un candidat ne porte un
+#       montant pour les outre-mer ;
+#     - aller-retour annuel vers l'Hexagone à un « prix de continuité », défiscalisation « des lois Pons à la loi Girardin », commande publique
+#       réservée aux entreprises locales, ministère d'État des Outre-mer et du domaine maritime, base interarmées à Nouméa : coûts non publiés,
+#       listés non comptés.
+OM_S = "Outremers360, « Présidentielle 2027 : Marine Le Pen présente son projet pour les Outre-mer » (27/11/2026)"
+OM_U = 'https://outremers360.com/bassin-atlantique-appli/presidentielle-2027-marine-le-pen-presente-son-projet-pour-les-outre-mer-structure-autour-de-la-vie-chere-de-la-securite-et-de-la-souverainete-maritime'
+OM_FI = 'https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html'
+OM_LCP = 'https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux'
+CIT_OCT = ("Nous réformerons d'abord l'octroi de mer […] pour qu'il ne vise que les produits concurrents de la production locale, en compensant à l'euro "
+           "près les recettes des collectivités, pour un montant estimé à 1,8 milliard d'euros")
+CIT_OMP = "L'effort de l'État en faveur des Outre-mer y sera relevé de 10 %, soit près de 3 milliards d'euros supplémentaires d'ici 2032"
+m = M('le-pen', 'octroi-de-mer'); k = m['claude']; _k0 = (k['central'], k['low'], k['high'])
+assert m['proposal'] == "Réformer l'octroi de mer (taxe sur les importations dans les outre-mer).", m['proposal']
+m['proposal'] = ("Réformer l'octroi de mer (taxe sur les importations dans les outre-mer) pour qu'il ne vise que les produits concurrents de la "
+                 "production locale, recettes des collectivités compensées « à l'euro près » (27/11/2026).")
+_a = "Contenu de la réforme non publié ; "; assert _nb(k['note']).count(_a) == 1
+k['note'] = _nb(k['note']).replace(_a, ("Contenu publié le 27/11/2026 (conférence de presse du RN, J. Bardella) : octroi de mer limité aux produits concurrents de la "
+                                       "production locale (« ne vise plus les produits français et européens », selon franceinfo), 1,8 Md€ selon le camp, sans "
+                                       "chiffrage indépendant ; "))
+_a = "contenu de la réforme et part payée par les entreprises non publiés"; assert _nb(k['note']).count(_a) == 1
+k['note'] = _nb(k['note']).replace(_a, "part payée par les entreprises non publiée")
+m['estimates'].append({"source": OM_S, "year": 2026, "value": "« " + CIT_OCT + " » (J. Bardella)", "low_md": -1.8, "high_md": -1.8, "url": OM_U})
+assert (k['central'], k['low'], k['high']) == _k0
+ADD('le-pen', {'id': 'outre-mer', 'theme': 'depense', 'title': "Outre-mer : effort de l'État +10 % d'ici 2032",
+  'proposal': ("Loi-programme pour l'Outre-mer sur 12 ans, votée dans les premiers mois du mandat : effort de l'État relevé de 10 %, « près de 3 milliards "
+               "d'euros supplémentaires d'ici 2032 » (27/11/2026)."),
+  'claimed': "Près de 3 Md€ de plus par an d'ici 2032 (J. Bardella, 27/11/2026)", 'claimed_md': -3,
+  'estimates': [{"source": OM_S, "year": 2026, "value": "« " + CIT_OMP + " » (J. Bardella)", "low_md": -3, "high_md": -3, "url": OM_U},
+                {"source": "LCP, « Ce que promet Marine Le Pen aux outre-mer pour 2027 » (27/11/2026)", "year": 2026, "value": "« près de trois milliards d'euros sur le quinquennat »", "low_md": None, "high_md": None, "url": OM_LCP},
+                {"source": "franceinfo, « Marine Le Pen promet une \"grande loi-programme\" pour l'Outre-mer » (27/11/2026)", "year": 2026, "value": "Titre : « Marine Le Pen promet une \"grande loi-programme\" pour l'Outre-mer »", "low_md": None, "high_md": None, "url": OM_FI}],
+  'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': "Loi de programmation et lois de finances ; financement non précisé dans la mesure.",
+  'claude': {'id': 'outre-mer', 'central': -2.1, 'low': -3.15, 'high': -1.05, 'method': 'camp',
+    'formula': ("Seul chiffrage : près de 3 Md€ de plus par an en 2032 (camp) ; objectif à fin de mandat : 70 % en 2030 → 0,7 × 3 = 2,1 ; fourchette ±50 % "
+                "(1,05 à 3,15)"),
+    'inputs': [{"label": "Proposition (27/11/2026)", "value": "« " + CIT_OMP + " »", "source": OM_S, "url": OM_U},
+               {"label": "Effort de l'État pour les outre-mer en 2027", "value": "« L'effort global de l'État pour les territoires ultra-marins incluant ces dépenses fiscales est donc de 25,95 Md€ d'AE et de 28,11 Md€ de CP. »",
+                "source": "Document de politique transversale « Outre-mer », annexe au projet de loi de finances pour 2027", "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1129675/file/4-DPT%202027%20-%20Outre-Mer.pdf"}],
+    'note': ("Ventilation de la loi-programme annoncée « prochainement ». Le chiffre du camp est lu comme un niveau annuel atteint en 2032 : 10 % de "
+             "l'effort de l'État pour les outre-mer (28,1 Md€ de crédits de paiement en 2027, dépenses fiscales comprises) font environ 2,8 Md€. Mesures du même "
+             "programme sans coût publié (continuité territoriale, défiscalisation, ministère d'État, base de Nouméa) listées non comptées.")}})
+MISS_ADD('le-pen', "programme Outre-mer (27/11/2026) : aller-retour annuel vers l'Hexagone à un « prix de continuité », retour de dispositifs de "
+         "défiscalisation « des lois Pons à la loi Girardin », commande publique réservée aux entreprises locales, ministère d'État des Outre-mer et du "
+         "domaine maritime, base interarmées renforcée à Nouméa (coûts non publiés)")
+# (2) Lisnard, « C à vous » (France 5, 26/11/2026 ; compte rendu du parti du 27/11) : « l'équivalent d'un point de PIB par an » consacré à la
+#     transition vers la capitalisation, part de capitalisation de 25 à 30 % « à terme » ; ventilation des 400 000 postes et plan retraites
+#     toujours annoncés sans date (S161, S312). Règle de la capitalisation (Le Pen comptée : montant et date publiés ; Lisnard, Retailleau,
+#     Zemmour : non comptée faute de paramètre) : montant désormais publié, calendrier toujours non publié (« création progressive ») : non
+#     comptée, note précisée.
+LIS_CAV = 'https://www.unenouvelleenergie.fr/je-suis-pour-un-etat-fort-la-ou-il-est-necessaire/'
+k = M('lisnard', 'retraites')['claude']; _k0 = (k['central'], k['low'], k['high'])
+_a = "détail annoncé « en décembre ou en janvier ») : non comptée"; assert _nb(k['note']).count(_a) == 1
+k['note'] = _nb(k['note']).replace(_a, ("détail annoncé « en décembre ou en janvier » ; France 5, 26/11/2026, compte rendu du parti : « l'équivalent d'un point "
+                                       "de PIB par an » consacré à cette transition, part de capitalisation de 25 à 30 % « à terme » : montant publié, début et "
+                                       "calendrier non publiés) : non comptée"))
+M('lisnard', 'retraites')['estimates'].append({"source": "Nouvelle Énergie, compte rendu de « C à vous » (France 5, 26/11/2026), 27/11/2026", "year": 2026,
+    "value": "« En consacrant l'équivalent d'un point de PIB par an à cette transition, il souhaite parvenir, à terme, à une part de capitalisation comprise entre 25 et 30 % »",
+    "low_md": None, "high_md": None, "url": LIS_CAV})
+assert (k['central'], k['low'], k['high']) == _k0
+# (3) Attal, catalogue du site de campagne : 173 pages de mesures le 29/11 (154 le 27/11) ; 19 pages mises en ligne le 27/11 au soir, chacune
+#     datée de son annonce d'origine (30/04 au 10/10/2026) ; aucun montant d'au moins 1 Md€ : aucune fiche ; règle S428 : coûts non publiés
+#     listés non comptés ; Vie quotidienne : life.py.
+MISS('attal', "(400 M€ du Plan eau, 200 M€ du Fonds vert), sans dépense nouvelle publiée",
+     "(400 M€ du Plan eau, 200 M€ du Fonds vert), sans dépense nouvelle publiée ; pages ajoutées le 27/11/2026 au soir (relues le 29/11) : 200 000 "
+     "professionnels de la petite enfance formés d'ici 2030, leasing de voitures électriques pour les travailleurs de première ligne, renforts de police "
+     "et de gendarmerie dans les zones de grands passages des gens du voyage l'été (coûts et effectifs non publiés)")
+# (4) Retailleau, entretien à l'AFP sur l'enseignement supérieur (27/11/2026) : droits d'inscription à 1 000 € en licence et 2 500 € en master,
+#     pour tous les étudiants ; exonération des boursiers non précisée ; étudiants étrangers ramenés à 200 000 ; barème des bourses « revu » pour
+#     les classes moyennes. Recette à paramètre publié sur base officielle : fiche nouvelle (règle commune). Base SIES 2025-2026 (Note Flash
+#     n° 11), hors étudiants hors UE déjà dans la fiche « etudiants_etrangers » ; part qui paie calée sur les droits encaissés en 2025 (Assises du
+#     financement des universités : 423 M€, dont 43 % payés par les étudiants nationaux), ce qui tient compte des boursiers, pupilles, apprentis
+#     et exonérations d'établissement ; valeur centrale : droit en vigueur pour les boursiers (exonérés), que la mesure ne modifie pas ; bornes :
+#     sans les doctorants dans le calage (basse), boursiers non exonérés (haute). Universités : ODAC (Insee), dans le solde public ; recette
+#     brute, usage non publié. Verdict : arrêté ministériel, faisable ; exonération non précisée : obstacle (droits « modiques », Conseil
+#     constitutionnel 2019 ; Conseil d'État 2020). Aucune autre fiche ne relève les droits de tous les étudiants.
+RD_AFP = 'https://www.boursorama.com/actualite-economique/actualites-amp/suppression-de-parcoursup-durcissement-de-la-selection-retailleau-devoile-son-programme-pour-l-enseignement-superieur-db9102b9ac542a65920a7bb268eb024f'
+RD_AFP_S = "AFP, entretien de B. Retailleau sur l'enseignement supérieur (dépêche reprise par Boursorama, 27/11/2026)"
+CIT_RD = ("Dans son projet de réforme de l'éducation supérieure, il entend fixer à 1.000 euros les inscriptions en licence et 2.500 en master: \"Il faut "
+          "qu'il y ait un prix. S'il n'y en a pas, ça n'a pas de valeur dans la tête des gens\", explique-t-il.")
+ADD('retailleau', {'id': 'droits_universite', 'theme': 'social', 'title': "Droits d'inscription : 1 000 € en licence, 2 500 € en master",
+  'proposal': ("Fixer les droits d'inscription à l'université à 1 000 € par an en licence et 2 500 € en master (178 € et 255 € en 2026-2027), barème des "
+               "bourses revu pour les classes moyennes ; exonération des boursiers non précisée (27/11/2026)."),
+  'claimed': 'Non chiffré', 'claimed_md': None,
+  'estimates': [{"source": RD_AFP_S, "year": 2026, "value": "« " + CIT_RD + " »", "low_md": None, "high_md": None, "url": RD_AFP}],
+  'consensus': 'isolé', 'verdict': 'faisable',
+  'obstacle': ("Par arrêté (droits fixés par l'arrêté du 19 avril 2019) ; exonération des boursiers non précisée (paramètre non publié) : les droits "
+               "doivent rester « modiques » (Conseil constitutionnel, 2019), au regard des exonérations et des aides (Conseil d'État, 2020)."),
+  'claude': {'id': 'droits_universite', 'central': 1.19, 'low': 1.05, 'high': 2.08, 'method': 'ascendant',
+    'formula': ("Inscrits 2025-2026 hors étudiants hors UE déjà comptés (fiche des droits différenciés) : licence 997 100 − 57 800 = 939 300, master "
+                "621 900 − 51 400 = 570 500 ; hausse : 822 € en licence, 2 245 € en master ; part qui paie, calée sur les droits encaissés en 2025 "
+                "(43 % × 423 M€ = 181,9 M€, contre 312,7 M€ si tous payaient) : 0,582 → 0,582 × (939 300 × 822 + 570 500 × 2 245) ≈ 1,19 Md€ ; "
+                "borne basse 1,05 (doctorants retirés du calage) ; borne haute 2,08 (boursiers non exonérés : 37 % à l'université, 43 % en IUT)"),
+    'inputs': [{"label": "Proposition (27/11/2026)", "value": "« " + CIT_RD + " »", "source": RD_AFP_S, "url": RD_AFP},
+               {"label": "Droits en vigueur 2026-2027", "value": "« Licence […] 178 € » ; « Master […] 255 € » ; « Si vous êtes boursier du gouvernement français ou pupille de la nation, vous êtes exonérés des droits d'inscription. »",
+                "source": "Service-public.gouv.fr, fiche F2865", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2865"},
+               {"label": "Inscrits à l'université en 2025-2026", "value": "Cursus licence 997 100 (IUT 148 600 compris), cursus master 621 900 (champ strict)",
+                "source": "SIES, Note Flash n° 11 (juin 2026)", "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-06/NF_2026_les%20effectifs%20universitaires%20en%202025-2026.pdf"},
+               {"label": "Droits encaissés par les universités", "value": "« les frais d'inscription ont rapporté 423 M€ en 2025 […] à 43 % de ceux payés par des étudiants nationaux »",
+                "source": "Assises du financement des universités, rapport (25/06/2026), p. 88-89", "url": "https://www.vie-publique.fr/files/rapport/pdf/303847.pdf"},
+               {"label": "Boursiers sur critères sociaux", "value": "37 % à l'université hors IUT, 43 % en IUT (2025-2026)",
+                "source": "SIES, Note Flash n° 23 (octobre 2026)", "url": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-09/2026-09_NF_SIES_23_Boursiers%202025-2026.pdf"}],
+    'note': ("Effectifs de 2025-2026 gardés ; non comptés : étudiants qui renonceraient, révision du barème des bourses (aucun paramètre publié), baisse à "
+             "200 000 étudiants étrangers, usage de la recette par les universités (le solde n'est amélioré que si elle n'est pas dépensée), "
+             "établissements hors du champ strict (environ 5 % d'inscrits de plus). Repère : les Assises du financement des universités proposent 900 € "
+             "en licence et 1 300 € en master, « autour de 1,5 milliard d'euros nets », sans détail du calcul publié.")}})
+# (5) Mélenchon : réponse de son équipe à Terra Nova (site de campagne, 26/11/2026) : gratuité universelle des premières quantités d'énergie
+#     (programme du 6/11, chapitre « planification écologique » 3 : « la gratuité des premières quantités indispensables à une vie digne ») et
+#     « service public de la rénovation énergétique » (« notre nouvelle proposition ») : quantités et moyens non publiés, listés non comptés.
+#     Kérosène : Terra Nova cite la dépense fiscale officielle (3,6 Md€) : à recouper sur le document officiel avant tout chiffrage (registre).
+MISS_ADD('melenchon', "gratuité des premières quantités d'énergie « indispensables à une vie digne » (programme du 6/11/2026, redite le 26/11 : quantités "
+         "non publiées), service public de la rénovation énergétique (26/11/2026 : moyens non publiés)")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
