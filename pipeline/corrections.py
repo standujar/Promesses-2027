@@ -5729,6 +5729,21 @@ ADD('retailleau', {'id': 'droits_universite', 'theme': 'social', 'title': "Droit
 MISS_ADD('melenchon', "gratuité des premières quantités d'énergie « indispensables à une vie digne » (programme du 6/11/2026, redite le 26/11 : quantités "
          "non publiées), service public de la rénovation énergétique (26/11/2026 : moyens non publiés)")
 
+# --- review 70 : suite de la veille (30/11/2026) ; registre S432 (mis à jour), S443 (résolu)
+D['asof'] = '30 novembre 2026'
+# Glucksmann, « Route nationale » (TF1, 20 h du 29/11/2026 ; transcription publiée par TF1 Info, sans nom des locuteurs) : saisie des avoirs
+#  publics russes gelés pour l'aide à l'Ukraine redite (« 210 milliards d'euros ») : source et date ajoutées, fiche non chiffrable inchangée (le
+#  rendement d'une saisie ne finance pas une dépense dont le montant n'est pas publié). Taxe sur les « méga-héritages » pour baisser la CSG
+#  redite : déjà affichée. Marges du lait et irrigation : propos que la transcription n'attribue à personne, au milieu d'un échange avec un
+#  éleveur ; règle d'attribution non remplie (citation directe du candidat requise) : non affichés.
+TF1G = 'https://www.tf1info.fr/politique/videos/video-presidentielle-2027-route-nationale-avec-raphael-glucksmann-2188-2478883.html'
+m = M('glucksmann', 'ukraine')
+assert m['proposal'].endswith("(proposée de nouveau en octobre 2026)."), m['proposal']
+m['proposal'] = m['proposal'].replace("(proposée de nouveau en octobre 2026).", "(proposée de nouveau en octobre 2026, redite le 29/11/2026 : « 210 milliards d'euros » d'avoirs gelés).")
+m['estimates'].append({"source": "TF1 Info, « Route nationale » avec R. Glucksmann (vidéo et transcription, 29/11/2026)", "year": 2026,
+    "value": "« Ce que je propose, c'est pas aux Français de payer plus. Il y a 210 milliards d'euros d'avoir public russe qui sont actuellement gelés dans nos banques. Pourquoi nous ne les saisissons pas pour les affecter à l'aide à l'Ukraine ? »",
+    "low_md": None, "high_md": None, "url": TF1G})
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
