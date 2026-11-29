@@ -683,7 +683,7 @@ def _cur(cid, th):
     o = OVR.get((cid, th))
     if o and 'proposals' in o: return [dict(p) for p in o['proposals']]
     ps = None
-    for f in ('life-a.json', 'life-b.json', 'life-eco.json'):
+    for f in ('life-a.json', 'life-b.json', 'life-eco.json', 'life-social.json'):
         for t in J(f)['life'].get(cid, []):
             if t['theme'] == th: ps = [norm_prop(p) for p in t.get('proposals', []) if (p['text'] if isinstance(p, dict) else p).strip()]
     assert ps is not None, (cid, th); return ps
@@ -2119,6 +2119,23 @@ def niveau(ev, ou):
 # de Philippe le 20/11, précédent de sa page « Logement ») ; à égalité, l'ordre de la source. Hors affichage : registre S331.
 OFFICIEL['le-pen'] += ('marinelepen.com',)  # site de campagne de la candidate
 MEDIAS += ('la-croix.com',)
+
+# --- review 69 : revue du 29/11 (29/11/2026) ; registre S331 (suite)
+# Attal : 19 pages de mesures mises en ligne le 27/11 au soir (173 au catalogue), datées de leur annonce d'origine ; règle du catalogue (S428) :
+#  une proposition nouvelle après les précises de 2026 déjà affichées, 5 au plus. Solidarités : « Former 200 000 professionnels de la petite
+#  enfance d'ici 2030 » (page « Travail et salaires », 29/09 ; précise : nombre et échéance) remplace l'intention « solidarité à la source »
+#  (S331, hors affichage). Thèmes pleins de précises de 2026 (sécurité, école, environnement, libertés, économie, rayonnement) : rien n'entre
+#  (épreuves terminales au bac, renforts dans les zones de grands passages, Conseil supérieur de la magistrature, marchés publics européens,
+#  leasing pour les travailleurs de première ligne, salons du chiot) ; santé : l'intention sur l'infertilité (10/10) passe après les trois
+#  intentions affichées (S106).
+_ps = _cur('attal', 'social'); assert [p['verifiable'] for p in _ps] == [True, True, True, True, False] and _ps[4]['text'].startswith("« Solidarité à la source »"), [p['text'] for p in _ps]
+_put('attal', 'social', _ps[:4] + [_p("Former 200 000 professionnels de la petite enfance d'ici 2030 pour ouvrir de nouvelles places d'accueil")])
+_so('attal', 'social', add=[_s("attalpresident.fr, former 200 000 professionnels de la petite enfance (29/09)", ATP + 'former-200000-professionnels-petite-enfance')])
+# Lisnard : « Plus faible salaire à temps plein supérieur d'au moins 500 € au revenu d'assistance » était déjà affiché en « économie » (même
+#  proposition, S117 : un seul thème ; celui où elle était affichée est gardé) : retirée de « Solidarités » ; place libre : l'intention
+#  « allocation sociale unique » (meeting de Saint-Raphaël, 3/07 ; pourcentage non publié), la plus récente des deux intentions (S331).
+_ps = _cur('lisnard', 'social'); assert _ps[1]['text'].startswith('Plus faible salaire à temps plein') and len(_ps) == 5, [p['text'] for p in _ps]
+_put('lisnard', 'social', _ps[:1] + _ps[2:] + [_p("Allocation sociale unique regroupant les aides sociales, plafonnée à un pourcentage du SMIC", False)])
 
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
