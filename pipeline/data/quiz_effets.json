@@ -7167,42 +7167,20 @@
 ]
 },
 "retailleau.ecole.5": {
-"constat": "Incidents graves signalés en collège et lycée : 14 pour 1 000 élèves en 2024-2025, 16 l'année précédente (DEPP).",
-"constat_s": [
-0
-],
-"pour": "Écarter un élève très perturbateur protège les cours et les apprentissages de ses camarades.",
-"preuve_pour": "faible",
-"contre": "Des établissements ouverts en 2010 pour les élèves exclus à répétition ont eu des résultats mitigés.",
-"preuve_contre": "faible",
+"constat": "En 2025, les droits d’inscription ont rapporté 423 M€, environ 3 % des recettes des universités (Assises).",
+"constat_s": [0],
+"pour": "Les universités disposent d'une recette propre, qu'elles peuvent consacrer à la formation.",
+"preuve_pour": "pas d'étude",
+"contre": "Les étudiants aux revenus juste au-dessus du seuil d’exonération doivent financer la hausse.",
+"preuve_contre": "pas d'étude",
 "cas_pour": [],
-"cas_contre": [
-{
-"t": "Sur 120 élèves passés en 2010-2011 par ces établissements pour élèves exclus à répétition, un quart était sans solution en janvier 2012 ; résultats « mitigés », dispositif abandonné (inspections générales, France, 2012).",
-"s": [
-2,
-1
-]
-}
-],
-"etudes": "Pas d'évaluation des internats disciplinaires ; l'essai français de 2010, aux résultats mitigés, a été arrêté. Des évaluations à l'étranger, dans des contextes différents, trouvent qu'un élève perturbateur pèse durablement sur ses camarades.",
-"src": [
-{
-"l": "DEPP, Note d'information n° 26.03, Les signalements d'incidents graves en 2024-2025 (enquête Sivis)",
+"cas_contre": [],
+"etudes": "Pas d’évaluation française d’une hausse générale comparable ; les Assises recommandent un barème progressif.",
+"src": [{
+"l": "Assises du financement des universités, rapport de juin 2026, p. 88-89",
 "a": 2026,
-"u": "https://www.education.gouv.fr/sites/default/files/document/Note%20d%26%23039%3BInformation%20n%C2%B0%2026-03-479480.pdf"
-},
-{
-"l": "Ministère de l'Éducation nationale, réponse à la question écrite n° 85814 (rapport des inspections générales de juin 2012 sur les établissements de réinsertion scolaire)",
-"a": 2016,
-"u": "https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE85814.pdf"
-},
-{
-"l": "Inspections générales (IGEN-IGAENR), Rapport annuel 2012, « Les établissements de réinsertion scolaire : bilan et perspectives » (p. 41-47)",
-"a": 2012,
-"u": "https://www.vie-publique.fr/files/rapport/pdf/144000010.pdf"
-}
-]
+"u": "https://www.vie-publique.fr/files/rapport/pdf/303847.pdf"
+}]
 },
 "lisnard.ecole.1": {
 "constat": "Élèves du second degré dans le privé sous contrat : 21,2 % en 2025, contre 19,6 % en 2000 (DEPP).",
