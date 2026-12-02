@@ -5788,6 +5788,9 @@ C['philippe']['sim']['droits_inscription']['note'] = "« Appliquer vraiment » l
 C['retailleau']['sim']['droits_inscription'] = {'cond': 'hors', 'licence': 13000 - 178, 'master': 13000 - 255,
     'note': "Droits de 11 000 à 13 000 € par an selon la filière, sauf exonérations ciblées"}
 
+# --- review 72 : renouvellement des vagues Ifop et OpinionWay (02/12/2026) ; registre S438
+D['asof'] = '2 décembre 2026'
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
