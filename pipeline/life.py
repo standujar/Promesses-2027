@@ -2137,6 +2137,15 @@ _so('attal', 'social', add=[_s("attalpresident.fr, former 200 000 professionnels
 _ps = _cur('lisnard', 'social'); assert _ps[1]['text'].startswith('Plus faible salaire à temps plein') and len(_ps) == 5, [p['text'] for p in _ps]
 _put('lisnard', 'social', _ps[:1] + _ps[2:] + [_p("Allocation sociale unique regroupant les aides sociales, plafonnée à un pourcentage du SMIC", False)])
 
+# --- review 71 : livret universitaire de Retailleau (01/12/2026), registre S440
+_RD = _s("avecretailleau.fr, « Rendre à l'université sa grandeur », novembre 2026", 'https://www.avecretailleau.fr/api/media/file/LR_Rendre%20a%CC%80%20luniversite%CC%81%20sa%20grandeur%20v261126%20(1).pdf')
+_ps = _cur('retailleau', 'ecole'); assert len(_ps) == 5 and _ps[-1]['text'].startswith('Au moins un internat disciplinaire')
+_put('retailleau', 'ecole', _ps[:4] + [_p('Université : environ 1 000 € par an en licence et 2 500 € en master pour les résidents en France, avec exonérations sur critères de ressources ou de mérite')])
+_so('retailleau', 'ecole', add=[_RD])
+_ps = _cur('retailleau', 'rayonnement'); assert _ps[1]['text'].startswith("Diviser par deux le flux d'étudiants étrangers")
+_put('retailleau', 'rayonnement', _ps[:1] + [_p("Ramener le nombre d'étudiants étrangers à environ 200 000 ; droits de 11 000 à 13 000 € par an hors Union européenne, sauf exonérations ciblées")] + _ps[2:])
+_so('retailleau', 'rayonnement', add=[_RD])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

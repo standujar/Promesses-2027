@@ -495,7 +495,7 @@ with sync_playwright() as p:
     di = [pg.evaluate(DI, c) for c in ('retailleau', 'philippe', 'le-pen', 'zemmour')] + ['montant non publié' in txt('le-pen'), 'montant non publié' in txt('zemmour')]; m_h = sv('retailleau')
     pg.evaluate(f"({PROF})({{st:'etudiant',sal:400,year:2004,nat:'ue'}})"); di += [pg.evaluate(DI, 'retailleau'), sv('retailleau') == m_h]
     pg.evaluate(f"({PROF})({{st:'etudiant',sal:400,year:2004}})"); di += [any(pg.evaluate(DI, c) for c in ('retailleau', 'philippe')), 'frais de scolarité' in txt('le-pen')]
-    check(di == ["jusqu'à −308 €/mois", "jusqu'à −308 €/mois", None, None, True, True, None, True, False, False],
+    check(di == ["jusqu'à −1 062 €/mois", "jusqu'à −308 €/mois", None, None, True, True, None, True, False, False],
           f'simulateur : droits d\'inscription des étudiants étrangers (Retailleau et Philippe « jusqu\'à », non ajouté ; Le Pen et Zemmour en note ; rien pour un Français) {di}')
     # (3) cantine : gain = frais indiqués chez le candidat qui propose la gratuité (Mélenchon) ; sans frais indiqués, une note ; curseur caché sans enfant
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,kids:2,cant:120}})")

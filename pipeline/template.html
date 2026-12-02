@@ -1107,7 +1107,7 @@ function sim(){
     // droits d'inscription des étudiants étrangers (review 47) : écart publié pour un étudiant aujourd'hui exonéré, « jusqu'à », non ajouté au total ;
     // montant non publié : une note
     const di=s.droits_inscription;
-    if(di && st==='etudiant' && hit(di.cond)){ if(di.licence) rows.push(["Droits d'inscription",`${esc(di.note)} : si vous êtes exonéré aujourd'hui (exonérations limitées à 20 % des étudiants concernés à partir de 2028), ${eur(di.licence,false)} de plus par an en licence, ${eur(di.master,false)} en master ; non ajouté au total`,`jusqu'à −${eur(di.master/12,false)}/mois`]); else notes.push(di.note); }
+    if(di && st==='etudiant' && hit(di.cond)){ if(di.licence) rows.push(["Droits d'inscription",`${esc(di.note)} : si vous payez aujourd'hui le tarif ordinaire plutôt que le tarif différencié, ${eur(di.licence,false)} de plus par an en licence, ${eur(di.master,false)} en master ; non ajouté au total`,`jusqu'à −${eur(di.master/12,false)}/mois`]); else notes.push(di.note); }
     // cantine gratuite (review 47) : gain = frais de cantine indiqués par la famille
     if(s.cantine && kids>0){ if(cant>0) add('Cantine',esc(s.cantine.note),cant); else notes.push(s.cantine.note+' : indiquez vos frais de cantine pour le calcul.'); }
     if(minLost) add('Minima sociaux',`RSA, prime d'activité et ASS ${cond[etr.minima]} ${rev}`,-sal);

@@ -5,17 +5,17 @@ Les programmes des candidats à la présidentielle française de 2027 (1er tour 
 **Site : [p2027.org](https://p2027.org)**
 
 <!-- totaux:debut (généré par pipeline/run.py, ne pas modifier à la main) -->
-Données à jour au 30 novembre 2026 : 8 candidats, 182 mesures.
+Données à jour au 1er décembre 2026 : 8 candidats, 182 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
 | Marine Le Pen | RN | 30 | −90,5 | −118,2 à −71,4 |
 | Jean-Luc Mélenchon | LFI | 30 | −254,8 | −285,6 à −211,8 |
 | David Lisnard | Nouvelle Énergie | 15 | −41,4 | −55,1 à −36,2 |
-| Édouard Philippe | Horizons | 12 | −2,0 | −28,2 à +1,4 |
 | Raphaël Glucksmann | PS-Place publique | 9 | −86,0 | −114,8 à −64,8 |
+| Édouard Philippe | Horizons | 12 | −2,0 | −28,2 à +1,4 |
+| Bruno Retailleau | LR | 22 | −26,5 | −33,9 à −14,2 |
 | Gabriel Attal | Renaissance | 7 | −61,0 | −71,3 à −56,5 |
-| Bruno Retailleau | LR | 23 | −26,4 | −33,7 à −13,7 |
 | Éric Zemmour | Reconquête | 19 | −103,1 | −120,1 à −72,8 |
 <!-- totaux:fin -->
 

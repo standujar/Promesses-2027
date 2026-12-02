@@ -5744,6 +5744,50 @@ m['estimates'].append({"source": "TF1 Info, « Route nationale » avec R. Glucks
     "value": "« Ce que je propose, c'est pas aux Français de payer plus. Il y a 210 milliards d'euros d'avoir public russe qui sont actuellement gelés dans nos banques. Pourquoi nous ne les saisissons pas pour les affecter à l'aide à l'Ukraine ? »",
     "low_md": None, "high_md": None, "url": TF1G})
 
+# --- review 71 : sondages et livret universitaire de Retailleau (01/12/2026) ; registre S438, S440
+D['asof'] = '1er décembre 2026'
+# S438 : Cluster17 pour Politico (24–26/11, notice 10404, cinq hypothèses) entre ; Ifop reste au 15e jour inclus.
+# S440 : le livret écrit précise les deux barèmes et les exonérations. Les anciennes bornes sans exonération des boursiers et le calcul
+# hors UE aux tarifs actuels ne décrivent plus la proposition. Les tarifs de droit commun sont évalués à part, à couverture constante.
+RD_UNIV = 'https://www.avecretailleau.fr/api/media/file/LR_Rendre%20a%CC%80%20luniversite%CC%81%20sa%20grandeur%20v261126%20(1).pdf'
+RD_UNIV_S = "avecretailleau.fr, « Rendre à l'université sa grandeur », novembre 2026"
+m = M('retailleau', 'droits_universite')
+k = m['claude']
+assert m['proposal'].endswith("exonération des boursiers non précisée (27/11/2026).") and k['high'] == 2.08
+m['proposal'] = ("Porter les droits d'inscription à environ 1 000 € par an en licence et 2 500 € en master pour les résidents en France "
+                 "(178 € et 255 € en 2026-2027). Exonérer totalement ou partiellement les étudiants selon leurs ressources ou leur mérite ; "
+                 "revoir le barème des bourses, notamment pour les classes moyennes.")
+m['obstacle'] = ("Par arrêté ; les droits doivent rester « modiques » au regard du coût des formations, des exonérations et des aides "
+                 "(Conseil d'État, 2020). Le livret prévoit des exonérations, sans publier leur barème.")
+cit = "« environ 1 000 euros par an en licence et 2 500 euros en master pour les résidents français, assortis d’une exonération totale ou partielle »"
+m['estimates'].insert(0, {'source': RD_UNIV_S, 'year': 2026, 'value': cit, 'low_md': None, 'high_md': None, 'url': RD_UNIV})
+k['high'] = k['central']
+assert k['formula'].endswith('borne haute 2,08 (boursiers non exonérés : 37 % à l’université, 43 % en IUT)'.replace('’', "'"))
+k['formula'] = (k['formula'].split(' ; borne haute')[0].replace('hors étudiants hors UE déjà comptés (fiche des droits différenciés)',
+                'hors étudiants hors UE, traités dans une fiche distincte') + ' ; centre et borne haute à part payante inchangée')
+k['inputs'][0] = {'label': 'Tarifs et exonérations (p. 5, 34)', 'value': cit, 'source': RD_UNIV_S, 'url': RD_UNIV}
+k['note'] = ("Recette brute estimée sur les effectifs actuels et à part payante inchangée. Barème des exonérations pour ressources ou mérite "
+             "et barème des bourses non publiés : un élargissement des exonérations réduirait la recette. Les départs, les dépenses que les "
+             "universités pourraient financer avec cette recette et les étudiants soumis aux droits hors UE ne sont pas comptés ici.")
+m = M('retailleau', 'etudiants_etrangers')
+k = m['claude']
+assert k['central'] == 0.07 and m['claimed_md'] == 1.5
+m.update(title="Droits d'inscription hors UE au coût de la formation", claimed="Non chiffré (nouveau barème)", claimed_md=None,
+    proposal="Fixer les droits des étudiants hors Union européenne entre 11 000 et 13 000 € par an selon la filière, avec exonérations ciblées. Ramener le nombre total d'étudiants étrangers à environ 200 000.",
+    verdict='sous_conditions', obstacle="Par décret et arrêté. Des droits au coût complet, avec des exonérations ciblées, doivent respecter l'exigence constitutionnelle de droits « modiques » au regard des exonérations et des aides (Conseil d'État, 2020).")
+cit = "« entre 11 000 et 13 000 euros selon les filières » ; « un ordre de grandeur de 200 000 étudiants étrangers »"
+m['estimates'].insert(0, {'source': RD_UNIV_S, 'year': 2026, 'value': cit, 'low_md': None, 'high_md': None, 'url': RD_UNIV})
+k.update(central=0, low=0, high=0, nc=True, method='nc',
+    formula="Non chiffrable : les nouveaux tarifs sont publiés, mais pas le nombre d'étudiants hors UE qui les paieraient. Le cap vise tous les étudiants étrangers, sans ventilation par nationalité, cycle ni exonération.",
+    inputs=[{'label': 'Nouveaux tarifs et cap (p. 36-37)', 'value': cit, 'source': RD_UNIV_S, 'url': RD_UNIV}] + IN_ETU,
+    note="À titre indicatif, par tranche de 10 000 étudiants payant intégralement les nouveaux droits au lieu d'environ 3 000 à 4 000 €, la hausse rapporterait 70 à 100 M€ avant toute variation des effectifs. Les 1,5 Md€ du plan d'octobre portaient sur une autre version de la mesure.")
+m = M('philippe', 'etudiants_etrangers')
+m['claude']['formula'] = m['claude']['formula'].replace("Même mesure et même calcul que Retailleau (droits différenciés en vigueur appliqués à tous les étudiants hors UE)", "Droits différenciés en vigueur appliqués à tous les étudiants hors UE").replace(", comme chez Retailleau", "")
+m['claude']['note'] = "Le Pen et Zemmour : montant des droits non publié. Retailleau : nouveau barème publié, mais effectifs payants non déterminés."
+C['philippe']['sim']['droits_inscription']['note'] = "« Appliquer vraiment » les droits différenciés actuels aux étudiants hors Union européenne"
+C['retailleau']['sim']['droits_inscription'] = {'cond': 'hors', 'licence': 13000 - 178, 'master': 13000 - 255,
+    'note': "Droits de 11 000 à 13 000 € par an selon la filière, sauf exonérations ciblées"}
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
