@@ -2146,6 +2146,10 @@ _ps = _cur('retailleau', 'rayonnement'); assert _ps[1]['text'].startswith("Divis
 _put('retailleau', 'rayonnement', _ps[:1] + [_p("Ramener le nombre d'étudiants étrangers à environ 200 000 ; droits de 11 000 à 13 000 € par an hors Union européenne, sauf exonérations ciblées")] + _ps[2:])
 _so('retailleau', 'rayonnement', add=[_RD])
 
+# --- review 74 : Attal, objectif de formation à l'IA (05/12/2026), registre S449
+_txt('attal', 'economie', "Former à l'IA toute la population active, 30 millions d'actifs, avec les crédits du CPF et de France Travail", "Former 20 millions d'actifs à l'IA en trois ans")
+_so('attal', 'economie', add=[_s('attalpresident.fr, débat Adopt IA du 4/12/2026', 'https://attalpresident.fr/actualites/gabriel-attal-grand-gagnant-debat-ia')])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
