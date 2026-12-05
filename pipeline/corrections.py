@@ -5794,6 +5794,19 @@ D['asof'] = '2 décembre 2026'
 # --- review 73 : sortie de YouGov de la moyenne des sondages (03/12/2026) ; registre S438
 D['asof'] = '3 décembre 2026'
 
+# --- review 74 : sondages et formation à l'IA (05/12/2026) ; registre S438, S449
+m = M('attal', 'ia'); k = m['claude']
+ancien = "; 30 millions d'actifs formés, toute la population active, avec les crédits du CPF et de France Travail."
+assert m['proposal'].endswith(ancien) and k.get('nc')
+m['proposal'] = m['proposal'].removesuffix(ancien) + "; former 20 millions d'actifs à l'IA en trois ans."
+prefixe, sep, historique = k['note'].partition(" Formation de 30 millions d'actifs à l'IA")
+assert sep and historique.endswith('toujours sans coût publié.')
+k['note'] = prefixe + (" Formation à l'IA : le candidat vise 20 millions d'actifs en trois ans (4/12/2026), contre 30 millions en novembre. "
+    "Il avait cité les crédits du CPF et de France Travail ; le coût de la formation et la part de crédits nouveaux ne sont pas publiés. Aucun montant ne s'ajoute au total.")
+m['estimates'].append({"source": "attalpresident.fr (débat Adopt IA du 4/12/2026)", "year": 2026,
+    "value": "Former 20 millions d'actifs à l'intelligence artificielle en trois ans", "low_md": None, "high_md": None, "url": "https://attalpresident.fr/actualites/gabriel-attal-grand-gagnant-debat-ia"})
+D['asof'] = '5 décembre 2026'
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
