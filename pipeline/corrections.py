@@ -5791,6 +5791,9 @@ C['retailleau']['sim']['droits_inscription'] = {'cond': 'hors', 'licence': 13000
 # --- review 72 : renouvellement des vagues Ifop et OpinionWay (02/12/2026) ; registre S438
 D['asof'] = '2 décembre 2026'
 
+# --- review 73 : sortie de YouGov de la moyenne des sondages (03/12/2026) ; registre S438
+D['asof'] = '3 décembre 2026'
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
