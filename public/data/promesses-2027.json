@@ -1,5 +1,5 @@
 {
- "asof": "5 décembre 2026",
+ "asof": "6 décembre 2026",
  "context": [
   {
    "v": "5,4 %",
@@ -20010,6 +20010,10 @@
  ],
  "changelog": [
   {
+   "date": "06/12/2026",
+   "text": "Le Pen : proposition de revenir sur la reconnaissance française de l'État de Palestine ajoutée en Vie quotidienne. Sa position sur l'OTAN distingue la sortie du commandement intégré du maintien dans l'alliance et de la défense collective. Aucun changement de chiffrage."
+  },
+  {
    "date": "05/12/2026",
    "text": "Attal propose désormais de former 20 millions d'actifs à l'intelligence artificielle en trois ans, contre 30 millions annoncés en novembre. Le coût de la formation n'est pas publié. Le total est inchangé."
   },
@@ -21069,12 +21073,17 @@
       "old": false
      },
      {
-      "text": "Sortir du commandement intégré de l'OTAN",
+      "text": "Sortir du commandement intégré de l'OTAN, sans quitter l'alliance ni renoncer à la défense collective (article 5)",
       "verifiable": true,
       "old": false
      },
      {
       "text": "Ukraine : pas d'aide financière française dans les prochains mois, engagements déjà pris tenus (prêt européen de 90 Md€) ; soutien par des dons de matériel, l'aide humanitaire et la diplomatie",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Revenir sur la reconnaissance de l'État de Palestine par la France ; la rétablir si cet État n'est plus, selon elle, aux mains du Hamas",
       "verifiable": true,
       "old": false
      }
@@ -21100,6 +21109,16 @@
       "label": "Rassemblement national, communiqué de M. Le Pen, rencontre avec l'ambassadeur d'Ukraine (19/11)",
       "year": 2026,
       "url": "https://rassemblementnational.fr/communiques/rencontre-avec-lambassadeur-dukraine-en-france"
+     },
+     {
+      "label": "LCP, déclaration sur la reconnaissance de la Palestine (3/12/2026)",
+      "year": 2026,
+      "url": "https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-promet-de-revenir-sur-la-reconnaissance-par-la-france-d"
+     },
+     {
+      "label": "TF1 Info, entretien sur LCI (5/12/2026)",
+      "year": 2026,
+      "url": "https://www.tf1info.fr/politique/elections/presidentielle/en-bref-presidentielle-2027-ce-qu-il-faut-retenir-de-l-interview-de-marine-le-pen-a-lci-2480159.html"
      }
     ]
    }

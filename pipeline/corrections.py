@@ -5807,6 +5807,9 @@ m['estimates'].append({"source": "attalpresident.fr (débat Adopt IA du 4/12/202
     "value": "Former 20 millions d'actifs à l'intelligence artificielle en trois ans", "low_md": None, "high_md": None, "url": "https://attalpresident.fr/actualites/gabriel-attal-grand-gagnant-debat-ia"})
 D['asof'] = '5 décembre 2026'
 
+# --- review 75 : propositions diplomatiques dans la Vie quotidienne (06/12/2026) ; registre S448
+D['asof'] = '6 décembre 2026'
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

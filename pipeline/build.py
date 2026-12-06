@@ -210,6 +210,7 @@ D['changelog'].insert(0,typo({'date':'02/12/2026','text':"Sondages : nouvelles v
 D['changelog'].insert(0,typo({'date':'03/12/2026','text':"Sondages : la vague YouGov (12–17/11) sort de la fenêtre de 15 jours. La moyenne repose sur quatre instituts ; l'ordre ne change pas. Le Pen 32,9 %, Mélenchon 18,6 %, Lisnard 13,8 %, Glucksmann 11,4 %, Philippe 10,4 %, Retailleau 5,4 %, Attal 5,3 %, Zemmour 3,4 %."}))
 D['changelog'].insert(0,typo({'date':'05/12/2026','text':"Sondages : la vague Toluna Harris Interactive (18–19/11) sort de la fenêtre de 15 jours. Trois instituts, ordre inchangé : Le Pen 33,8 %, Mélenchon 18,7 %, Lisnard 14,5 %, Glucksmann 11,5 %, Philippe 10,8 %, Retailleau 5,8 %, Attal 5,2 %, Zemmour 3,3 %."}))
 D['changelog'].insert(0,typo({'date':'05/12/2026','text':"Attal propose désormais de former 20 millions d'actifs à l'intelligence artificielle en trois ans, contre 30 millions annoncés en novembre. Le coût de la formation n'est pas publié. Le total est inchangé."}))
+D['changelog'].insert(0,typo({'date':'06/12/2026','text':"Le Pen : proposition de revenir sur la reconnaissance française de l'État de Palestine ajoutée en Vie quotidienne. Sa position sur l'OTAN distingue la sortie du commandement intégré du maintien dans l'alliance et de la défense collective. Aucun changement de chiffrage."}))
 json.dump(D,open('promesses-2027-data.json','w'),ensure_ascii=False,indent=1)
 t=open('template.html').read().replace('/*__DATA__*/', json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
 open('promesses-2027.html','w').write(t)
