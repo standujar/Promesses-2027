@@ -2150,6 +2150,15 @@ _so('retailleau', 'rayonnement', add=[_RD])
 _txt('attal', 'economie', "Former à l'IA toute la population active, 30 millions d'actifs, avec les crédits du CPF et de France Travail", "Former 20 millions d'actifs à l'IA en trois ans")
 _so('attal', 'economie', add=[_s('attalpresident.fr, débat Adopt IA du 4/12/2026', 'https://attalpresident.fr/actualites/gabriel-attal-grand-gagnant-debat-ia')])
 
+# --- review 75 : Le Pen, reconnaissance de l'État de Palestine et OTAN (06/12/2026), registre S448
+_txt('le-pen', 'rayonnement', "Sortir du commandement intégré de l'OTAN", "Sortir du commandement intégré de l'OTAN, sans quitter l'alliance ni renoncer à la défense collective (article 5)")
+_ps = _cur('le-pen', 'rayonnement'); assert len(_ps) == 3
+_put('le-pen', 'rayonnement', _ps + [_p("Revenir sur la reconnaissance de l'État de Palestine par la France ; la rétablir si cet État n'est plus, selon elle, aux mains du Hamas")])
+_so('le-pen', 'rayonnement', add=[
+    _s('LCP, déclaration sur la reconnaissance de la Palestine (3/12/2026)', 'https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-promet-de-revenir-sur-la-reconnaissance-par-la-france-d'),
+    _s('TF1 Info, entretien sur LCI (5/12/2026)', 'https://www.tf1info.fr/politique/elections/presidentielle/en-bref-presidentielle-2027-ce-qu-il-faut-retenir-de-l-interview-de-marine-le-pen-a-lci-2480159.html'),
+])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
