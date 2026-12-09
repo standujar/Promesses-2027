@@ -748,13 +748,15 @@ for cid,txt in (('glucksmann',"Leasing social : une voiture électrique à envir
 
 # --- review 19 : sondages = moyenne des instituts, ordre des candidats selon cette moyenne (29/10/2026) ; registre S044, S004
 from decimal import Decimal, ROUND_HALF_UP
+from statistics import mean
 SG=json.load(open('data/sondages.json'))
-MOY={c0['id']:sum((i['scores'][c0['id']][0]+i['scores'][c0['id']][1])/2 for i in SG['instituts'])/len(SG['instituts']) for c0 in D['candidates']}
+MOY={cid:mean(sum(i['scores'][cid])/2 for i in SG['instituts'] if cid in i['scores']) for cid in ORD}
 for c0 in D['candidates']:
     c0['poll']=str(Decimal(str(MOY[c0['id']])).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)).replace('.',',')+' %'
 ORD=sorted(ORD,key=lambda i:-MOY[i])
 D['candidates'].sort(key=lambda c:ORD.index(c['id']))
 D['sondages']={'regle':SG['_regle'],'date':SG['date'],'exclus':SG['exclus'],
+               'couverture_partielle':any(len(i['scores']) != len(MOY) for i in SG['instituts']),
                'instituts':[{k:i[k] for k in ('institut','pour','terrain','url')} for i in SG['instituts']]}
 
 # --- review 20 : lignes immigration reprises de l'Observatoire de l'immigration et de la démographie, recalculées avec les données officielles (29/10/2026) ; registre S087
@@ -5809,6 +5811,17 @@ D['asof'] = '5 décembre 2026'
 
 # --- review 75 : propositions diplomatiques dans la Vie quotidienne (06/12/2026) ; registre S448
 D['asof'] = '6 décembre 2026'
+
+# --- review 76 : sondages et annonces des 6–8/12 (09/12/2026) ; registre S370, S438, S453 et S454
+D['asof'] = '9 décembre 2026'
+m = M('glucksmann', 'heritages')
+m['claude']['note'] += " Au meeting du 6/12/2026, le candidat précise l'entrée en vigueur au 1er septembre 2027, sans publier de nouveau barème."
+m['estimates'].append({"source": "TF1 Info, meeting de R. Glucksmann à Paris (6/12/2026)", "year": 2026,
+    "value": "Baisse de la CSG au 1er septembre 2027, financée par la contribution sur les plus gros héritages",
+    "low_md": None, "high_md": None, "url": "https://www.tf1info.fr/politique/elections/presidentielle/en-bref-presidentielle-2027-ce-qu-il-faut-retenir-du-premier-grand-meeting-de-raphael-glucksmann-2480242.html"})
+MISS_ADD('zemmour', "privatisation de la totalité de l'audiovisuel public et suppression de l'Arcom (7/12/2026 : prix de cession et missions reprises non publiés ; effet annuel sur le budget public non établi)")
+MISS_ADD('le-pen', "services bancaires essentiels gratuits, droit au découvert de 200 €, comptes courants rémunérés, livret d'épargne populaire automatiquement proposé aux personnes éligibles et versement des prestations de Sécurité sociale le 1er du mois (8/12/2026, pas d'effet annuel établi sur le solde public)")
+C['le-pen']['sim']['frais_bancaires'] = {'annuel': 100, 'note': "Gain de 100 à 200 € par an annoncé par la candidate : borne basse comptée une fois par foyer. Le gain réel dépend des frais aujourd'hui payés."}
 
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:

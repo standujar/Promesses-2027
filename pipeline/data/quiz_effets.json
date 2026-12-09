@@ -9732,18 +9732,29 @@
 ]
 },
 "le-pen.economie.5": {
-"pour": "La rupture d'un commun accord, qui peut ouvrir droit au chômage, ne servirait qu'une fois en dix ans.",
-"preuve_pour": "pas d'étude",
-"contre": "Dans les dix ans suivants, quitter un emploi ne serait plus possible que par démission ou licenciement.",
+"constat": "En 2025, les clients détectés comme financièrement fragiles payaient en moyenne 106 € de frais d’incident (−29,6 % depuis 2019).",
+"constat_s": [
+0
+],
+"pour": "Les plafonds ciblés ont déjà réduit les frais d’incident pour les clients fragiles.",
+"preuve_pour": "mitigé",
+"contre": "Les intérêts d’un découvert ne disparaîtraient pas avec les frais sur les petits incidents.",
 "preuve_contre": "pas d'étude",
-"cas_pour": [],
+"cas_pour": [
+{
+"t": "Les frais d’incident des clients fragiles sont passés de 151 à 106 € après l’instauration de plafonds ciblés (Banque de France, France, 2019–2025).",
+"s": [
+0
+]
+}
+],
 "cas_contre": [],
-"etudes": "Aucune évaluation française d'une limite du nombre de ruptures conventionnelles.",
+"etudes": "Le suivi des frais porte sur les clients fragiles. Pas d’évaluation française de la gratuité pour tous ni de ses effets sur les autres tarifs.",
 "src": [
 {
-"l": "Service-public.gouv.fr, Rupture conventionnelle d'un salarié du secteur privé",
+"l": "Banque de France, Observatoire de l’inclusion bancaire, rapport annuel 2025",
 "a": 2026,
-"u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19030"
+"u": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-de-lobservatoire-de-linclusion-bancaire-2025"
 }
 ]
 },
