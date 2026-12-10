@@ -683,7 +683,7 @@ function board(){
       <span class="top"><span class="nm">${esc(c.short)}</span><span class="val" style="color:${colorOf(t.sum)}">${md1(t.sum)}</span></span>
       <span class="track"><i class="zero" style="left:${x(0)}%"></i><i class="bar" style="left:${a}%;width:${Math.max(w,.8)}%;background:${colorOf(t.sum)};opacity:.75"></i><i class="rng" style="left:${x(t.p10)}%;width:${x(t.p90)-x(t.p10)}%"></i></span><span class="pt">${esc(c.party)}${pollTxt(c)?' · '+esc(c.poll):''} · ${eur(Math.abs(perHH(t.sum)),false)} de déficit ${t.sum<0?'en plus':'en moins'} par ménage et par an${t.confirm&&t.confirm.length?` · ${t.confirm.length} mesure${t.confirm.length>1?'s':''} non confirmée${t.confirm.length>1?'s':''} hors total`:''}</span></button>`; }).join('');
   document.querySelectorAll('#board .brow').forEach(b=>b.onclick=()=>{ cur=b.dataset.c; theme='all'; ftab='budget'; go('cand'); });
-  const pn=document.getElementById('poll-note'); pn.hidden=blackout||!pollDate; pn.textContent=pn.hidden?'':`· intentions de vote : moyenne des instituts au ${pollDate}`;
+  const pn=document.getElementById('poll-note'); pn.hidden=blackout||!pollDate; pn.textContent=pn.hidden?'':`· intentions de vote : moyenne au ${pollDate}${D.sondages?.couverture_partielle?' (instituts variables selon le candidat)':''}`;
   const ticks=[]; const step=niceStep((hi-lo)/4); for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step) ticks.push(t);
   document.getElementById('axis').innerHTML = `<span style="left:0">${md(Math.round(lo))} Md€</span><span style="left:calc(14px + (100% - 28px)*${x(0)/100})">0</span><span style="left:100%">${md(Math.round(hi))}</span>`;
 }
@@ -1138,6 +1138,7 @@ function sim(){
       else notes.push(ie.note+' : sans effet si vous ne payez pas d\'impôt sur le revenu.'); }
     if(s.famille && kids>0) notes.push(s.famille);
     if(s.tva_courses && food>0) add('Courses',esc(s.tva_courses.note),food*(1-1/1.055)*s.tva_courses.part);
+    if(s.frais_bancaires) add('Frais bancaires',esc(s.frais_bancaires.note),s.frais_bancaires.annuel/12);
     if(s.tva_energie!=null && en+fuel>0) add('Énergie',`TVA à ${String(s.tva_energie).replace('.',',')} % sur l'électricité, le gaz et le carburant (${esc(s.tva_energie_cond||'si la baisse est répercutée')})`,(en+fuel)*(1-(1+s.tva_energie/100)/1.2));
     if(s.carburant && fuel>0) add('Carburant',esc(s.carburant.note),fuel*Math.max(0,1-s.carburant.prix/s.carburant.actuel));
     // taxe sur les carburants baissée : baisse par litre (hors TVA) × TVA du programme, rapportée au prix à la pompe ; montant pour l'essence, gazole en regard

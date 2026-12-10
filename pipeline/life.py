@@ -2159,6 +2159,17 @@ _so('le-pen', 'rayonnement', add=[
     _s('TF1 Info, entretien sur LCI (5/12/2026)', 'https://www.tf1info.fr/politique/elections/presidentielle/en-bref-presidentielle-2027-ce-qu-il-faut-retenir-de-l-interview-de-marine-le-pen-a-lci-2480159.html'),
 ])
 
+# --- review 76 : propositions des 6–8/12 (09/12/2026), registre S106, S370, S453 et S454
+_ps = _cur('glucksmann', 'libertes'); assert len(_ps) == 5
+_put('glucksmann', 'libertes', _ps[2:] + [_p("Instaurer la proportionnelle intégrale aux législatives avant toute dissolution de l'Assemblée nationale"), _p("Supprimer le 49.3 et généraliser le référendum d'initiative citoyenne délibératif")])
+_so('glucksmann', 'libertes', add=[_s('TF1 Info, meeting de R. Glucksmann (6/12/2026)', 'https://www.tf1info.fr/politique/elections/presidentielle/en-bref-presidentielle-2027-ce-qu-il-faut-retenir-du-premier-grand-meeting-de-raphael-glucksmann-2480242.html')])
+_txt('zemmour', 'libertes', "Supprimer l'Arcom, le régulateur de l'audiovisuel", "Privatiser tout l'audiovisuel public ; supprimer l'Arcom et les règles de répartition du temps de parole")
+_so('zemmour', 'libertes', add=[_s("Public Sénat, Grand oral de l'Association de la presse présidentielle (7/12/2026)", 'https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer')])
+_ps = _cur('le-pen', 'economie'); assert len(_ps) == 5 and _ps[-1]['text'].startswith('Limiter à une rupture')
+_put('le-pen', 'economie', _ps[:4] + [_p("Rendre gratuits les services bancaires essentiels et interdire les frais abusifs sur les incidents mineurs")])
+_so('le-pen', 'economie', add=[_s('Euronews, propositions de M. Le Pen sur les frais bancaires (8/12/2026)', 'https://fr.euronews.com/2026/12/08/cette-derive-doit-cesser-marine-le-pen-sattaque-aux-frais-abusifs-des-banques'),
+    _s('RTL, détail des services bancaires et du gain annoncé (8/12/2026)', 'https://www.rtl.fr/actu/politique/des-millions-d-honnetes-gens-doivent-payer-des-frais-exorbitants-ce-que-marine-le-pen-veut-imposer-aux-banques-si-elle-est-elue-7900705161')])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

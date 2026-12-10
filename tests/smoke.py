@@ -607,10 +607,14 @@ with sync_playwright() as p:
     # mise à jour précédente (« ordre_precedent », décision du 27/11/2026)
     import json
     SG = json.load(open(os.path.join(ROOT, 'pipeline', 'data', 'sondages.json')))
-    moy = {c: sum(sum(i['scores'][c]) / 2 for i in SG['instituts']) / len(SG['instituts']) for c in SG['instituts'][0]['scores']}
+    from statistics import mean
+    moy = {c: mean(sum(i['scores'][c]) / 2 for i in SG['instituts'] if c in i['scores']) for c in SG['ordre_precedent']}
     r = pg.evaluate("D.candidates.map(c=>[c.id, c.poll])")
     check([c for c, _ in r] == sorted(moy, key=lambda c: (-round(moy[c], 9), SG['ordre_precedent'].index(c))) and all(abs(float(v[:-2].replace(',', '.')) - moy[c]) <= 0.05 + 1e-9 for c, v in r),
           f'sondages : moyenne des instituts affichée, candidats rangés selon elle (égalité : ordre précédent) {r}')
+    if any(len(i['scores']) < len(moy) for i in SG['instituts']):
+        check(pg.locator('#poll-note').is_visible() and "instituts variables selon le candidat" in pg.locator('#poll-note').inner_text(),
+              "sondages : la couverture variable est signalée à côté des scores")
     # aperçu des liens partagés (WhatsApp, réseaux sociaux) et référencement de l'accueil
     import struct
     P = os.path.join(ROOT, 'public')
@@ -622,5 +626,13 @@ with sync_playwright() as p:
           "partage : image d'aperçu 1200 × 630, moins de 600 Ko (limite de WhatsApp)")
     sm, rb = open(os.path.join(P, 'sitemap.xml')).read(), open(os.path.join(P, 'robots.txt')).read()
     check('<loc>https://' in sm and 'Sitemap: https://' in rb, 'référencement : plan du site et robots.txt')
+    # Frais bancaires : la borne basse du gain annuel ne double pas pour un couple.
+    pg.evaluate("go('moi')")
+    resume = pg.locator('#simres .srow[data-c="le-pen"] > button')
+    if resume.get_attribute("aria-expanded") == "false": resume.click()
+    frais = pg.locator('#simres .srow[data-c="le-pen"] .rw').filter(has_text="Frais bancaires")
+    solo = frais.locator(".v").all_text_contents()
+    pg.locator('#s-foyer [data-v="couple"]').click()
+    check(solo == frais.locator(".v").all_text_contents() == ["+8 €/mois"], "simulateur : les frais bancaires comptent 100 € par an une seule fois par foyer")
     b.close()
 sys.exit(1 if fail else 0)
