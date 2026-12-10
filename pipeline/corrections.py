@@ -5848,6 +5848,13 @@ m['estimates'].append({"source": "avecretailleau.fr, « Lever les freins réglem
     "value": "Dérogations expérimentales de trois ans pour des projets stratégiques de recherche, de test ou d'innovation ; redéploiement de moyens existants",
     "low_md": None, "high_md": None, "url": "https://www.avecretailleau.fr/projet/mesure/lever-les-freins-reglementaires-a-l-innovation-en-ia"})
 
+# --- review 78 : Le pari de la vérité, calendrier de la règle d'or (10/12/2026) ; registre S457
+m = M('philippe', 'regle_or')
+m['claude']['note'] += " Le livre du 9/12 place le référendum dans le programme des 180 premiers jours, sans modifier la cible de déficit publiée."
+m['estimates'].append({"source": "Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)", "year": 2026,
+    "value": "Le référendum sur la règle d'or figure dans le calendrier des 180 premiers jours",
+    "low_md": None, "high_md": None, "url": "https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir"})
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

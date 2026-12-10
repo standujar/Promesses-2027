@@ -2179,6 +2179,12 @@ _ps = _cur('le-pen', 'environnement'); assert len(_ps) == 5 and _ps[-1]['text'].
 _put('le-pen', 'environnement', _ps[:1] + [_p("Remplacer par référendum le principe de précaution de la Charte de l'environnement par un principe de réparation")] + _ps[1:4])
 _so('le-pen', 'environnement', add=[_s('Le Monde avec AFP, Grand oral de France Industrie (2/12/2026)', 'https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/02/environnement-marine-le-pen-veut-un-referendum-pour-retirer-le-principe-de-precaution-dans-l-objectif-de-modifier-la-constitution_6817558_6205049.html')])
 
+# --- review 78 : calendrier et votations d'Édouard Philippe (10/12/2026), registre S106 et S457
+_txt('philippe', 'libertes', "Une vingtaine d'ordonnances, session extraordinaire en juillet 2027", "Engager une vingtaine de textes dans les 180 premiers jours ; recours aux ordonnances envisagé pour certaines réformes")
+_rem('philippe', 'libertes', 'Réviser la composition du CSM, « devoir de redevabilité » envers les victimes')
+_put('philippe', 'libertes', _cur('philippe', 'libertes') + [_p("Soumettre chaque année de grandes orientations au vote des Français, selon des modalités non précisées")])
+_so('philippe', 'libertes', add=[_s('Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)', 'https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir')])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
