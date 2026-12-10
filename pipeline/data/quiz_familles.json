@@ -13,7 +13,7 @@
   "Service ou engagement obligatoire des jeunes": ["glucksmann.service_civique", "attal.engagement_civique", "melenchon.service_citoyen", "philippe.service_national"],
   "Fusion des aides sociales": ["lisnard.allocation", "retailleau.travail", "attal.allocation"],
   "Suppression de Parcoursup": ["melenchon.ecole.1", "glucksmann.ecole.3", "le-pen.ecole.2"],
-  "Fin du collège unique": ["retailleau.ecole.2", "zemmour.ecole.3"],
+  "Fin du collège unique": ["retailleau.ecole.2", "zemmour.ecole.3", "le-pen.ecole.3"],
   "Moins d'éolien et de solaire": ["le-pen.enr", "zemmour.enr", "retailleau.energie"],
   "Taxes sur l'énergie et les carburants en baisse": ["le-pen.tva", "le-pen.ticpe", "zemmour.accise"],
   "CSG sur les salaires en baisse": ["lisnard.csg_deductible", "lisnard.csg_actifs", "zemmour.csg", "attal.csg"],

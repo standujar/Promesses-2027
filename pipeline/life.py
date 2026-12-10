@@ -2170,6 +2170,15 @@ _put('le-pen', 'economie', _ps[:4] + [_p("Rendre gratuits les services bancaires
 _so('le-pen', 'economie', add=[_s('Euronews, propositions de M. Le Pen sur les frais bancaires (8/12/2026)', 'https://fr.euronews.com/2026/12/08/cette-derive-doit-cesser-marine-le-pen-sattaque-aux-frais-abusifs-des-banques'),
     _s('RTL, détail des services bancaires et du gain annoncé (8/12/2026)', 'https://www.rtl.fr/actu/politique/des-millions-d-honnetes-gens-doivent-payer-des-frais-exorbitants-ce-que-marine-le-pen-veut-imposer-aux-banques-si-elle-est-elue-7900705161')])
 
+# --- review 77 : Grand oral de France Industrie (10/12/2026), registre S106 et S447
+MEDIAS += ('lemonde.fr', 'valeursactuelles.com')
+_ps = _cur('le-pen', 'ecole'); assert len(_ps) == 5 and _ps[-1]['text'] == 'Salaires des enseignants +3 % par an' and _ps[-1]['old']
+_put('le-pen', 'ecole', _ps[:2] + [_p("Organiser un collège modulaire dès la 4e, avec des filières professionnelles et technologiques ouvertes aussi aux élèves les mieux classés")] + _ps[2:4])
+_so('le-pen', 'ecole', add=[_s('Valeurs actuelles, Grand oral de France Industrie (2/12/2026)', 'https://www.valeursactuelles.com/economie/sirene-tacle-antiseche-les-candidats-a-la-presidentielle-face-aux-patrons-de-lindustrie')])
+_ps = _cur('le-pen', 'environnement'); assert len(_ps) == 5 and _ps[-1]['text'].endswith("quitter le marché européen de l'électricité") and _ps[-1]['old']
+_put('le-pen', 'environnement', _ps[:1] + [_p("Remplacer par référendum le principe de précaution de la Charte de l'environnement par un principe de réparation")] + _ps[1:4])
+_so('le-pen', 'environnement', add=[_s('Le Monde avec AFP, Grand oral de France Industrie (2/12/2026)', 'https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/02/environnement-marine-le-pen-veut-un-referendum-pour-retirer-le-principe-de-precaution-dans-l-objectif-de-modifier-la-constitution_6817558_6205049.html')])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
