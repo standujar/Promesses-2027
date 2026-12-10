@@ -5823,6 +5823,31 @@ MISS_ADD('zemmour', "privatisation de la totalité de l'audiovisuel public et su
 MISS_ADD('le-pen', "services bancaires essentiels gratuits, droit au découvert de 200 €, comptes courants rémunérés, livret d'épargne populaire automatiquement proposé aux personnes éligibles et versement des prestations de Sécurité sociale le 1er du mois (8/12/2026, pas d'effet annuel établi sur le solde public)")
 C['le-pen']['sim']['frais_bancaires'] = {'annuel': 100, 'note': "Gain de 100 à 200 € par an annoncé par la candidate : borne basse comptée une fois par foyer. Le gain réel dépend des frais aujourd'hui payés."}
 
+# --- review 77 : précisions France Industrie et Adopt AI (10/12/2026) ; registre S422, S447 et S449
+D['asof'] = '10 décembre 2026'
+m = M('le-pen', 'is_progressif'); k = m['claude']
+assert m['proposal'].endswith('taux et seuils non publiés.') and k['nc']
+m['proposal'] = m['proposal'].removesuffix(' ; taux et seuils non publiés.') + (
+    ". Au grand oral de France Industrie (2/12/2026), la candidate évoque un taux de 32 % pour les grands groupes soumis à la surtaxe ; "
+    "les autres taux et les seuils ne sont pas publiés.")
+m['obstacle'] = "Par la loi de finances ; barème complet non publié ; " + FNP + "."
+k['formula'] = "Non chiffrable : un taux de 32 % est évoqué pour les grands groupes ; sans les autres taux, les seuils et l'assiette par tranche, pas de calcul du solde."
+m['estimates'].append({"source": "Les Échos, Grand oral de France Industrie (2/12/2026)", "year": 2026,
+    "value": "Taux évoqué de 32 % pour les entreprises qui acquittent la surtaxe ; le barème à cinq tranches n'est pas détaillé",
+    "low_md": None, "high_md": None, "url": "https://www.lesechos.fr/elections/presidentielle/si-tous-partagent-le-constat-quil-faut-rendre-sa-place-a-lindustrie-cest-ensuite-que-ca-diverge-les-pistes-des-candidats-a-la-presidentielle-pour-relancer-la-production-2265855"})
+m = M('philippe', 'production')
+assert m['proposal'] == "Supprimer 50 Md€ d'impôts de production contre 50 Md€ d'aides aux entreprises en moins."
+m['proposal'] += " Maintenir le crédit d'impôt recherche (CIR)."
+m['estimates'].append({"source": "La Tribune, Grand oral de France Industrie (2/12/2026)", "year": 2026,
+    "value": "« On ne touchera pas au CIR » ; les aides à supprimer ne sont pas détaillées",
+    "low_md": None, "high_md": None, "url": "https://www.latribune.fr/article/entreprises-finance/industrie/16257319893030/cotisations-impots-de-production-quatre-recettes-des-candidats-a-lelection-presidentielle-pour-relancer-lindustrie"})
+m = M('retailleau', 'ia')
+m['claude']['note'] += (" À côté du plan chiffré, le programme prévoit un régime expérimental de trois ans de dérogation au règlement européen sur l'IA et au RGPD, "
+    "pour certains projets stratégiques, à moyens constants selon le candidat. Une exemption hors des possibilités déjà prévues requiert une décision européenne ; aucun montant ajouté au plan.")
+m['estimates'].append({"source": "avecretailleau.fr, « Lever les freins réglementaires à l'innovation en IA » (23/11/2026)", "year": 2026,
+    "value": "Dérogations expérimentales de trois ans pour des projets stratégiques de recherche, de test ou d'innovation ; redéploiement de moyens existants",
+    "low_md": None, "high_md": None, "url": "https://www.avecretailleau.fr/projet/mesure/lever-les-freins-reglementaires-a-l-innovation-en-ia"})
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

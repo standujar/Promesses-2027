@@ -9892,5 +9892,25 @@
 "u": "https://www.vie-publique.fr/files/rapport/pdf/295374.pdf"
 }
 ]
+},
+"le-pen.ecole.3": {
+ "constat": "Élèves de 3e du public orientés vers la voie professionnelle : 38,6 % en 2025 (36,7 % en 2022) (DGESCO).",
+ "constat_s": [
+  0
+ ],
+ "pour": "Les élèves qui visent un métier commenceraient la voie professionnelle un an plus tôt qu'aujourd'hui.",
+ "preuve_pour": "pas d'étude",
+ "contre": "Le choix de la voie, fait aujourd'hui en 3e, se ferait un an plus tôt, avant la fin du collège commun.",
+ "preuve_contre": "pas d'étude",
+ "cas_pour": [],
+ "cas_contre": [],
+ "etudes": "Pas d'évaluation trouvée de l'effet d'une orientation dès la 4e ; les chiffres décrits sont ceux de la procédure d'orientation de fin de 3e (DGESCO).",
+ "src": [
+  {
+   "l": "DGESCO, Repères pour l'orientation et l'affectation des élèves, campagne 2025",
+   "a": 2026,
+   "u": "https://eduscol.education.gouv.fr/sites/default/files/document/reperes-pour-l-orientation-et-l-affectation-des-eleves-campagne-2025-126290.pdf"
+  }
+ ]
 }
 }
