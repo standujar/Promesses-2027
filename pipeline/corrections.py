@@ -5824,7 +5824,6 @@ MISS_ADD('le-pen', "services bancaires essentiels gratuits, droit au découvert 
 C['le-pen']['sim']['frais_bancaires'] = {'annuel': 100, 'note': "Gain de 100 à 200 € par an annoncé par la candidate : borne basse comptée une fois par foyer. Le gain réel dépend des frais aujourd'hui payés."}
 
 # --- review 77 : précisions France Industrie et Adopt AI (10/12/2026) ; registre S422, S447 et S449
-D['asof'] = '10 décembre 2026'
 m = M('le-pen', 'is_progressif'); k = m['claude']
 assert m['proposal'].endswith('taux et seuils non publiés.') and k['nc']
 m['proposal'] = m['proposal'].removesuffix(' ; taux et seuils non publiés.') + (
@@ -5854,6 +5853,10 @@ m['claude']['note'] += " Le livre du 9/12 place le référendum dans le programm
 m['estimates'].append({"source": "Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)", "year": 2026,
     "value": "Le référendum sur la règle d'or figure dans le calendrier des 180 premiers jours",
     "low_md": None, "high_md": None, "url": "https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir"})
+
+# --- review 79 : nouvelle vague Ifop et aide à l'apprentissage (10/12/2026) ; registre S438 et S456
+D['asof'] = '10 décembre 2026'
+MISS_ADD('le-pen', "hausse de 230 à 330 € selon l'âge pour les apprentis, avec le même montant annoncé pour leur employeur (intervention publiée le 2/12 ; périodicité et barème non précisés)")
 
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
