@@ -7765,14 +7765,14 @@
     "lisnard",
     "attal"
    ],
-   "mesure": null,
+   "mesure": "budget_defense",
    "sujet": "Défense : deux cibles à 3 % du PIB, horizons différents",
    "detail": "Lisnard : 3 % en trois ans (https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/). Attal : 3 % en 2032 puis 3,5 % en 2035 (https://attalpresident.fr/programme/mesures/effort-de-defense-3-pour-cent-2032-3-5-pour-cent-2035).",
    "echeance": "2026-12-23",
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-12-20",
    "maj": "2026-12-20",
-   "resolution": "Vérifier si l'effort désigne le périmètre OTAN ou les seuls crédits de la mission Défense (pensions notamment) puis construire un seul point de départ 2030 sur la LPM actualisée et les budgets promulgués. Appliquer le calendrier annoncé à chaque candidat ; ne pas convertir un écart annuel en cumul."
+   "resolution": "Arbitrage : règle S085 appliquée aux deux candidats. Loi du 16/08/2026, art. 1 et 3 (https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTA0325.html) et Cour des comptes, p. 7–8 (https://www.ccomptes.fr/sites/default/files/2026-11/20261201-note-thematique-Moyens-politique-de-Defense.pdf) : 2,5 % au minimum pour l'effort national, ou 75,7 Md€ courants hors pensions, soit 2,23 % au PIB de référence. Les deux camps ne précisant pas le périmètre, retenir le milieu des deux résultats, en euros de 2026. Lisnard (cible atteinte en 2030) : −20,3 Md€/an, de −24,6 à −15,9. Attal (fin de mandat, pas de cible 2030 : 70 % de l'écart) : −14,2 Md€/an, de −17,2 à −11,2. Les 3,5 % en 2035 sont aussi l'objectif de la loi et ne s'ajoutent pas. Le PLF 2027 adopté, non promulgué au moment de la revue, ne remplace pas la LPM (S138). Appliquer la même règle si un autre candidat publie une cible nationale comparable."
   }
  ]
 }

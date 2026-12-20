@@ -227,6 +227,7 @@ D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Philippe propose de no
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Retailleau : plan de protection de l'enfance et précisions sur le calendrier constitutionnel. Aucun montant nouveau compté."}))
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Attal : la baisse de CSG vise les 3 000 premiers euros bruts du salaire ; la page de campagne annonce l'été 2027 et environ 40 Md€. Le plan d'ouverture de 90 000 places en crèche est chiffré."}))
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Zemmour : la nouvelle ventilation du plan signé Sarah Knafo est signalée, sans attribuer automatiquement chacune de ses lignes au candidat."}))
+D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Défense : les objectifs de Lisnard et d’Attal sont chiffrés sur la même base. Lisnard vise 3 % du PIB en trois ans, Attal en 2032. Les fiches montrent l’écart selon que les pensions militaires sont incluses ou non."}))
 json.dump(D,open('promesses-2027-data.json','w'),ensure_ascii=False,indent=1)
 t=open('template.html').read().replace('/*__DATA__*/', json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
 open('promesses-2027.html','w').write(t)
