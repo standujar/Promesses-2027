@@ -7716,14 +7716,14 @@
     "retailleau",
     "attal"
    ],
-   "mesure": null,
+   "mesure": "allocations_placement",
    "sujet": "Protection de l'enfance : distinguer nouvelles dépenses et réaffectation des prestations",
    "detail": "Retailleau (https://www.avecretailleau.fr/projet/theme/proteger-nos-enfants, 15/12), attestation annuelle, allocations suivant l'enfant confié, Maisons des enfants, emplois et rémunérations de l'ASE. Attal (https://doc.attal.app/programme.pdf, p. 47), 500 M€ de prestations redirigés vers l'ASE, et rémunération des proches qui accueillent un enfant placé.",
    "echeance": "2026-12-23",
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-12-20",
    "maj": "2026-12-20",
-   "resolution": "Comparer au droit et aux rémunérations des postes réellement vacants avant chiffrage ; pas d'économie nette attribuée à une réaffectation. Entretien du 14/12 sur les institutions ajouté à la fiche de la règle d'or."
+   "resolution": "Deux fiches, effet net nul à droits et montants inchangés : changement de destinataire, pas une baisse du montant versé. Le rapport AN n° 2621 (https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L17B2621.raw) distingue la part liée à l'enfant déjà versée à l'ASE en principe (L. 521-2), l'exception décidée par le juge et le cas sans versement automatique au proche. Les 500 M€ d'Attal restent un chiffre de réaffectation du camp, non une assiette vérifiée. Les dépenses nouvelles restent au point S469. Entretien du 14/12 sur les institutions déjà dans la fiche de la règle d'or."
   },
   {
    "id": "S466",
@@ -7773,6 +7773,25 @@
    "cree": "2026-12-20",
    "maj": "2026-12-20",
    "resolution": "Arbitrage : règle S085 appliquée aux deux candidats. Loi du 16/08/2026, art. 1 et 3 (https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTA0325.html) et Cour des comptes, p. 7–8 (https://www.ccomptes.fr/sites/default/files/2026-11/20261201-note-thematique-Moyens-politique-de-Defense.pdf) : 2,5 % au minimum pour l'effort national, ou 75,7 Md€ courants hors pensions, soit 2,23 % au PIB de référence. Les deux camps ne précisant pas le périmètre, retenir le milieu des deux résultats, en euros de 2026. Lisnard (cible atteinte en 2030) : −20,3 Md€/an, de −24,6 à −15,9. Attal (fin de mandat, pas de cible 2030 : 70 % de l'écart) : −14,2 Md€/an, de −17,2 à −11,2. Les 3,5 % en 2035 sont aussi l'objectif de la loi et ne s'ajoutent pas. Le PLF 2027 adopté, non promulgué au moment de la revue, ne remplace pas la LPM (S138). Appliquer la même règle si un autre candidat publie une cible nationale comparable."
+  },
+  {
+   "id": "S469",
+   "type": "non_chiffrable",
+   "candidats": [
+    "le-pen",
+    "melenchon",
+    "philippe",
+    "retailleau",
+    "attal"
+   ],
+   "mesure": null,
+   "sujet": "Protection de l'enfance : documenter les moyens nouveaux et le périmètre du droit après promulgation",
+   "detail": "Retailleau (https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf, p. 7) : 30 000 vacances à pourvoir, +20 % de salaire, une Maison des enfants par tribunal judiciaire. Identifier les ETP financés mais vacants, la masse salariale visée et les unités déjà conformes. Attal (https://doc.attal.app/programme.pdf, p. 47) : coût de la rémunération des proches au-delà de l'indemnité déjà prévue et coût de l'accompagnement jusqu'à 25 ans pour les étudiants. Comparer à l'extension après 18 ans de Le Pen, à la cible de 25 ans et aux moyens supplémentaires de Mélenchon, et aux contrôles proposés par Philippe et Retailleau ; aucune cible budgétaire comparable identifiée dans les sources consultées pour Lisnard, Glucksmann ou Zemmour.",
+   "echeance": "2026-12-23",
+   "statut": "ouvert",
+   "cree": "2026-12-20",
+   "maj": "2026-12-20",
+   "resolution": "La prise en charge jusqu'à 21 ans existe déjà pour certains jeunes sans ressources ou soutien familial suffisants (https://www.vie-publique.fr/en-bref/300033-comment-accompagner-les-jeunes-majeurs-sortant-de-lase) ; le proche accueillant peut déjà percevoir une allocation d'entretien (https://rdas.lenord.fr/accueil-des-enfants-chez-des-tiers). Pas de coût appliqué à tous les jeunes ni de salaire ajouté à tous les postes vacants sans connaître les crédits déjà consommés et les ETP concernés. Le projet de loi adopté le 17/12 (https://www.senat.fr/petite-loi-ameli/2026-2027/234.html) étend notamment le cadre de l'attestation d'honorabilité et renforce la priorité à l'accueil chez un proche. Revoir les écarts après promulgation et parution des textes d'application ; le texte adopté n'est pas utilisé comme droit déjà en vigueur."
   }
  ]
 }
