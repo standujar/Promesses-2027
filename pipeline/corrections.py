@@ -6018,6 +6018,41 @@ for cid, part, source, url, objectif, calendrier, note in (
                    'note': note}})
 MISS('lisnard', ", défense (hausse du budget des armées, sans montant ni date)", "")
 
+# --- review 82 : protection de l'enfance et réaffectation des allocations (20/12/2026) ; registre S465 et S469
+D['asof'] = '20 décembre 2026'
+rapport_af82 = 'https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L17B2621.raw'
+for cid, source, url, proposition, transfert, note in (
+    ('retailleau', 'Site de campagne de Bruno Retailleau, mesure 146 (15/12/2026)',
+     'https://www.avecretailleau.fr/projet/mesure/les-allocations-familiales-et-l-autorite-parentale-suivent',
+     "Verser automatiquement la part des allocations familiales liée à l'enfant placé au proche qui l'accueille ou au département ; la reverser aux parents au retour de l'enfant.",
+     'Montant réaffecté non chiffré par le camp.',
+     "Quand le juge confie directement l'enfant à un proche, la loi ne prévoit pas de versement automatique de cette part au proche. Le plan propose aussi des changements d'autorité parentale : ils ne sont pas chiffrés dans cette fiche."),
+    ('attal', 'Site de campagne de Gabriel Attal (2/12/2026)',
+     'https://attalpresident.fr/programme/mesures/allocations-familiales-versees-a-l-ase-des-le-placement',
+     "Verser à l'aide sociale à l'enfance, dès le placement, la part des allocations familiales liée à l'enfant placé plutôt que de la laisser aux parents.",
+     'Environ 500 M€/an réaffectés selon le camp ; pas une économie nette.',
+     "Les 500 M€ sont le montant annoncé par le camp, pas un montant vérifié pour cette seule prestation. La rémunération des proches qui accueillent un enfant placé est une autre mesure."),
+):
+    a = annonce20(source, proposition, url)
+    ADD(cid, {'id': 'allocations_placement', 'theme': 'social', 'title': 'Allocations familiales des enfants placés',
+        'proposal': proposition, 'claimed': transfert, 'claimed_md': None, 'estimates': [a],
+        'consensus': 'isolé', 'verdict': 'faisable',
+        'obstacle': "Par une modification du code de la sécurité sociale ; les caisses appliquent la nouvelle règle de versement.",
+        'claude': {'id': 'allocations_placement', 'central': 0, 'low': 0, 'high': 0, 'zero': True, 'method': 'ascendant',
+            'formula': ("À montant total d'allocations inchangé, les sommes retirées aux parents sont versées à un autre destinataire. "
+                        "Aucune économie ni dépense nette n'est comptée pour ce changement de destinataire."),
+            'inputs': [{'label': 'Droit actuel', 'value': "L'article L. 521-2 affecte déjà la part liée à un enfant confié à l'ASE au service départemental. Le juge peut la laisser aux parents s'ils contribuent à la prise en charge ou pour faciliter le retour au foyer.", 'source': 'Assemblée nationale, rapport n° 2621, commentaire de l’article 1er', 'url': rapport_af82},
+                       {'label': 'Versements en 2024', 'value': "Selon la Cnaf, 37 000 foyers conservent la totalité des allocations et 18 000 voient la part de l'enfant versée à l'ASE ; le rapport avertit que les données sont incomplètes.", 'source': 'Cnaf, audition citée dans le rapport n° 2621', 'url': rapport_af82}],
+            'note': note}})
+
+MISS('retailleau', "attestation annuelle pour les adultes travaillant auprès d'enfants, réattribution des allocations de l'enfant placé, une Maison des enfants par tribunal judiciaire d'ici 2030, pourvoir 30 000 postes vacants de l'aide sociale à l'enfance et revaloriser de 20 % les salaires (rémunérations de départ et financement non publiés)",
+     "attestation annuelle pour les adultes travaillant auprès d'enfants et une Maison des enfants par tribunal judiciaire d'ici 2030 (coûts supplémentaires non établis) ; pourvoir 30 000 postes vacants de l'aide sociale à l'enfance et relever les salaires de 20 % (effectifs à temps plein, rémunérations de départ et part déjà financée non établis)")
+MISS_ADD('attal', "protection de l'enfance : rémunérer les proches qui accueillent un enfant placé comme une famille d'accueil (le département couvre déjà des frais d'entretien) et garantir l'accompagnement jusqu'à 21 ans, 25 ans en cas d'études (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; coûts des extensions non établis)")
+MISS('le-pen', "recentralisation de l'aide sociale à l'enfance par l'État, rebaptisée « aide sociale à la famille », et ministère de plein exercice (transfert entre administrations, sans dépense nouvelle publiée : sans effet sur le solde public)",
+     "recentralisation de l'aide sociale à l'enfance et ministère de plein exercice (transfert de compétences, sans dépense nouvelle publiée) ; élargissement de l'accompagnement après 18 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; portée et coût de l'extension non établis)")
+MISS('melenchon', "accompagnement des jeunes majeurs de l'aide sociale à l'enfance jusqu'à 25 ans et ratio moyen de 5 enfants par adulte en crèche (coûts non publiés)",
+     "recentralisation de l'aide sociale à l'enfance et prolongation de l'accompagnement des jeunes majeurs jusqu'à 25 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; coûts de l'extension et des moyens supplémentaires non établis), ratio moyen de 5 enfants par adulte en crèche (coût non publié)")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
@@ -6054,7 +6089,9 @@ for c0 in D['candidates']:
     random.seed(c0['id'])  # tirage propre à chaque candidat : modifier une mesure ne déplace pas les fourchettes des autres
     ms=[m for m in c0['measures'] if m.get('claude') and not m['claude'].get('exclude') and not m.get('a_confirmer') and not m['claude'].get('nc')]
     def sim(real):
-        xs=sorted(sum(draw(m['claude']['low'],m['claude']['central'],m['claude']['high']) for m in ms if not(real and m['verdict']=='bloque')) for _ in range(20000))
+        # Une mesure chiffrée à zéro figure dans le total, mais ne doit pas décaler les tirages des autres.
+        tirages = [m['claude'] for m in ms if not m['claude'].get('zero') and not (real and m['verdict']=='bloque')]
+        xs=sorted(sum(draw(k['low'],k['central'],k['high']) for k in tirages) for _ in range(20000))
         return round(xs[2000],1),round(xs[18000],1)
     p10,p90=sim(False)
     t=c0['claude_total']

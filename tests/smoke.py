@@ -603,6 +603,15 @@ with sync_playwright() as p:
         calc = re.sub(r'\s+', ' ', card.inner_text())
         check(all(s in calc for s in (cout, calendrier, '75,7', '2,5 %')),
               f'{cid} : fiche défense accessible, coût et périmètres communs, échéance propre')
+    for cid, destinataire in (('retailleau', "au proche qui l'accueille ou au département"), ('attal', "à l'aide sociale à l'enfance")):
+        pg.goto(f'{URL}#{cid}.allocations_placement')
+        card = pg.locator(f'#m-{cid}-allocations_placement')
+        calc = card.locator('.calc')
+        calc.wait_for(state='visible')
+        text = re.sub(r'\s+', ' ', card.inner_text()).replace('’', "'")
+        check(destinataire in text and re.sub(r'\s+', ' ', calc.locator('b').first.inner_text()).startswith('Notre calcul : 0 Md€/an')
+              and 'L. 521-2' in text and 'le juge' in text.lower(),
+              f'{cid} : allocations de placement à effet net nul, destinataire propre et droit actuel dans la fiche')
     # Vie quotidienne : chaque thème avec des propositions a son étiquette d'efficacité (calculée à partir des lectures)
     # bloc « études » retiré le 8/11/2026 : ni texte d'étude ni étiquette d'efficacité publiés ; chaque thème avec propositions garde ses sources
     check(pg.evaluate("Object.values(D.life).flat().every(x=>!('evidence' in x)&&!('evidence_level' in x)&&(!x.proposals.length||x.sources.length>0)) && !document.querySelector('.ev-tag')"), "Vie quotidienne : pas de bloc « études », des sources pour chaque thème avec propositions")
