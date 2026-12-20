@@ -230,7 +230,7 @@ with sync_playwright() as p:
     # chaque réglage du simulateur doit changer le résultat d'au moins un candidat, sans texte invalide
     SET = """(p)=>{ document.querySelector(`#s-status [data-v="${p.st}"]`).click(); document.querySelector(`#s-nat [data-v="${p.nat}"]`).click();
       S.kids=p.kids; S.wealth=p.w; S.inh=p.inh; const g=id=>document.getElementById(id);
-      g('s-salary').value=p.sal; g('s-year').value=p.year; g('s-res').checked=p.lt5; g('s-baby').checked=true; g('s-energy').value=p.en; g('s-food').value=p.food; g('s-ot').checked=p.ot; g('s-cfe').value=p.cfe;
+      g('s-salary').value=p.sal; g('s-year').value=p.year; g('s-res').value=p.lt5?'0':'10'; g('s-baby').checked=true; g('s-energy').value=p.en; g('s-food').value=p.food; g('s-ot').checked=p.ot; g('s-cfe').value=p.cfe;
       document.querySelector(`#s-foyer [data-v="${p.foyer}"]`).click(); g('s-conj').value=p.conj; g('s-aspa').checked=p.aspa; g('s-cant').value=p.cant;
       openSim.clear(); D.candidates.forEach(c=>openSim.add(c.id)); sim(); return document.getElementById('simres').innerHTML; }"""
     base = dict(st='prive', nat='fr', kids=2, w=0, inh=0, sal=1800, year=1990, lt5=False, en=220, food=400, ot=False, cfe=250, foyer='seul', conj=0, aspa=False, cant=0)
@@ -352,17 +352,17 @@ with sync_playwright() as p:
     check(r[0] == [False, True, True, False] and r[1] == [True, True, True, False],
           f'simulateur : impôt sur la hausse du revenu imposable, même calcul pour tous (au SMIC, hausse du SMIC ou gain de 134 € de Lisnard ; rien pour un gain de 28 € ; une ligne au salaire médian) {r}')
     # montants recalculés hors de l'app avec le même barème (personne seule) : Retailleau 14,1 (gain de 41,7 × 2 797 / 2 238 = 52,1 €/mois, review 41 ;
-    # 12,5 avant) et Lisnard 24,7 €/mois au salaire moyen (2 797 €),
+    # 12,5 avant) et Lisnard 28,5 €/mois au salaire moyen (2 797 €),
     # Glucksmann 15,6 au salaire médian (2 238 € ; barème de CSG du 4/11/2026, gain de 108,6 € entièrement imposable, review 45), Mélenchon 0 au SMIC (SMIC porté à
     # 1 700 €, impôt à son barème à 14 tranches, review 55 ; 24,1 au barème actuel)
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; g('s-year').value=1990; openSim.clear(); ['retailleau','lisnard','glucksmann','melenchon'].forEach(i=>openSim.add(i));
       const f=(id,v)=>{ presetVal=v; g('s-salary').value=v; sim(); const row=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].find(x=>/hausse du salaire imposable/.test(x.textContent)); const m=row&&row.textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };
       const out=[f('retailleau',2797), f('lisnard',2797), f('glucksmann',2238), f('melenchon',SQ.smic_net), f('lisnard',SQ.smic_net)]; presetVal=null; return out; })()""")
-    # Lisnard au salaire moyen : baisse de la CSG seule au-delà du salaire médian (91,6 €), 24,7 € d'impôt ; au SMIC : 200 × 1 501,94 / 2 238 = 134,2 €,
+    # Lisnard au salaire moyen : baisse de la CSG seule au-delà du salaire médian (105,7 €), 28,5 € d'impôt ; au SMIC : 200 × 1 501,94 / 2 238 = 134,2 €,
     # 6,1 € d'impôt. review 63 : SMIC du 1/12/2026 (décret du 25/11/2026), valeur recalculée hors de l'app : revenu imposable (1 501,94 + 134,22) × 12
     # × 0,9 = 17 670,5 € (net imposable = net chez Lisnard, CSG et CRDS déductibles) ; impôt 667,8 − décote (897 − 0,4525 × 667,8 = 594,8) = 72,9 € par an,
     # soit 6,1 € par mois, contre 0 avant le gain ; 2,3 € avec le SMIC de juin 2026 (1 477,93 € : 132,1 € de gain, 27,8 € d'impôt par an)
-    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 24.7, 15.6, 0, 6.1])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 24,7 ; 15,6 ; 0 ; 6,1 €/mois, à 1 € près) {r}')
+    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 28.5, 15.6, 0, 6.1])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 28,5 ; 15,6 ; 0 ; 6,1 €/mois, à 1 € près) {r}')
     # part fiscale entière dès le 2e enfant (Le Pen) : gain avec 2 enfants, rien avec 1, pas de double compte avec l'exonération des moins de 30 ans
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); g('s-salary').value=3500; openSim.clear(); openSim.add('le-pen');
       const f=(k,y)=>{ S.kids=k; g('s-year').value=y; sim(); return [...document.querySelectorAll('#simres .srow[data-c="le-pen"] .rw')].filter(x=>/^Impôt/.test(x.textContent.trim())).length; };
@@ -385,7 +385,7 @@ with sync_playwright() as p:
     ROW = """(id,lab)=>{ const rs=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].filter(x=>x.querySelector('b').textContent===lab);
       return rs.map(x=>{ const m=x.querySelector('.v').textContent.replace(/\\s+/g,' ').match(/([+−-]?)\\s*([0-9 ]+) €/); return m?(m[1]==='−'||m[1]==='-'?-1:1)*+m[2].replace(/\\s/g,''):null; }); }"""
     PROF = """(p)=>{ const g=id=>document.getElementById(id); document.querySelector(`#s-status [data-v="${p.st}"]`).click(); document.querySelector(`#s-nat [data-v="${p.nat||'fr'}"]`).click();
-      S.kids=p.kids||0; S.wealth=p.w||0; S.inh=p.inh||0; g('s-year').value=p.year||1990; g('s-res').checked=!!p.lt5; g('s-work').checked=false; presetVal=p.sal; g('s-salary').value=p.sal;
+      S.kids=p.kids||0; S.wealth=p.w||0; S.inh=p.inh||0; g('s-year').value=p.year||1990; g('s-res').value=p.lt5?'0':p.lt10?'5':'10'; g('s-work').checked=false; presetVal=p.sal; g('s-salary').value=p.sal;
       document.querySelector(`#s-foyer [data-v="${p.foyer||'seul'}"]`).click(); g('s-conj').value=p.conj||0; g('s-aspa').checked=!!p.aspa; g('s-cant').value=p.cant||0; if(p.baby!=null) g('s-baby').checked=p.baby;
       openSim.clear(); D.candidates.forEach(c=>openSim.add(c.id)); sim(); presetVal=null; return 1; }"""
     def row(c, lab): return pg.evaluate(f"(a)=>({ROW})(a[0],a[1])", [c, lab])
@@ -397,12 +397,12 @@ with sync_playwright() as p:
     pg.evaluate(f"({PROF})({{st:'public',sal:2200}})"); b2 = [row('melenchon', 'SMIC'), row('melenchon', "Point d'indice")]
     check(a == [[198], []] and b2 == [[], [176]], f"simulateur : agent public, SMIC relevé et point d'indice non additionnés (198 € au SMIC, 176 € à 2 200 €) {a} {b2}")
     # (3) Lisnard, même règle qu'Attal : 200 € au salaire médian (montant minimal de « 200 à 400 € »), au prorata en dessous ; au-delà, la seule baisse
-    # de la CSG (91,6 € au salaire moyen, au prorata), avec une note ; jamais les deux additionnés ; indépendants : la baisse de la CSG seule
+    # de la CSG (105,7 € au salaire moyen, au prorata), avec une note ; jamais les deux additionnés ; indépendants : la baisse de la CSG seule
     out = []
     for sal in (2238, 1119, 3000):
         pg.evaluate(f"({PROF})({{st:'prive',sal:{sal}}})"); out.append([row('lisnard', 'Revenu net'), 'seule la baisse de la CSG' in txt('lisnard')])
     pg.evaluate(f"({PROF})({{st:'independant',sal:2797}})"); out.append([row('lisnard', 'Revenu net'), 'seule la baisse de la CSG' in txt('lisnard')])
-    check(out == [[[200], False], [[100], False], [[98], True], [[92], False]],
+    check(out == [[[200], False], [[100], False], [[113], True], [[106], False]],
           f'simulateur : Lisnard, gain publié de 200 € au salaire médian, au prorata en dessous, baisse de la CSG seule au-delà avec une note, pas d\'addition des deux {out}')
     # (4) services obligatoires : même ligne pour les 17-25 ans, rémunération lue dans les données (Mélenchon 1 700 € pendant 9 mois, Glucksmann ≈ 620 €
     # pendant 10 mois) ; une note sans montant quand l'indemnité n'est pas publiée (Attal, Philippe) ; chaque candidat qui a une fiche de service retenue a l'un ou l'autre
@@ -420,14 +420,17 @@ with sync_playwright() as p:
     # gel d'Attal : 1 041,59 × 1,7 % = −18 (inflation commune du projet de loi de finances pour 2027, review 60 ; −19 avec 1,8 % auparavant)
     check(a == [[658], [-18], [], [658], [-800], [-800], [-800], [-800]] and pg.evaluate("SQ.aah===1041.59"),
           f'simulateur : AAH (Mélenchon +658 € pour tout allocataire, gel d\'Attal, perte selon la même condition que les minima chez les 4 candidats concernés) {a}')
-    # (6) impôt des retraités, même barème que les actifs avec l'abattement de 10 % des pensions : fin de l'abattement chez Lisnard pour un retraité
-    # imposable (2 300 € : −36,9 €/mois, calcul de référence), rien sous le seuil (1 200 €) ; part fiscale de Le Pen dès le 2e enfant aussi pour un retraité
-    pg.evaluate(f"({PROF})({{st:'retraite',sal:2300,year:1955}})"); ab = [x for x in pg.evaluate("[...document.querySelectorAll('#simres .srow[data-c=\"lisnard\"] .rw')].filter(x=>/Abattement de 10/.test(x.textContent)).map(x=>x.querySelector('.v').textContent)")]
-    base23 = pg.evaluate("document.getElementById('sim-base').textContent")
-    pg.evaluate(f"({PROF})({{st:'retraite',sal:1200,year:1955}})"); ab12 = [row('lisnard', 'Impôt'), 'sans effet pour vous' in txt('lisnard')]
+    # L'abattement est maintenu par Lisnard ; la part fiscale de Le Pen vaut aussi pour un retraité.
+    pg.evaluate(f"({PROF})({{st:'retraite',sal:2300,year:1955}})")
+    ab = row('lisnard', 'Impôt'); lis23 = txt('lisnard'); base23 = pg.evaluate("document.getElementById('sim-base').textContent")
     pg.evaluate(f"({PROF})({{st:'retraite',sal:3500,year:1955,kids:2}})"); lp = row('le-pen', 'Impôt')
-    check(ab == ['−37 €/mois'] and ab12 == [[], True] and len(lp) == 1 and lp[0] > 0 and 'impôt sur le revenu estimé 1' in base23.replace(' ', ' '),
-          f'simulateur : impôt des retraités (fin de l\'abattement chez Lisnard à 2 300 €, rien sous le seuil, part fiscale de Le Pen, impôt actuel affiché) {ab} {ab12} {lp}')
+    check(all(v >= 0 for v in ab) and 'Abattement de 10 % sur les pensions supprimé' not in lis23 and len(lp) == 1 and lp[0] > 0 and 'impôt sur le revenu estimé 1' in base23.replace(' ', ' '),
+          f"simulateur : abattement des pensions maintenu chez Lisnard, part fiscale de Le Pen et impôt actuel affiché {ab} {lp}")
+    pg.evaluate(f"({PROF})({{st:'aah',sal:800,nat:'ue',lt10:true}})")
+    aah5 = [row('lisnard', 'AAH'), row('retailleau', 'AAH'), row('le-pen', 'AAH')]
+    pg.evaluate(f"({PROF})({{st:'aah',sal:800,nat:'ue'}})")
+    check(aah5 == [[-800], [], []] and row('lisnard', 'AAH') == [],
+          f"simulateur : seul Lisnard exclut de l'AAH entre cinq et dix ans de résidence, aucune perte à partir de dix ans {aah5}")
     # (7) gains symétriques des pertes : durée du chômage allongée (Mélenchon, 2023 annulée : 24 mois) comme les baisses (Philippe et Zemmour : 12 mois), même ligne ;
     # ruptures conventionnelles exclues (Zemmour, rc = 0) dites en clair ; fin des jours de carence (non comptée) : une note sans montant
     pg.evaluate(f"({PROF})({{st:'chomage',sal:1100}})"); ch = [pg.evaluate(f"(()=>{{ const w=[...document.querySelectorAll('#simres .srow[data-c=\"{c}\"] .rw')].find(x=>x.querySelector('b').textContent==='Durée du chômage'); return w?w.querySelector('.v').textContent.replace(/\\s+/g,' '):null; }})()") for c in ('melenchon', 'philippe', 'zemmour')]
@@ -504,12 +507,12 @@ with sync_playwright() as p:
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,cant:120}})"); ca += [pg.evaluate("document.getElementById('f-cant').hidden"), row('melenchon', 'Cantine')]
     check(ca == [[120], 0, [], True, True, []], f'simulateur : cantine gratuite (Mélenchon, frais indiqués ; note sans frais ; rien sans enfant) {ca}')
     # (4) minimum vieillesse (1 043,59 € au plus, allocation différentielle) : hausse publiée de Mélenchon (1 337 €) ; perte selon la même condition que les
-    # minima (Zemmour hors UE ; Le Pen, Lisnard, Retailleau pour un Européen installé depuis moins de 5 ans) ; hors UE avec moins de 5 ans, pas de minimum
-    # vieillesse aujourd'hui (10 ans de titre de séjour) ; gel d'Attal, petites retraites épargnées ; couple : montant du couple, note chez Mélenchon
+    # minima : seuils de résidence par candidat ; hors UE et moins de 10 ans, pas de minimum vieillesse dans le droit actuel.
+    # Gel d’Attal : petites retraites épargnées ; couple : montant du couple, note chez Mélenchon.
     ids4 = ('melenchon', 'le-pen', 'lisnard', 'retailleau', 'zemmour')
     asp = []
-    for nat, lt5 in (('fr', False), ('hors', False), ('ue', True), ('hors', True)):
-        pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true,nat:'{nat}',lt5:{str(lt5).lower()}}})"); asp.append([row(c, 'Minimum vieillesse') for c in ids4])
+    for nat, ans in (('fr', 10), ('hors', 10), ('ue', 0), ('hors', 0), ('ue', 5), ('hors', 5)):
+        pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true,nat:'{nat}',lt5:{str(ans < 5).lower()},lt10:{str(ans < 10).lower()}}})"); asp.append([row(c, 'Minimum vieillesse') for c in ids4])
     asp.append(['pas de minimum vieillesse' in pg.evaluate("document.getElementById('sim-base').textContent")])
     pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true}})"); asp.append(['minimum vieillesse serait épargné' in txt('attal')])
     pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true,foyer:'couple',conj:300}})")
@@ -518,7 +521,7 @@ with sync_playwright() as p:
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,aspa:true}})"); asp.append([pg.evaluate("document.getElementById('f-aspa').hidden")])
     # review 60 : Zemmour, aides réservées « aux Français » (Européens compris : perte aussi pour un Européen) ; Retailleau, minimum vieillesse hors de la
     # condition de 5 ans (livret du 12/11/2026 : « maintien du délai de dix ans pour le minimum vieillesse ») : aucune perte pour un Européen
-    check(asp == [[[293], [], [], [], []], [[293], [], [], [], [-544]], [[293], [-544], [-544], [], [-544]], [[], [], [], [], []], [True], [True], [True, True, True], [True]],
+    check(asp == [[[293], [], [], [], []], [[293], [], [], [], [-544]], [[293], [-544], [-544], [], [-544]], [[], [], [], [], []], [[293], [], [-544], [], [-544]], [[], [], [], [], []], [True], [True], [True, True, True], [True]],
           f'simulateur : minimum vieillesse (hausse de Mélenchon, pertes selon la condition des minima, hors UE déjà soumis à 10 ans, gel d\'Attal, couple) {asp}')
     # --- review 55 (21/11/2026) : barème de l'impôt sur le revenu de Mélenchon (14 tranches, de 0 à 70 %, amendement n° I-316 du groupe LFI au budget
     # 2027 ; garantie : jusqu'à 4 000 € net par mois, pas plus d'impôt qu'au barème actuel), recalculé ici hors de l'app : même revenu imposable, décote et
