@@ -5982,6 +5982,42 @@ ADD('attal', {'id': 'places_creche', 'theme': 'social', 'title': '90 000 places 
 a = "plan de 280 Md€ d'économies par an dès 2032 annoncé à Toulon (21/11/2026 : aucune ventilation publiée au-delà du plan de 140 Md€, économies sans chiffrage indépendant)"
 MISS('zemmour', a, "plan annoncé à Toulon (21/11/2026) : 280 Md€ d'économies nettes en 2032 ; le plan signé Sarah Knafo ventile désormais 312 Md€ d'économies et 32 Md€ de dépenses nouvelles, sans reprise publique ligne à ligne retrouvée chez le candidat")
 
+# --- review 81 : objectifs d'effort de défense à 3 % du PIB (20/12/2026) ; registre S468
+D['asof'] = '20 décembre 2026'
+lpm81 = 'https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTA0325.html'
+cc_def81 = 'https://www.ccomptes.fr/sites/default/files/2026-11/20261201-note-thematique-Moyens-politique-de-Defense.pdf'
+pib30_courant81, pib30_202681 = 3399, 3187
+# Même règle que pour la recherche (review 22) : deux périmètres, milieu de la fourchette.
+large81 = (0.025 - 0.03) * pib30_202681
+mission81 = (75.7 / pib30_courant81 - 0.03) * pib30_202681
+attal_def81 = 'https://attalpresident.fr/programme/mesures/effort-de-defense-3-pour-cent-2032-3-5-pour-cent-2035'
+for cid, part, source, url, objectif, calendrier, note in (
+    ('lisnard', 1, lyon20, lyon_url20, "Porter l'effort de défense à 3 % du PIB en trois ans.",
+     "Objectif à trois ans, soit d'ici 2030 à partir de 2027 : écart entier compté en 2030.",
+     "L'annonce ne précise pas si le taux inclut les pensions. Le calcul ne suppose pas de recettes nouvelles pour financer cette hausse."),
+    ('attal', 0.7, 'Site de campagne de Gabriel Attal (2/12/2026)', attal_def81,
+     "Porter l'effort de défense à 3 % du PIB d'ici 2032 puis à 3,5 % en 2035.",
+     "Objectif de fin de mandat, sans niveau publié pour 2030 : 70 % de l'écart vers 3 %, comme pour l'objectif de recherche fixé à 2032.",
+     "L'annonce ne précise pas si le taux inclut les pensions. La cible de 3,5 % en 2035, déjà inscrite dans la loi, ne s'ajoute pas. Les autres projets de défense sans budget publié ne sont pas ajoutés."),
+):
+    a = annonce20(source, objectif, url)
+    ADD(cid, {'id': 'budget_defense', 'theme': 'depense', 'title': 'Effort de défense à 3 % du PIB',
+        'proposal': objectif, 'claimed': 'Pas de coût en euros annoncé', 'claimed_md': None,
+        'estimates': [a], 'consensus': 'isolé', 'verdict': 'faisable',
+        'obstacle': "Par les lois de finances, en ajustant la programmation militaire ; financement non précisé dans la mesure.",
+        'claude': {'id': 'budget_defense', 'central': round(part * (large81 + mission81) / 2, 1),
+                   'low': round(part * mission81, 1), 'high': round(part * large81, 1), 'method': 'ascendant',
+                   'formula': ("On compare 3 % à deux références en 2030 : 2,5 % du PIB au minimum pour l'effort national "
+                               "(pensions comprises), ou 75,7 Md€ courants pour la seule mission Défense hors pensions "
+                               "(75,7 / 3 399 ≈ 2,23 % du PIB). On multiplie chaque écart par le PIB 2030 en euros 2026 (3 187 Md€) "
+                               "et on prend le milieu de la fourchette. " + calendrier),
+                   'inputs': [{'label': 'Objectif publié', 'value': objectif, 'source': source, 'url': url},
+                              {'label': 'Trajectoire légale en 2030', 'value': 'Effort national : au moins 2,5 % du PIB ; crédits de la mission : 75,7 Md€ hors pensions', 'source': 'Loi du 16 août 2026, art. 1 et 3 (texte définitif à l’Assemblée nationale)', 'url': lpm81},
+                              {'label': 'Différence de périmètre', 'value': 'Les pensions sont exclues des crédits programmés, pas de l’effort au sens de l’OTAN (p. 7–8)', 'source': 'Cour des comptes, Les moyens de la politique de défense (1/12/2026)', 'url': cc_def81},
+                              {'label': 'PIB 2030', 'value': '3 399 Md€ courants, soit 3 187 Md€ en euros 2026 selon la convention commune', 'source': 'Scénario du Gouvernement (PLF 2027), avis HCFP 2026-5', 'url': 'https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf'}],
+                   'note': note}})
+MISS('lisnard', ", défense (hausse du budget des armées, sans montant ni date)", "")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

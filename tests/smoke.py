@@ -595,6 +595,14 @@ with sync_playwright() as p:
     r = pg.evaluate("""(()=>{ go('accueil'); const a=document.getElementById('poll-note'); go('cand'); const b=document.querySelector('#fhead .pdate'); go('accueil');
       return blackout ? a.hidden && !b : (!a.hidden && a.textContent.includes(D.sondages.date) && !!b && b.textContent.includes(D.sondages.date)); })()""")
     check(r, 'sondages : date de la moyenne affichée avec les intentions de vote')
+    # Même base pour les deux objectifs de défense ; le calendrier change la part comptée en 2030.
+    for cid, cout, calendrier in (('lisnard', '20,3', 'écart entier'), ('attal', '14,2', '70 %')):
+        pg.goto(f'{URL}#{cid}.budget_defense')
+        card = pg.locator(f'#m-{cid}-budget_defense .calc')
+        card.wait_for(state='visible')
+        calc = re.sub(r'\s+', ' ', card.inner_text())
+        check(all(s in calc for s in (cout, calendrier, '75,7', '2,5 %')),
+              f'{cid} : fiche défense accessible, coût et périmètres communs, échéance propre')
     # Vie quotidienne : chaque thème avec des propositions a son étiquette d'efficacité (calculée à partir des lectures)
     # bloc « études » retiré le 8/11/2026 : ni texte d'étude ni étiquette d'efficacité publiés ; chaque thème avec propositions garde ses sources
     check(pg.evaluate("Object.values(D.life).flat().every(x=>!('evidence' in x)&&!('evidence_level' in x)&&(!x.proposals.length||x.sources.length>0)) && !document.querySelector('.ev-tag')"), "Vie quotidienne : pas de bloc « études », des sources pour chaque thème avec propositions")
