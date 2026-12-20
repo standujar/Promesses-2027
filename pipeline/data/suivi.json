@@ -5205,14 +5205,14 @@
    "candidats": [
     "attal"
    ],
-   "mesure": null,
-   "sujet": "Attal : suspension pendant deux ans de l'imposition des plus-values des résidences secondaires (dates non publiées)",
+   "mesure": "plus_values_logements",
+   "sujet": "Attal : suspension pendant deux ans de l'imposition des plus-values sur les ventes de logements (dates non publiées)",
    "detail": "C. Géraud, responsable de la communication et du porte-parolat de la campagne (LCP, 3/09/2026, https://lcp.fr/actualites/presidentielle-gabriel-attal-presente-son-equipe-de-campagne-et-promet-de-ne-pas-faire), sur RCF le 12/11 (https://www.rcf.fr/articles/actualite/celine-giraud-gabriel-attal-devoile-ses-ambitions-pour-le-logement-et-la) : « suspendre pendant deux ans la fiscalité sur les plus-values de vente des résidences secondaires ». Mesure temporaire : si elle commence avec la première loi de finances du mandat (2028), elle s'achève avant 2030, sans effet sur le solde de 2030 → liste « non comptée » avec la raison. À chiffrer (rendement de l'imposition des plus-values immobilières des particuliers, part des résidences secondaires) si des dates publiées la font courir en 2030. Banque nationale d'investissement dans le logement : la citation du candidat (franceinfo, reprise par Batiactu le 13/11) ne la réserve pas aux jeunes ; texte de la liste corrigé. Revue du 16/11 : compte rendu de l'entretien à Sud Ouest du 11/11 sur le site de campagne (https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement) : « une exonération totale des plus-values immobilières pendant deux ans pour les particuliers qui vendent une résidence secondaire » ; dates toujours non publiées, ligne non comptée inchangée. Revue du 26/11 : compte rendu de l'audition par la Fédération française du bâtiment (site de campagne, 23/11, https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires) : « une exonération de la taxation des plus-values immobilières pendant deux ans pour encourager les transactions », sans la limiter aux résidences secondaires dans ce texte (sources des 11 et 12/11 : résidences secondaires) ; dates toujours non publiées, ligne non comptée inchangée.",
    "echeance": null,
    "statut": "ouvert",
    "cree": "2026-11-13",
-   "maj": "2026-11-26",
-   "resolution": null
+   "maj": "2026-12-20",
+   "resolution": "Fiche ajoutée : le livret (https://doc.attal.app/programme.pdf, p. 56) et la page du 2/12 (https://attalpresident.fr/programme/mesures/deux-ans-sans-impot-plus-value-immobiliere) visent les ventes de logements, et non les seules résidences secondaires. La résidence principale est déjà exonérée (https://www.service-public.gouv.fr/particuliers/vosdroits/F10864). Garder hors total faute de date d'application ; coût en 2030 à établir seulement si la mesure y est en vigueur, en isolant les recettes visées et le traitement des prélèvements sociaux."
   },
   {
    "id": "S308",
@@ -7733,15 +7733,17 @@
    ],
    "mesure": [
     "csg",
-    "places_creche"
+    "places_creche",
+    "donations_petits_enfants",
+    "plus_values_logements"
    ],
-   "sujet": "Livret du 2/12 : tranche de CSG, crèches et ventilation des économies",
+   "sujet": "Livret du 2/12 : tranche de CSG, crèches, donations, logement et ventilation des économies",
    "detail": "https://doc.attal.app/programme.pdf, p. 17 (CSG), p. 21 (tableau du plan), p. 46 (crèches), p. 53 (donations), p. 56–57 (logement). La page dédiée (https://attalpresident.fr/programme/mesures/droit-au-brut) vise les 3 000 premiers euros bruts pour tous les salariés ; le livret emploie « salaires inférieurs » dans l'encadré de coût.",
    "echeance": "2026-12-23",
    "statut": "ouvert",
    "cree": "2026-12-20",
    "maj": "2026-12-20",
-   "resolution": "Écrit explicite de la page appliqué (calcul déjà plafonné à 270 €), calendrier et chiffre du camp actualisés ; plan de places en crèche compté avec le repère de la Cour des comptes qui sert aussi au contrôle ascendant de la fiche Mélenchon ; l'étude Montaigne de 2022 inclut des modes d'accueil autres que les seules crèches. Ventilation des économies signalée sans assimiler les annonces cumuls et les flux 2030. Donations aux petits-enfants (seuil à 100 000 €), exonération temporaire des plus-values et banque du logement : vérifier bases 2030 et chevauchements avant chiffrage."
+   "resolution": "Écrit explicite de la page appliqué (calcul déjà plafonné à 270 €), calendrier et chiffre du camp actualisés ; plan de places en crèche compté avec le repère de la Cour des comptes qui sert aussi au contrôle ascendant de la fiche Mélenchon ; l'étude Montaigne de 2022 inclut des modes d'accueil autres que les seules crèches. Ventilation des économies signalée sans assimiler les annonces cumuls et les flux 2030. Le seuil des donations aux petits-enfants est publié par le camp (https://attalpresident.fr/programme/mesures/faciliter-donations) ; fiche hors total, car les 5,1 Md€ de 2025 (https://www.budget.gouv.fr/documentation/file-download/34339, ligne 1705) regroupent toutes les donations et le coût n'est pas reproductible pour le seul lien grand-parent/petit-enfant (même règle que pour Lisnard et Zemmour). Fiche sur les plus-values : périmètre corrigé, voir S307. Banque du logement : le livret décrit une prise de participation, pas une subvention à hauteur du prix ; plafond, risques pris en charge et coût pour le solde non établis. La page Auto-TPE remontée le 20/12 date du 23/07/2026 (https://attalpresident.fr/programme/mesures/statut-auto-tpe) et ne fixe pas de changement de cotisations : aucune mesure fiscale nouvelle à chiffrer."
   },
   {
    "id": "S467",
