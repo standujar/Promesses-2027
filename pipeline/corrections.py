@@ -6053,6 +6053,38 @@ MISS('le-pen', "recentralisation de l'aide sociale à l'enfance par l'État, reb
 MISS('melenchon', "accompagnement des jeunes majeurs de l'aide sociale à l'enfance jusqu'à 25 ans et ratio moyen de 5 enfants par adulte en crèche (coûts non publiés)",
      "recentralisation de l'aide sociale à l'enfance et prolongation de l'accompagnement des jeunes majeurs jusqu'à 25 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; coûts de l'extension et des moyens supplémentaires non établis), ratio moyen de 5 enfants par adulte en crèche (coût non publié)")
 
+# --- review 83 : donations aux petits-enfants et plus-values sur les logements (20/12/2026) ; registre S307 et S466
+D['asof'] = '20 décembre 2026'
+a = annonce20('Site de campagne de Gabriel Attal, « Faciliter les donations aux nouvelles générations » (29/09/2026)',
+              "« Chaque grand-parent pourra donner jusqu'à 100 000 euros sans impôt à chacun de ses petits-enfants. »",
+              'https://attalpresident.fr/programme/mesures/faciliter-donations')
+ADD('attal', {'id': 'donations_petits_enfants', 'theme': 'fiscalite', 'title': 'Donations aux petits-enfants : abattement à 100 000 €',
+    'proposal': "Porter de 31 865 € à 100 000 € l'abattement de droit commun sur les donations de chaque grand-parent à chaque petit-enfant.",
+    'claimed': 'Pas de coût annoncé', 'claimed_md': None, 'estimates': [a], 'consensus': 'isolé', 'verdict': 'faisable',
+    'obstacle': "Par une modification du code général des impôts ; financement non précisé dans la mesure.",
+    'claude': {'id': 'donations_petits_enfants', 'central': 0, 'low': 0, 'high': 0, 'method': 'ascendant',
+        'formula': "On connaît le seuil, pas l'assiette. Les recettes publiques regroupent toutes les donations : pour calculer la perte, il faut la part des droits payés sur les donations des grands-parents et la distribution des montants imposables après les autres exonérations.",
+        'inputs': [{'label': 'Abattement de droit commun actuel', 'value': '31 865 € par grand-parent et par petit-enfant, renouvelable tous les quinze ans', 'source': 'Service Public, Droits de donation', 'url': 'https://www.service-public.gouv.fr/particuliers/vosdroits/F14205?lang=fr'},
+                   {'label': 'Exonération distincte', 'value': "Un don familial d'argent peut bénéficier de 31 865 € en plus, notamment si le grand-parent a moins de 80 ans et le petit-enfant est majeur ou émancipé", 'source': 'DGFiP, Dons exonérés', 'url': 'https://www.impots.gouv.fr/particulier/dons-exoneres'},
+                   {'label': 'Recettes en 2025', 'value': '5,1 Md€ pour toutes les donations confondues (ligne 1705), pas les seules donations aux petits-enfants', 'source': 'Projet de loi de finances 2027, Évaluation des voies et moyens I', 'url': 'https://www.budget.gouv.fr/documentation/file-download/34339'}],
+        'note': "Le plafond de 100 000 € est publié pour les donations aux petits-enfants ; pas de nouveau barème publié pour les transmissions aux petits-neveux et petites-nièces ni de modification chiffrée des droits de succession."}})
+MISS('attal', "donations facilitées aux petits-enfants (fiscalité des donations des grands-parents alignée sur celle des parents aux enfants, entretien à Sud Ouest du 11/11/2026), petits-neveux et petites-nièces et transmission des exploitations agricoles (abattements et coût non publiés)",
+     "donations facilitées aux petits-neveux et petites-nièces et transmission des exploitations agricoles (nouveaux paramètres non publiés)")
+
+a = annonce20('Site de campagne de Gabriel Attal, « Deux ans sans impôt sur la plus-value immobilière » (2/12/2026)',
+              '« Exonérer d’impôt sur la plus-value les ventes de logements pendant deux ans pour remettre des biens sur le marché. »',
+              'https://attalpresident.fr/programme/mesures/deux-ans-sans-impot-plus-value-immobiliere')
+ADD('attal', {'id': 'plus_values_logements', 'theme': 'fiscalite', 'title': 'Ventes de logements : deux ans sans impôt sur la plus-value',
+    'proposal': "Exonérer pendant deux ans les ventes de logements de l'impôt sur la plus-value.",
+    'claimed': 'Pas de coût annoncé', 'claimed_md': None, 'estimates': [a], 'consensus': 'isolé', 'verdict': 'faisable',
+    'obstacle': "Par une modification du code général des impôts ; dates d'application non publiées.",
+    'claude': {'id': 'plus_values_logements', 'central': 0, 'low': 0, 'high': 0, 'method': 'ascendant',
+        'formula': "Les dates ne sont pas publiées. Si l'exonération se termine avant 2030, aucun effet direct en 2030. Si elle s'applique en 2030, il faut isoler les recettes sur les ventes de logements déjà imposées, sans compter la résidence principale, déjà exonérée.",
+        'inputs': [{'label': 'Périmètre annoncé', 'value': a['value'], 'source': a['source'], 'url': a['url']},
+                   {'label': 'Droit actuel', 'value': "La résidence principale est déjà exonérée ; d'autres ventes sont exonérées selon la durée de détention ou la situation du vendeur", 'source': 'Service Public, Impôt sur le revenu — plus-value immobilière', 'url': 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10864'}],
+        'note': "La proposition écrite vise les logements, pas seulement les résidences secondaires. Elle ne précise pas si les prélèvements sociaux sont également supprimés."}})
+MISS('attal', ", suspension pendant deux ans de l'imposition des plus-values de cession des résidences secondaires (porte-parole de campagne, RCF, 12/11/2026 : mesure temporaire, dates non publiées ; achevée avant 2030 si elle commence avec la première loi de finances du mandat, sans effet sur le solde de 2030)", "")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

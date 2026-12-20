@@ -612,6 +612,16 @@ with sync_playwright() as p:
         check(destinataire in text and re.sub(r'\s+', ' ', calc.locator('b').first.inner_text()).startswith('Notre calcul : 0 Md€/an')
               and 'L. 521-2' in text and 'le juge' in text.lower(),
               f'{cid} : allocations de placement à effet net nul, destinataire propre et droit actuel dans la fiche')
+    for mid, preuves in (
+        ('donations_petits_enfants', ('31 865 €', '100 000 €', 'toutes les donations')),
+        ('plus_values_logements', ('pendant deux ans', 'dates', 'déjà exonérée')),
+    ):
+        pg.goto(f'{URL}#attal.{mid}')
+        card = pg.locator(f'#m-attal-{mid}')
+        card.locator('.calc').wait_for(state='visible')
+        text = re.sub(r'\s+', ' ', card.inner_text()).lower()
+        check('non chiffrable' in card.locator('.ours').inner_text() and all(p in text for p in preuves),
+              f'Attal : {mid}, fiche ouverte avec le droit de référence, sans faux coût à zéro')
     # Vie quotidienne : chaque thème avec des propositions a son étiquette d'efficacité (calculée à partir des lectures)
     # bloc « études » retiré le 8/11/2026 : ni texte d'étude ni étiquette d'efficacité publiés ; chaque thème avec propositions garde ses sources
     check(pg.evaluate("Object.values(D.life).flat().every(x=>!('evidence' in x)&&!('evidence_level' in x)&&(!x.proposals.length||x.sources.length>0)) && !document.querySelector('.ev-tag')"), "Vie quotidienne : pas de bloc « études », des sources pour chaque thème avec propositions")

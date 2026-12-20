@@ -229,6 +229,7 @@ D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Attal : la baisse de C
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Zemmour : la nouvelle ventilation du plan signé Sarah Knafo est signalée, sans attribuer automatiquement chacune de ses lignes au candidat."}))
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Défense : les objectifs de Lisnard et d’Attal sont chiffrés sur la même base. Lisnard vise 3 % du PIB en trois ans, Attal en 2032. Les fiches montrent l’écart selon que les pensions militaires sont incluses ou non."}))
 D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Protection de l'enfance : les fiches de Retailleau et d'Attal distinguent le versement des allocations à un autre destinataire des dépenses nouvelles. La réaffectation n'est pas comptée comme une économie."}))
+D['changelog'].insert(0,typo({'date':'20/12/2026','text':"Attal : deux fiches précisent l'abattement de 100 000 € pour les donations aux petits-enfants et les deux ans d'exonération sur les ventes de logements. Faute de données ou de calendrier, aucun montant n'est ajouté au total de 2030."}))
 json.dump(D,open('promesses-2027-data.json','w'),ensure_ascii=False,indent=1)
 t=open('template.html').read().replace('/*__DATA__*/', json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
 open('promesses-2027.html','w').write(t)
