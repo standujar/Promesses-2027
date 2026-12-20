@@ -5858,6 +5858,130 @@ m['estimates'].append({"source": "Sud Radio avec AFP, extraits du Pari de la vé
 D['asof'] = '10 décembre 2026'
 MISS_ADD('le-pen', "hausse de 230 à 330 € selon l'âge pour les apprentis, avec le même montant annoncé pour leur employeur (intervention publiée le 2/12 ; périodicité et barème non précisés)")
 
+# --- review 80 : annonces des 11–20/12 (20/12/2026) ; registre S438, S459 à S468
+D['asof'] = '20 décembre 2026'
+def annonce20(source, value, url):
+    return {'source': source, 'year': 2026, 'value': value, 'low_md': None, 'high_md': None, 'url': url}
+
+# Outre-mer : ne pas compter deux fois une enveloppe et ses opérations ; retrancher les crédits déjà prévus s'ils sont ventilés.
+m = M('le-pen', 'outre-mer')
+a = annonce20('Marine Le Pen, discours de Bouéni (13/12/2026)', "Dotation de l'État pour l'eau dans les Outre-mer au budget rectificatif 2027 ; objectif à Mayotte : eau potable partout en 18 mois.", 'https://marinelepen.com/actualites/discours-de-marine-a')
+m['estimates'].append(a)
+m['claude']['note'] += " À Mayotte, la candidate annonce une dotation pour l'eau gérée par les préfets et un objectif de 18 mois. Second pôle hospitalier et modernisation du CHM : des projets d'investissement existent déjà. Aucune dépense supplémentaire identifiable ni ventilation de la loi-programme dans ce discours."
+M('le-pen','octroi-de-mer')['estimates'].append(annonce20('Antenne Réunion, entretien de Marine Le Pen (14/12/2026)', "Suppression de l'octroi de mer sur les produits qui ne concurrencent pas la production locale ; compensation des collectivités.", 'https://www.linfo.re/la-reunion/societe/marine-le-pen-a-la-reunion-on-supprime-l-octroi-de-mer-sur-les-produits-ne-concurrencant-pas-la-production-locale'))
+om_lfi = annonce20('La France insoumise, plan Outre-mer (11/12/2026), p. 8', '« Nous engagerons 2 milliards par an, soit 10 milliards sur tout le quinquennat, pour le mettre en œuvre et répondre aux besoins des territoires ultramarins. »', 'https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_version-web.pdf')
+eau_g = annonce20('Guadeloupe La 1ère, meeting de Capesterre-Belle-Eau (18/12/2026)', "Plan pour l'eau de 2,3 Md€ sur le mandat, dont 670 M€ la première année ; opération d'intérêt national de sept ans.", 'https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-jean-luc-melenchon-fait-le-plein-lors-de-son-meeting-a-capesterre-belle-eau-1768709.html')
+ADD('melenchon', {'id': 'outre-mer', 'theme': 'depense', 'title': 'Outre-mer : 2 Md€ par an',
+    'proposal': "Engager un plan pluriannuel pour les canalisations, les énergies renouvelables et l'agriculture et pour développer les services publics en outre-mer, à hauteur de 2 Md€ par an sur le mandat.",
+    'claimed': '2 Md€ par an, 10 Md€ sur le quinquennat', 'claimed_md': -2, 'estimates': [om_lfi, eau_g],
+    'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': 'Par les lois de finances ; financement non précisé dans la mesure.',
+    'claude': {'id': 'outre-mer', 'central': -2, 'low': -2, 'high': -2, 'method': 'enveloppe (camp)',
+        'formula': "Enveloppe écrite de 2 Md€ par an sur le quinquennat, en entier en 2030, et non une hausse progressive jusqu'à un niveau de fin de mandat.",
+        'inputs': [{'label': 'Enveloppe annuelle', 'value': om_lfi['value'], 'source': om_lfi['source'], 'url': om_lfi['url']}],
+        'note': "Les annonces nationales sur le SMIC, le point d'indice et les APL ne sont pas ajoutées de nouveau. Pas de montant ajouté pour l'eau en Guadeloupe : le camp ne distingue pas la part déjà incluse dans l'enveloppe outre-mer ni la part financée par les administrations publiques."}})
+MISS_ADD('melenchon', "plan Outre-mer : plafonner à 25 % les parts de marché des groupes de distribution, contrôler les tarifs aériens et réserver 50 % des recrutements publics à des recrutements locaux (effet budgétaire non établi) ; accord LFI–Les Écologistes : abandon du canal Seine-Nord et du Lyon–Turin, arrêt des petits réacteurs modulaires, moratoire sur Cigéo (aucune économie nette chiffrée), parc social d'un million de véhicules électriques (financement non publié)")
+
+# Lisnard : résultats en année pleine selon les règles communes, sans reprendre les économies globales du camp.
+lyon20 = 'Nouvelle Énergie, meeting de Lyon du 13 décembre (compte rendu du 18/12/2026)'
+lyon_url20 = 'https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/'
+m = M('lisnard', 'fonction'); k = m['claude']
+assert (k['central'], k['low'], k['high']) == (9.0, 3.1, 14.3)
+_r61('lisnard','fonction','proposal',[("400 000 à 450 000 postes publics", "450 000 postes publics"), ("environ 720 000 postes", "750 000 postes")],k=m)
+_r61('lisnard','fonction','obstacle',[("400 000 à 450 000 postes en net", "450 000 postes en net")],k=m)
+m.update(claimed="Près de 30 Md€ d'économies en année pleine (France 2, 10/12/2026) ; ventilation par service non publiée", claimed_md=30)
+postes20 = annonce20('Nouvelle Énergie, compte rendu de L’Heure de vérité (France 2, 10/12/2026)', '750 000 postes administratifs retirés, 300 000 agents réaffectés au terrain, soit 450 000 postes supprimés en net ; près de 30 Md€ en année pleine selon le camp.', 'https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/')
+m['estimates'].extend([postes20, annonce20(lyon20, '450 000 postes en moins sur cinq ans.', lyon_url20)])
+k['inputs'].append({'label': 'Nouvel objectif (10/12/2026)', 'value': postes20['value'], 'source': postes20['source'], 'url': postes20['url']})
+post20 = _md(450000, 0.7)
+_r61('lisnard','fonction','formula',[("425 000 postes (milieu de la fourchette publiée, 400 000 à 450 000 en net) × 70 % × 29,35 k€ = 8,73", f"450 000 postes en net × 70 % × 29,35 k€ = {_fr(post20, 2)}"), ("≈ +9,0 Md€", f"≈ +{_fr(post20 + 0.26)} Md€"), ("haute, plan entièrement réalisé en 2030, au haut de la fourchette", "haute, plan entièrement réalisé en 2030")])
+k['central'] = round(post20 + 0.26, 1)
+a = ' Grand Oral BFMTV-Le Figaro (22/11/2026, compte rendu du parti du 23/11) :'; assert a in k['note']
+k['note'] = k['note'].split(a)[0] + " Le 10/12 puis à Lyon le 13/12, 450 000 postes en moins remplacent la fourchette de novembre. Les quelque 30 Md€ annoncés ne précisent pas la part rendue aux agents. La règle commune conserve 29,35 k€ par poste net, la ventilation par service n'étant pas publiée."
+sl = C['lisnard']['sim']; sl['fonctionnaires'] = "450 000 postes publics supprimés sur le mandat, au fil des départs ; ARS et DREAL supprimées."
+
+m = M('lisnard', 'csg_actifs'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (-27.8, -31.6, -25.9)
+m['proposal'] = "Abaisser la CSG sur les revenus d'activité de 9,2 % à 6,2 %, sans hausse du coût du travail."
+m['estimates'].append(annonce20(lyon20, '« Une baisse de trois points de la CSG sur les revenus du travail, de 9,2 % à 6,2 % »', lyon_url20))
+k.update(central=-32.0, low=-36.0, high=-29.8,
+    formula="3 points × 12,0 Md€ par point (revenus d'activité, DSS 2025) = 36,0 Md€. La déductibilité des 2,4 points de CSG et du demi-point de CRDS est comptée dans l'autre fiche ; la baisse de taux réduit alors la base déduite de 3 points et rapporte 36 × 11,0 % d'impôt sur le revenu : −32,0 Md€ nets. Bornes : −36,0 sans impôt récupéré et −29,8 au taux de 17,1 %.",
+    note="Taux de 6,2 % à Lyon le 13/12/2026, au lieu de 6,6 % annoncé en octobre. Même traitement que pour les autres baisses de prélèvement déductible. Baisse sans calendrier : entière en 2030 ; aucun financement annoncé n'est soustrait de la baisse elle-même.")
+_r61('lisnard','cotisations','formula',[("31,2 Md€ de CSG en moins, −27,8 sur le solde", "36,0 Md€ de CSG en moins, −32,0 sur le solde"), ("≈ 17 Md€ la première année, ≈ 89 Md€ à terme", "≈ 12 Md€ la première année, ≈ 84 Md€ à terme")])
+socle = sl['salaire_net']['socle']
+socle.update(gain_mensuel=round(socle['ref']*0.03*0.9825/0.78,1), court='CSG ramenée de 9,2 % à 6,2 %',
+    note="Baisse de la CSG sur les revenus d'activité de 9,2 % à 6,2 % : 3 points sur 98,25 % du salaire brut (brut ≈ net / 0,78), au prorata du revenu")
+
+# Le candidat écarte explicitement l'ancienne suppression de l'abattement de 10 %.
+C['lisnard']['measures'].remove(M('lisnard', 'abattement_pensions'))
+del sl['abattement_pensions']
+sl['retraites_actuels'] = sl['retraites_actuels'].split(' ; abattement fiscal')[0] + '.'
+m = M('lisnard', 'retraites')
+m['proposal'] = m['proposal'].replace('capitalisation collective obligatoire', 'capitalisation individuelle obligatoire')
+m['estimates'].append(annonce20(lyon20, 'Étage de capitalisation obligatoire et individuelle, en complément de la répartition ; âge de départ choisi selon les cotisations.', lyon_url20))
+m['claude']['note'] += " À Lyon, le candidat parle d'un étage individuel transmissible et d'un âge choisi selon les cotisations, sans préciser comment ce choix s'articule avec le seuil de 65 ans ni dater la transition."
+
+m = M('lisnard', 'aides5'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (2.3, 1.7, 3.2)
+m['title'] = 'Aides après 10 ans de résidence'
+_r61('lisnard','aides5','proposal',[("au moins cinq ans", "au moins dix ans")],k=m)
+m.update(claimed='Non chiffré dans la version du 13/12/2026', claimed_md=None)
+m['estimates'].append(annonce20(lyon20, 'Dix années de résidence régulière pour accéder aux prestations non contributives.', lyon_url20))
+k.update(central=0, low=0, high=0, nc=True,
+    formula="La version de Lyon exige dix ans, contre cinq dans le programme antérieur. Le chiffrage de la condition de cinq ans ne mesure pas les prestations versées sous le nouveau seuil.",
+    note="Pas de répartition retrouvée des prestations visées selon dix ans de résidence. Les chiffres ci-dessous documentent l'ancienne version, pas l'économie supplémentaire apportée par le seuil annoncé à Lyon.")
+sl['etr'].update(af='lt10', apl='lt10', minima='lt10')
+
+accise20 = annonce20('Direction du budget, PLF 2027, Voies et moyens I, p. 37 (ligne 1503)', 'Accise nette sur l’électricité, part État : 5,4 Md€ en 2025, 4,4 en prévision révisée 2026 et 5,1 en 2027.', 'https://www.budget.gouv.fr/documentation/file-download/34339')
+ADD('lisnard', {'id': 'accise_electricite', 'theme': 'fiscalite', 'title': "Suppression de la part de l'État de l'accise électrique",
+    'proposal': "Supprimer la part revenant à l'État dans l'accise sur l'électricité. Les parts affectées à d'autres entités ne sont pas visées.",
+    'claimed': 'Environ 5 Md€ par an', 'claimed_md': -5,
+    'estimates': [annonce20(lyon20, "Supprimer la part de l’État dans l'accise sur l’électricité : environ 5 Md€ de fiscalité en moins chaque année.", lyon_url20), accise20],
+    'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': 'Par la loi de finances ; financement non précisé dans la mesure.',
+    'claude': {'id': 'accise_electricite', 'central': -5.4, 'low': -5.8, 'high': -4.7, 'method': 'ascendant',
+        'formula': "Part nette État du PLF 2027 : 5,1 Md€. Part entreprises 37 % (règle commune énergie) × 16 % d'IS récupéré (taux normal de 20 % dans le programme) ; part restante 63 % × 20 % de TVA perdue sur l'accise. Solde : −5,1 × (1 − 0,37 × 0,16 + 0,63 × 0,20) ≈ −5,4. Même calcul sur l'exécution 2025 et le révisé 2026 en bornes.",
+        'inputs': [{'label': 'Part État nette, hors transferts', 'value': accise20['value'], 'source': accise20['source'], 'url': accise20['url']}],
+        'note': "Transferts aux collectivités et péréquation exclus. En entier en 2030 en l'absence de calendrier. Les 300 € annoncés en moyenne ne donnent pas la réduction de taxe par kWh pour chaque type de contrat ; le simulateur ne distingue pas l'électricité du gaz."}})
+sl['tous'].append("Suppression de la part de l'État de l'accise électrique : gain non calculé ici, le profil ne distingue pas l'électricité du gaz.")
+MISS_ADD('lisnard', "libre choix entre Assurance maladie et assureur à but non lucratif, avec couverture obligatoire sans sélection (18 Md€ de surcoût attribués à la double gestion selon le candidat, pas d'économie nette vérifiée) ; cotisations supprimées douze mois pour les jeunes entrepreneurs (public et assiette non publiés)")
+
+# Philippe : le financement annoncé suppose l'accord du régime complémentaire. Pas de flux daté pour 2030.
+m = M('philippe','retraites'); k = m['claude']
+m['proposal'] += " Amorcer la capitalisation avec les excédents de l'Agirc-Arrco ; âge sans décote maintenu à 67 ans."
+m['estimates'].append(annonce20('Capital, Édouard Philippe face aux petits patrons sur LCI (16/12/2026)', "L'Agirc-Arrco financerait l'amorçage par un excédent présenté comme proche de 2 points de cotisation.", 'https://www.capital.fr/votre-retraite/500-euros-sur-un-plan-d-epargne-retraite-des-votre-premier-contrat-ce-que-propose-edouard-philippe-1532746'))
+V('philippe', 'retraites', 'faisable', 'sous_conditions', "Par la loi ; le financement de la capitalisation par les excédents de l'Agirc-Arrco suppose l'accord des partenaires sociaux qui gèrent le régime.")
+a = "financement et classement du fonds non publiés, 0"; assert a in k['formula']; k['formula'] = k['formula'].replace(a, "excédents de l'Agirc-Arrco annoncés le 16/12/2026 pour amorcer le régime ; montant transféré en 2030 et classement du fonds non établis, non compté")
+
+# Retailleau : ne pas confondre le référendum constitutionnel daté avec la consultation annoncée auparavant sur la règle d'or.
+m = M('retailleau','regle_or')
+m['estimates'].append(annonce20('Le Grand Continent, entretien de Bruno Retailleau (14/12/2026)', "Révision constitutionnelle déposée au Sénat le 25 mai et référendum le 3 octobre 2027 ; règle d'or reprise du texte voté en 2011.", 'https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/'))
+m['claude']['note'] += " Le 14/12, le candidat évoque une révision intégrant la règle d'or et un référendum constitutionnel le 3 octobre 2027, sans attribuer explicitement cette date au seul texte sur la règle d'or."
+MISS_ADD('retailleau', "plan de protection de l'enfance (15/12) : attestation annuelle pour les adultes travaillant auprès d'enfants, réattribution des allocations de l'enfant placé, une Maison des enfants par tribunal judiciaire d'ici 2030, pourvoir 30 000 postes vacants de l'aide sociale à l'enfance et revaloriser de 20 % les salaires (rémunérations de départ et financement non publiés)")
+
+# Attal : la page dédiée est explicite sur une tranche de salaire, ce que le calcul existant approchait déjà.
+att20 = annonce20('Attal, programme « Le droit au brut » (2/12/2026)', '« Sur les 3 000 premiers euros bruts de leur salaire. » « La mesure coûte environ 40 milliards d’euros. » Application dès l’été 2027.', 'https://attalpresident.fr/programme/mesures/droit-au-brut')
+m = M('attal','csg'); k = m['claude']
+m.update(proposal="Supprimer dès l'été 2027 la CSG sur les 3 000 premiers euros bruts du salaire de tous les salariés, jusqu'à 270 € nets par mois selon le candidat.",
+    claimed="Environ 40 Md€ par an selon la page dédiée et le livret du 2/12/2026 (contre 50 Md€ annoncés à l'oral en novembre)", claimed_md=-40)
+m['estimates'].insert(0, att20)
+m['obstacle'] = "Par la loi de financement de la Sécurité sociale ; compensation par des économies sur l'État, les collectivités et les prestations, dont une partie n'est pas chiffrable."
+k['note'] = _nb(k['note']).replace("Baisse sans calendrier : comptée entière en 2030", "Baisse annoncée pour l'été 2027 : comptée entière en 2030")
+a = "Coût de 50 Md€ : chiffre du camp"; i = k['note'].index(a)
+k['note'] = k['note'][:i] + " Page dédiée : 3 000 premiers euros bruts pour tous les salariés, et non une exclusion des salaires au-dessus de 3 000 €. Le livret parle de salaires « inférieurs à 3 000 € bruts » dans son encadré de financement, mais annonce le gain pour tous les salariés. Le calcul retient le barème explicite de la page : 3 000 € × 98,25 % × 9,2 % ≈ 271 €, cohérent avec le plafond de 270 € retenu. Le chiffre de 40 Md€ remplace celui de novembre dans les chiffres du camp, il ne remplace pas notre calcul."
+sn = C['attal']['sim']['salaire_net']; sn['note'] = sn['note'].replace('16/11/2026', '2/12/2026') + " ; la page dédiée vise les 3 000 premiers euros bruts de chaque salaire."
+a = "reste du plan de 150 Md€ non ventilé, « aux deux tiers sur les dépenses sociales » (site de campagne, 3/07/2026), dont le frein d'urgence de 20 Md€ (contenu non publié)"
+MISS('attal', a, "plan de 150 Md€ : livret du 2/12, 20 Md€ annoncés à l'été 2027, 32 au budget 2028 et 98 cumulés sur 2029–2032 ; lignes non couvertes par une fiche non comptées faute de chiffrage indépendant ou d'assiette publiée")
+a = annonce20('Attal, « Prenons un temps d’avance » (2/12/2026), p. 46', '« Ouvrir 90 000 places en crèche en 5 ans. »', 'https://doc.attal.app/programme.pdf')
+ADD('attal', {'id': 'places_creche', 'theme': 'social', 'title': '90 000 places en crèche', 'proposal': 'Ouvrir 90 000 places en crèche en cinq ans.',
+    'claimed': 'Non chiffré par le camp', 'claimed_md': None, 'estimates': [a], 'consensus': 'isolé', 'verdict': 'sous_conditions',
+    'obstacle': 'Par les lois de finances et de financement de la Sécurité sociale ; places à ouvrir avec les gestionnaires et collectivités ; professionnels à former et recruter.',
+    'claude': {'id': 'places_creche', 'central': -0.82, 'low': -1.72, 'high': -0.59, 'method': 'ascendant',
+        'formula': "Coût public annuel de référence de la Cour des comptes, aussi utilisé en contrôle ascendant pour le plan de Mélenchon : 90 000 places × 13 000 € × 70 % en 2030 ≈ −0,82 Md€. Borne basse : en plus 50 000 € par place de construction sur cinq ans (−0,90 Md€) ; borne haute : la moitié des places ouvertes.",
+        'inputs': [{'label': 'Plan sur cinq ans', 'value': a['value'], 'source': a['source'], 'url': a['url']},
+                   {'label': 'Coût public annuel par place', 'value': '13 000 €, hors préscolarisation et investissement (p. 170)', 'source': CC_AJE_S, 'url': CC_AJE}],
+        'note': "L'étude Montaigne sur Mélenchon inclut d'autres modes de garde en plus des crèches et un service public de la petite enfance ; ses coûts ne sont pas repris au prorata. Pas de gratuité publiée. La formation de 200 000 professionnels d'ici 2030 n'est pas ajoutée : son financement n'est pas précisé."}})
+
+# Zemmour : distinguer le chiffre repris en discours et la nouvelle ventilation publiée au nom de son autrice.
+a = "plan de 280 Md€ d'économies par an dès 2032 annoncé à Toulon (21/11/2026 : aucune ventilation publiée au-delà du plan de 140 Md€, économies sans chiffrage indépendant)"
+MISS('zemmour', a, "plan annoncé à Toulon (21/11/2026) : 280 Md€ d'économies nettes en 2032 ; le plan signé Sarah Knafo ventile désormais 312 Md€ d'économies et 32 Md€ de dépenses nouvelles, sans reprise publique ligne à ligne retrouvée chez le candidat")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
@@ -5912,7 +6036,7 @@ P={'le-pen':("Promet 140 Md€ d'économies nettes d'ici 2032, 30 Md€ de baiss
 'glucksmann':("Promet le retour à 62 ans, un SMIC à 1 700 € net, 200 Md€ d'investissement public écologique sur le quinquennat et une taxe sur les très gros héritages pour baisser la CSG sur les salaires.","l'accord des autres pays européens, pour la saisie des avoirs russes, et le risque de censure, pour la CSG progressive."),
 'retailleau':("Promet 197 Md€ d'économies par an en 2032, 51 Md€ de baisses d'impôts, un âge minimal de 63 ans et un référendum sur l'immigration.","la révision de la Constitution, pour le référendum sur l'immigration, les aides réservées après cinq ans, les peines planchers et la règle d'or."),
 'attal':("Promet la suppression de la CSG sur les salaires, jusqu'à 270 € nets par mois, la fin de l'âge légal de départ, 100 000 postes publics en moins, le gel des prestations en 2028 et l'équilibre budgétaire en 2037.","la révision de la Constitution, pour la règle d'or, les quotas d'immigration et les États-Unis d'Europe, qui demandent aussi un nouveau traité européen."),
-'lisnard':("Promet 80 Md€ d'économies la première année puis 200 Md€ par an, dont 60 % rendus en baisses de cotisations.","la révision de la Constitution, pour le référendum élargi, les aides réservées après cinq ans de résidence et les demandes d'asile dans les consulats."),
+'lisnard':("Promet 80 Md€ d'économies la première année puis 200 Md€ par an, dont 60 % rendus en baisses de cotisations.","la révision de la Constitution, pour le référendum élargi, les aides réservées après dix ans de résidence et les demandes d'asile dans les consulats."),
 'zemmour':("Promet 280 Md€ d'économies par an dès 2032, la suppression de la CSG sur les revenus d'activité et des impôts de production, la fin des droits de succession en ligne directe, une assurance chômage limitée à un an, des aides réservées aux Français et l'expulsion des étrangers au chômage depuis plus de six mois.","la révision de la Constitution, pour les aides réservées aux Français et la fin du regroupement familial.")}
 MEN=D['statu_quo']['menages']
 def fr(x): return (('+' if x>0 else '−' if x<0 else '')+f"{abs(x):.1f}".replace('.',','))
