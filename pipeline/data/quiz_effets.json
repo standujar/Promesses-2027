@@ -3722,56 +3722,6 @@
 }
 ]
 },
-"melenchon.logement.1": {
-"constat": "Passoires énergétiques : 12,7 % des résidences principales au 1/1/2025 (15,7 % en 2023), baisse en partie due au calcul (SDES).",
-"constat_s": [
-2
-],
-"pour": "Isoler les logements mal chauffés baisse leur consommation, surtout dans les plus énergivores.",
-"preuve_pour": "solide",
-"contre": "Viser beaucoup de chantiers favorise des petits travaux qui économisent moins que prévu.",
-"preuve_contre": "solide",
-"cas_pour": [
-{
-"t": "Après des travaux d'isolation aidés, les maisons chauffées au gaz ont consommé 6,6 % de moins, et 12,7 % de moins pour les plus énergivores (Insee-SDES, France, 2026).",
-"s": [
-0
-]
-}
-],
-"cas_contre": [
-{
-"t": "644 000 dossiers aidés en 2021, au-delà de l'objectif ; début 2023, 73 % finançaient un seul geste et 1,7 % une rénovation complète (France Stratégie, France, 2024).",
-"s": [
-1
-]
-},
-{
-"t": "Les économies d'énergie mesurées après isolation n'atteignent qu'environ 42 % de celles calculées sur plan (Insee-SDES, France, 2026).",
-"s": [
-0
-]
-}
-],
-"etudes": "Les mesures françaises sur compteurs concordent : l'isolation réduit la consommation, mais bien moins que les calculs (environ 42 % des gains prévus).",
-"src": [
-{
-"l": "Insee-SDES, document de travail 2025-16, isolation et consommation réelle d'énergie",
-"a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/fichier/version-html/8607754/DT2025-16.pdf"
-},
-{
-"l": "France Stratégie, Comité d'évaluation de France Relance, MaPrimeRénov'",
-"a": 2024,
-"u": "https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2024-rapport-france_relance_vol_ii_6_maprimerenov.pdf"
-},
-{
-"l": "SDES, Le parc de logements par classe de performance énergétique au 1er janvier 2025",
-"a": 2025,
-"u": "https://www.statistiques.developpement-durable.gouv.fr/le-parc-de-logements-par-classe-de-performance-energetique-au-1er-janvier-2025"
-}
-]
-},
 "philippe.logement.1": {
 "pour": "Le prêt à taux zéro a surtout permis d'acheter plus tôt, sans attendre d'avoir épargné un apport.",
 "preuve_pour": "mitigé",
@@ -4193,38 +4143,6 @@
 }
 ]
 },
-"melenchon.ecole.3": {
-"constat": "Écoles publiques : −8 % de 2016 à 2025 ; 3 300 n'ont qu'une classe (DEPP).",
-"constat_s": [
-1
-],
-"pour": "Une petite école proche évite de longs trajets en car aux jeunes enfants.",
-"preuve_pour": "pas d'étude",
-"contre": "Regrouper les élèves permet des classes d'un seul niveau, où chacun est mieux suivi.",
-"preuve_contre": "mitigé",
-"cas_pour": [],
-"cas_contre": [
-{
-"t": "En CP, les élèves des classes CP-CE1 ont un peu moins progressé que ceux des CP seuls, surtout les plus faibles (Suchaut, Bourgogne, France, 2010).",
-"s": [
-0
-]
-}
-],
-"etudes": "Une étude française : en CP, les classes à plusieurs niveaux font à peine moins bien. Pas d'évaluation française des regroupements d'écoles ; des évaluations à l'étranger, dans des contextes différents, trouvent qu'ils perturbent un temps puis changent peu les résultats.",
-"src": [
-{
-"l": "Suchaut, Efficacité pédagogique des classes à cours double : le cas du CP (Revue française de pédagogie n° 173)",
-"a": 2010,
-"u": "https://journals.openedition.org/rfp/2551"
-},
-{
-"l": "DEPP, Repères et références statistiques 2026, chapitre 2 (les établissements)",
-"a": 2026,
-"u": "https://www.education.gouv.fr/sites/default/files/document/2-les-etablissementspdf-519279.pdf"
-}
-]
-},
 "philippe.ecole.3": {
 "constat": "Chaque mois en 2024-2025, 7 % des élèves du second degré public sont absentéistes, stable depuis 2004 (DEPP).",
 "constat_s": [
@@ -4487,59 +4405,9 @@
 ]
 },
 "melenchon.sante.1": {
-"constat": "Sans médecin traitant en 2025 : 11,4 % des 16 ans et plus (11,5 % en 2022), 3,9 % des malades chroniques (6 %) (Sécurité sociale).",
-"constat_s": [
-3
-],
-"pour": "Fermer les zones déjà bien pourvues oriente les nouveaux médecins vers celles qui en manquent.",
-"preuve_pour": "mitigé",
-"contre": "Encadrer les installations ne crée pas de médecins : la pénurie se contourne ou se déplace.",
-"preuve_contre": "mitigé",
-"cas_pour": [
-{
-"t": "L'écart de densité d'infirmières libérales entre zones sur-dotées et très sous-dotées s'est réduit de moitié avec la limitation des installations (Irdes, France, 2022).",
-"s": [
-0
-]
-}
-],
-"cas_contre": [
-{
-"t": "La limitation des installations d'infirmières a été en partie contournée par des remplacements et des installations en bordure des zones fermées (Irdes, France, 2022).",
-"s": [
-0
-]
-}
-],
-"etudes": "Une évaluation française, chez les infirmières : la limitation rapproche les densités mais est en partie contournée ; selon la DREES, ailleurs elle n'évite pas les pénuries.",
-"src": [
-{
-"l": "Irdes, Questions d'économie de la santé n° 270 (Duchaine, Chevillard, Mousquès), zonage des infirmières libérales",
-"a": 2022,
-"u": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante/270-inegalites-territoriales-de-repartition-des-infirmieres-liberales.pdf"
-},
-{
-"l": "Cour des comptes, Les aides à l'installation des médecins libéraux",
-"a": 2025,
-"u": "https://www.ccomptes.fr/sites/default/files/2025-11/20251112-Aides-installation-des-medecins-liberaux.pdf"
-},
-{
-"l": "Cour des comptes, L'organisation territoriale des soins de premier recours (synthèse)",
-"a": 2024,
-"u": "https://www.ccomptes.fr/sites/default/files/2024-05/20240513-synthese-Organisation-territoriale-soins-premier-recours.pdf"
-},
-{
-"l": "Sécurité sociale, rapport d'évaluation (REPSS Maladie), fiche 2.7.4 « Assurer l'accès à un médecin traitant »",
-"a": 2026,
-"u": "https://evaluation.securite-sociale.fr/home/maladie/2-7-4-assurer-l-acces-a-un-medecin-traitant.html"
-}
-]
-},
-"melenchon.sante.2": {
 "complement": "Le même programme prévoit aussi un plan pluriannuel de recrutement de soignants et de médecins à l'hôpital.",
 "complement_ref": [
-"melenchon.hopitaux",
-"melenchon.sante.1"
+"melenchon.hopitaux"
 ],
 "constat": "En 20 ans, plus de 40 % des maternités sans néonatologie ont fermé ; 6,4 % des mères à plus de 30 min (2021).",
 "constat_s": [
@@ -6991,67 +6859,6 @@
 }
 ]
 },
-"melenchon.ecole.1": {
-"constat": "Néo-bacheliers : 93,7 % avec une proposition Parcoursup en 2026 (93,5 % en 2025) ; 50,6 % passent en 2e année de licence (SIES).",
-"constat_s": [
-1,
-2
-],
-"pour": "Les classements restent opaques : jusqu'à une licence très demandée sur cinq tient compte du lycée d'origine.",
-"preuve_pour": "mitigé",
-"contre": "Les moins préparés réussissent peu à l'université : 7,9 % des bacheliers pro y obtiennent leur licence.",
-"preuve_contre": "mitigé",
-"complement": "Le même programme prévoit aussi de créer un grand nombre de places à l'université.",
-"complement_ref": [
-"melenchon.universites"
-],
-"cas_pour": [
-{
-"t": "Jusqu'à 20 % des commissions des licences les plus demandées ont tenu compte du lycée d'origine des candidats en 2019 (Cour des comptes, France, 2020).",
-"s": [
-0
-]
-},
-{
-"t": "Les quotas de boursiers et de bacheliers technologiques ou professionnels n'ont eu que de faibles effets (Cour des comptes, France, 2020).",
-"s": [
-0
-]
-}
-],
-"cas_contre": [
-{
-"t": "Avant Parcoursup, les licences plus demandées que leurs places départageaient les candidats, en dernier recours, par tirage au sort (Cour des comptes, France, 2020).",
-"s": [
-0
-]
-},
-{
-"t": "Parmi les bacheliers 2021 inscrits en licence, 42,4 % l'ont obtenue en 3 ou 4 ans : 15,9 % des bacheliers technologiques, 7,9 % des professionnels (SIES, France, 2026).",
-"s": [
-2
-]
-}
-],
-"etudes": "Aucune évaluation directe d'une suppression de Parcoursup ni d'une sélection généralisée. La Cour des comptes (2020) note la fin du tirage au sort mais des critères peu transparents.",
-"src": [
-{
-"l": "Cour des comptes, Un premier bilan de l'accès à l'enseignement supérieur dans le cadre de la loi ORE",
-"a": 2020,
-"u": "https://www.ccomptes.fr/system/files/2020-03/20200227-rapport-premier-bilan-loi-ORE-3.pdf"
-},
-{
-"l": "SIES, Note Flash n° 26, Parcoursup 2026 : les propositions d'admission dans l'enseignement supérieur",
-"a": 2026,
-"u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-10/NF2_Admission_Parcoursup_2026_def.pdf"
-},
-{
-"l": "SIES, Note Flash n° 31, Parcours et réussite en licence : les résultats de la session 2025",
-"a": 2026,
-"u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/NF%20SIES%202026-31%20Parcours%20et%20r%C3%A9ussite%20en%20licence.pdf"
-}
-]
-},
 "glucksmann.ecole.3": {
 "constat": "Néo-bacheliers : 93,7 % avec une proposition Parcoursup en 2026 (93,5 % en 2025) ; 50,6 % passent en 2e année de licence (SIES).",
 "constat_s": [
@@ -7534,7 +7341,7 @@
 }
 ]
 },
-"melenchon.ecole.2": {
+"melenchon.ecole.1": {
 "constat": "Élèves par classe (public, 2025) : collège 24,7 et lycée général et techno 30,5 (+2 % en dix ans), école 20,9 (−13 %) (DEPP).",
 "constat_s": [
 3
@@ -7958,68 +7765,6 @@
 }
 ]
 },
-"melenchon.sante.4": {
-"constat": "Indemnités d'arrêt maladie : +66 % de 2014 à 2025, à 11,3 Md€ (Sécurité sociale, hors crise sanitaire).",
-"constat_s": [
-3
-],
-"pour": "Sans jour non payé, on ne repousse pas son arrêt : les arrêts longs augmentent moins.",
-"preuve_pour": "mitigé",
-"contre": "Sans jour non payé, les arrêts d'un ou deux jours sont nettement plus nombreux.",
-"preuve_contre": "solide",
-"cas_pour": [
-{
-"t": "Les absences d'une semaine à trois mois des agents de l'État ont augmenté de 25 % pendant le jour de carence de 2012-2013 (Insee, France, 2017).",
-"s": [
-1
-]
-},
-{
-"t": "Les salariés du privé sans jour de carence, payé par l'employeur ou en Alsace-Moselle, ne cumulent pas plus de jours d'arrêt par an (DREES ; Insee, France, 2015-2017).",
-"s": [
-2,
-1
-]
-}
-],
-"cas_contre": [
-{
-"t": "Les arrêts maladie des personnels de l'Éducation nationale ont baissé de 23 % en nombre et de 6 % en jours, sans effet mesuré sur la santé perçue (Insee, France, 2023).",
-"s": [
-0
-]
-},
-{
-"t": "Les absences de deux jours des agents de l'État ont baissé de plus de moitié pendant le jour de carence de 2012-2013 (Insee, France, 2017).",
-"s": [
-1
-]
-}
-],
-"etudes": "Les évaluations concordent : un jour de carence réduit nettement les arrêts courts mais allonge une partie des autres ; la baisse du total des jours d'absence est faible. L'auto-déclaration des arrêts courts n'a pas d'évaluation française.",
-"src": [
-{
-"l": "Insee, Document de travail n° 2023-06 (Hillion, Maugendre), L'effet du « jour de carence » sur les absences pour maladie ordinaire, la santé perçue et le recours aux soins",
-"a": 2023,
-"u": "https://www.insee.fr/fr/statistiques/6964865"
-},
-{
-"l": "Insee Analyses n° 36 (Cazenave-Lacroutz, Godzinski), Le jour de carence dans la fonction publique de l'État",
-"a": 2017,
-"u": "https://www.insee.fr/fr/statistiques/3181789"
-},
-{
-"l": "DREES (C. Pollak), L'effet du délai de carence sur le recours aux arrêts maladie des salariés du secteur privé (fiche de la Cour des comptes)",
-"a": 2015,
-"u": "https://www.ccomptes.fr/fr/plateformes-citoyennes/plateforme-evaluations-politique-publique/explorer-evaluations/leffet-du-0"
-},
-{
-"l": "Sécurité sociale, rapport d'évaluation (REPSS Maladie), fiche 2.13.1 « Dynamique des indemnités journalières »",
-"a": 2026,
-"u": "https://evaluation.securite-sociale.fr/home/maladie/2121-dynamique-des-indemnites-jo.html"
-}
-]
-},
 "philippe.sante.1": {
 "constat": "Indemnités d'arrêt maladie : +66 % de 2014 à 2025, à 11,3 Md€ (Sécurité sociale, hors crise sanitaire).",
 "constat_s": [
@@ -8107,7 +7852,7 @@
 }
 ]
 },
-"melenchon.ecole.4": {
+"melenchon.ecole.2": {
 "constat": "Sortants précoces (18-24 ans sans diplôme du lycée et hors formation) : 7,7 % en 2024, −32 % depuis 2003 (Insee).",
 "constat_s": [
 0,
@@ -8346,33 +8091,6 @@
 }
 ]
 },
-"melenchon.sante.5": {
-"constat": "Usage de cannabis dans l'année : 10,8 % des 18-64 ans en 2023, stable depuis près de dix ans (OFDT).",
-"constat_s": [
-0
-],
-"pour": "Vendu par l'État, il aurait une teneur contrôlée ; celle de la résine de rue a plus que doublé depuis 2011.",
-"preuve_pour": "faible",
-"contre": "Rendu légal et vendu en boutique, le cannabis devient plus facile à acheter pour les adultes.",
-"preuve_contre": "pas d'étude",
-"cas_pour": [
-{
-"t": "La teneur moyenne en THC de la résine de cannabis est passée de 12,3 % en 2011 à 29 % en 2023 (OFDT, France, 2025).",
-"s": [
-0
-]
-}
-],
-"cas_contre": [],
-"etudes": "Pas d'évaluation française de la légalisation. La teneur en THC de la résine vendue en France a plus que doublé depuis 2011 (OFDT).",
-"src": [
-{
-"l": "OFDT, Cannabis : résine, herbe, huile, CBD, synthèse des connaissances",
-"a": 2025,
-"u": "https://www.ofdt.fr/cannabis-resine-herbe-huile-cbd-synthese-des-connaissances-1724"
-}
-]
-},
 "le-pen.ecole.1": {
 "constat": "Incidents graves signalés en collège et lycée : 14 pour 1 000 élèves en 2024-2025, 16 l'année précédente (DEPP).",
 "constat_s": [
@@ -8461,73 +8179,6 @@
 "l": "SIES, Note Flash n° 31, Parcours et réussite en licence : les résultats de la session 2025",
 "a": 2026,
 "u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/NF%20SIES%202026-31%20Parcours%20et%20r%C3%A9ussite%20en%20licence.pdf"
-}
-]
-},
-"melenchon.logement.2": {
-"constat": "Logements mis en chantier : 262 000 en 2025, −29 % depuis 2016 ; +25 % sur un an à fin octobre 2026 (SDES).",
-"constat_s": [
-0,
-1
-],
-"pour": "Construire davantage de logements augmente l'offre et freine la hausse des loyers.",
-"preuve_pour": "faible",
-"contre": "Des logements publics en plus remplacent en partie des logements privés qui se seraient construits.",
-"preuve_contre": "faible",
-"cas_pour": [],
-"cas_contre": [],
-"etudes": "Pas d'évaluation française ; des évaluations à l'étranger, dans des contextes différents, trouvent que plus de logements neufs modèrent les loyers, mais que des logements publics en plus remplacent en partie des constructions privées.",
-"src": [
-{
-"l": "SDES, Construction de logements : résultats à fin octobre 2026 (France entière)",
-"a": 2026,
-"u": "https://www.statistiques.developpement-durable.gouv.fr/construction-de-logements-resultats-fin-octobre-2026-france-entiere"
-},
-{
-"l": "SDES, DiDo, « Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées) », millésime 2026-11",
-"a": 2026,
-"u": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=dataset&datasetId=6513eed03b05e5cd969c2710"
-}
-]
-},
-"melenchon.logement.3": {
-"pour": "Plus de meublés touristiques fait monter les loyers dans certaines grandes villes, dont Paris et Lyon.",
-"preuve_pour": "mitigé",
-"contre": "Hors de quelques grandes villes, les meublés touristiques n'ont pas d'effet mesuré sur les loyers.",
-"preuve_contre": "mitigé",
-"cas_pour": [
-{
-"t": "Plus il y a de logements loués aux touristes, plus les loyers sont élevés à Paris, Lyon et Montpellier (Ayouba et al., France, 2020).",
-"s": [
-0
-]
-},
-{
-"t": "À Bordeaux, l'enregistrement obligatoire et la limite de 120 jours par an pour une résidence principale ont réduit de 43 % les jours loués aux touristes (Robertson, Dejean et Suire, France, 2024).",
-"s": [
-1
-]
-}
-],
-"cas_contre": [
-{
-"t": "Pas d'effet significatif des locations touristiques sur les loyers dans cinq des huit grandes villes étudiées (Ayouba et al., France, 2020).",
-"s": [
-0
-]
-}
-],
-"etudes": "Des études françaises trouvent que plus de meublés touristiques fait monter les loyers à Paris, Lyon et Montpellier, sans effet net dans cinq autres grandes villes ; à Bordeaux, l'encadrement a fait reculer de 43 % les jours loués aux touristes. Pas d'évaluation de l'effet d'une limite de jours sur les loyers.",
-"src": [
-{
-"l": "Ayouba, Breuillé, Grivault et Le Gallo, Does Airbnb Disrupt the Private Rental Market? An Empirical Analysis for French Cities (International Regional Science Review)",
-"a": 2020,
-"u": "https://ideas.repec.org/a/sae/inrsre/v43y2020i1-2p76-104.html"
-},
-{
-"l": "Robertson, Dejean et Suire, « Airbnb in the City » : assessing short-term rental regulation in Bordeaux (The Annals of Regional Science)",
-"a": 2024,
-"u": "https://nudd.univ-larochelle.fr/app/uploads/sites/10/2024/07/Airbnb20in20the20City20published.pdf"
 }
 ]
 },
@@ -8976,7 +8627,7 @@
 }
 ]
 },
-"melenchon.logement.4": {
+"melenchon.logement.1": {
 "constat": "Expulsions locatives exécutées avec le concours de la force publique : 24 556 en 2024 (DIHAL).",
 "constat_s": [
 1
@@ -9001,7 +8652,7 @@
 }
 ]
 },
-"melenchon.logement.5": {
+"melenchon.logement.2": {
 "constat": "Interventions pour impayés d'énergie chez les particuliers : 1,2 million en 2025, −3,7 % en un an (médiateur de l'énergie).",
 "constat_s": [
 0
@@ -9023,6 +8674,47 @@
 "l": "Énergie-info (médiateur national de l'énergie), la trêve hivernale des coupures d'énergie",
 "a": 2026,
 "u": "https://www.energie-info.fr/fiche_pratique/la-treve-hivernale/"
+}
+]
+},
+"melenchon.logement.5": {
+"pour": "Aujourd'hui, 20 % des logements neufs en rez-de-chaussée ou avec ascenseur doivent être accessibles.",
+"preuve_pour": "pas d'étude",
+"contre": "Les autres logements neufs sont déjà « évolutifs » : des travaux simples suffisent à les rendre accessibles.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet de la règle de 2018 sur le nombre de logements accessibles ni sur le coût de la construction ; les règles décrites sont celles que publie le ministère chargé du logement.",
+"src": [
+{
+"l": "Ministère chargé du logement, « L'accessibilité du logement » (page mise à jour le 21/05/2026)",
+"a": 2026,
+"u": "https://www.ecologie.gouv.fr/politiques-publiques/laccessibilite-du-logement"
+}
+]
+},
+"melenchon.logement.4": {
+"constat": "Prix moyen de l'eau : 4,89 € par m³ au 1er janvier 2025, +4,3 % en un an (observatoire Sispea).",
+"constat_s": [
+0
+],
+"pour": "L'abonnement pèse 16 % de la facture d'eau potable, quel que soit le volume consommé par le foyer.",
+"preuve_pour": "pas d'étude",
+"contre": "L'abonnement finance une partie des charges fixes du service ; il est déjà plafonné à 30 % de son coût.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet d'une suppression de l'abonnement ou de premiers mètres cubes gratuits sur les factures et la consommation ; chiffres de l'observatoire des services publics d'eau et d'assainissement (Sispea).",
+"src": [
+{
+"l": "Eaufrance, « Prix moyen global de l'eau au 1er janvier 2025 » (chiffre clé mis à jour le 31/07/2026 ; 4,69 € par m³ un an plus tôt)",
+"a": 2026,
+"u": "https://www.eaufrance.fr/chiffres-cles/prix-moyen-global-de-leau-au-1er-janvier-2025"
+},
+{
+"l": "Office français de la biodiversité, observatoire Sispea, « Panorama des services et de leur performance en 2024 » (rapport national)",
+"a": 2026,
+"u": "https://www.eaufrance.fr/sites/default/files/documents/rapport_sispea_2024_vf_13-10-2026.pdf"
 }
 ]
 },
@@ -9554,22 +9246,6 @@
 }
 ]
 },
-"attal.economie.4": {
-"pour": "Après les lois Egalim, la part agricole du prix payé en magasin a augmenté de 2021 à 2023.",
-"preuve_pour": "faible",
-"contre": "L'effet économique des lois Egalim reste difficile à établir, et leurs contrats écrits sont peu appliqués.",
-"preuve_contre": "faible",
-"cas_pour": [],
-"cas_contre": [],
-"etudes": "L'évaluation de l'Assemblée (2025) juge l'efficacité économique des lois Egalim difficile à établir et relève des contrats écrits peu appliqués ; la part agricole du prix au détail a augmenté de 2021 à 2023.",
-"src": [
-{
-"l": "Assemblée nationale, rapport d'information n° 1014 sur l'évaluation de la loi Egalim 2 (commission des affaires économiques)",
-"a": 2025,
-"u": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-eco/l17b1014_rapport-information.pdf"
-}
-]
-},
 "retailleau.economie.4": {
 "pour": "Après les lois Egalim, la part agricole du prix payé en magasin a augmenté de 2021 à 2023.",
 "preuve_pour": "faible",
@@ -9618,7 +9294,7 @@
 }
 ]
 },
-"attal.economie.5": {
+"attal.economie.4": {
 "pour": "Les entreprises sauraient qu'aucun nouveau contrôle ne commence pendant les deux mois d'été.",
 "preuve_pour": "pas d'étude",
 "contre": "Les nouveaux contrôles de l'année devraient tous être lancés sur dix mois au lieu de douze.",
@@ -9661,22 +9337,6 @@
 ]
 },
 "melenchon.economie.3": {
-"pour": "L'effet des baisses de cotisations sur l'emploi décroît à mesure qu'on s'éloigne du SMIC.",
-"preuve_pour": "mitigé",
-"contre": "L'ampleur de leur effet sur l'emploi reste débattue : les supprimer peut aussi coûter des emplois.",
-"preuve_contre": "faible",
-"cas_pour": [],
-"cas_contre": [],
-"etudes": "Consensus des économistes sur un effet des baisses de cotisations sur l'emploi au niveau du SMIC, qui décroît quand on s'en éloigne ; son ampleur selon le niveau de salaire reste débattue (Haut Conseil des rémunérations, 2024).",
-"src": [
-{
-"l": "Haut Conseil des rémunérations, de l'emploi et de la productivité, note d'orientation sur les exonérations de cotisations sociales (16/12/2024)",
-"a": 2024,
-"u": "https://www.strategie-plan.gouv.fr/files/2024-12/hcrep_2024_note_orientation_16_decembre.pdf"
-}
-]
-},
-"melenchon.economie.4": {
 "constat": "Le taux de chômage est de 8,2 % au 3e trimestre 2026, contre 7,1 % début 2023 et 8,4 % mi-2019 (Insee).",
 "constat_s": [
 1
@@ -9715,7 +9375,7 @@
 }
 ]
 },
-"melenchon.economie.5": {
+"melenchon.economie.4": {
 "pour": "Les heures sup seraient toujours payées 25 % puis 50 % de plus ; un accord peut aujourd'hui descendre à 10 %.",
 "preuve_pour": "pas d'étude",
 "contre": "Les entreprises au-delà du plafond de CDD et d'intérim devraient embaucher en CDI ou réduire ces contrats.",
@@ -9912,5 +9572,199 @@
    "u": "https://eduscol.education.gouv.fr/sites/default/files/document/reperes-pour-l-orientation-et-l-affectation-des-eleves-campagne-2025-126290.pdf"
   }
  ]
+},
+"melenchon.sante.3": {
+"pour": "Chaque jeune licencié verrait un médecin une fois par an ; un questionnaire de santé suffit aujourd'hui.",
+"preuve_pour": "pas d'étude",
+"contre": "Une consultation de plus chaque année pour tout jeune licencié, même sans problème de santé signalé.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet du questionnaire de santé, qui remplace le certificat médical des mineurs hors disciplines à contraintes particulières, sur la santé des jeunes sportifs ; les règles décrites sont celles que publie Service-public.",
+"src": [
+{
+"l": "Service-public.gouv.fr, « Un certificat médical est-il obligatoire pour faire du sport ? » (vérifié le 30/10/2026)",
+"a": 2026,
+"u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1030"
+}
+]
+},
+"melenchon.sante.4": {
+"pour": "Une clause de conscience propre à l'IVG s'ajoute à la clause générale des médecins : elle disparaîtrait.",
+"preuve_pour": "pas d'étude",
+"contre": "L'IVG est déjà remboursée à 100 %, sans avance de frais ; le médecin qui refuse doit orienter la patiente.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet de la clause de conscience propre à l'IVG sur l'accès à l'avortement ; les règles décrites sont celles que publient Service-public et le ministère de la Santé.",
+"src": [
+{
+"l": "Service-public.gouv.fr, « Interruption volontaire de grossesse (IVG) » : prise en charge à 100 %, sans avance de frais",
+"a": 2025,
+"u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1551"
+},
+{
+"l": "Sénat, question écrite n° 07058 : réponse du ministère des Solidarités et de la Santé sur la clause de conscience spécifique à l'IVG (JO Sénat du 31/01/2019)",
+"a": 2019,
+"u": "https://www.senat.fr/questions/base/2018/qSEQ181007058.html"
+}
+]
+},
+"melenchon.sante.5": {
+"pour": "Après 26 ans, les contraceptifs remboursables ne le sont qu'à 65 % par l'Assurance maladie.",
+"preuve_pour": "pas d'étude",
+"contre": "Avant 26 ans, la contraception prescrite est déjà gratuite ; la consultation sert à choisir la méthode.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation française trouvée d'une délivrance de la pilule sans ordonnance ; les règles de prescription et de remboursement décrites sont celles que publie l'Assurance maladie.",
+"src": [
+{
+"l": "Assurance maladie (ameli.fr), « Contraception : dispositifs et remboursements »",
+"a": 2026,
+"u": "https://www.ameli.fr/assure/remboursements/rembourse/contraception-ivg/contraception"
+}
+]
+},
+"melenchon.ecole.4": {
+"pour": "Les programmes prévoient 3 heures d'EPS par semaine à l'école et de la 5e à la 3e ; seule la 6e en a 4.",
+"preuve_pour": "pas d'étude",
+"contre": "À l'école primaire, l'horaire actuel n'est pas tenu : 1 h 45 d'EPS par semaine en moyenne, pour 3 prévues.",
+"preuve_contre": "faible",
+"cas_pour": [],
+"cas_contre": [
+{
+"t": "À l'école primaire, le temps d'EPS réellement fait est en moyenne d'1 h 45 par semaine, pour 3 heures inscrites aux programmes (Assemblée nationale, France, 2025).",
+"s": [
+0
+]
+}
+],
+"etudes": "Pas d'évaluation française trouvée de l'effet d'une heure d'EPS en plus sur la santé ou les résultats des élèves. Une mission de l'Assemblée nationale relève que l'horaire officiel n'est pas tenu à l'école primaire (2025).",
+"src": [
+{
+"l": "Vie-publique.fr, « Activité physique à l'école : une pratique à renforcer » (conclusions de la mission flash de l'Assemblée nationale, 19/03/2025)",
+"a": 2025,
+"u": "https://www.vie-publique.fr/en-bref/298065-activite-physique-lecole-une-pratique-renforcer"
+}
+]
+},
+"melenchon.ecole.5": {
+"pour": "Une Ulis d'école accueille jusqu'à 12 élèves ; au collège et au lycée, le maximum est déjà de 10.",
+"preuve_pour": "pas d'étude",
+"contre": "Avec moins d'élèves par Ulis, il faut ouvrir plus de dispositifs et former plus d'enseignants spécialisés.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet du nombre d'élèves par Ulis sur leurs résultats ; les effectifs décrits sont ceux que publie le portail public Mon Parcours Handicap.",
+"src": [
+{
+"l": "Mon Parcours Handicap (portail public), « Qu'est-ce qu'une Ulis : unité localisée pour l'inclusion scolaire ? »",
+"a": 2026,
+"u": "https://www.monparcourshandicap.gouv.fr/scolarite/quest-ce-quune-ulis-unite-localisee-pour-linclusion-scolaire"
+}
+]
+},
+"melenchon.logement.3": {
+"pour": "L'interdiction de couper l'eau d'une résidence principale, valable toute l'année, s'étendrait au débit.",
+"preuve_pour": "pas d'étude",
+"contre": "Sans coupure ni débit réduit, il reste au distributeur la procédure de recouvrement de la facture.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet d'une interdiction des réductions de débit sur les impayés ; la règle décrite pour les coupures d'eau est celle que publie Service-public.",
+"src": [
+{
+"l": "Service-public.gouv.fr, « Impayés de factures (gaz, électricité, eau, téléphone, internet) : quelles conséquences ? » (vérifié le 19/11/2025)",
+"a": 2025,
+"u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20055"
+}
+]
+},
+"melenchon.economie.5": {
+"pour": "Le référent informe et accompagne les salariés handicapés ; la loi ne l'impose qu'à partir de 250 salariés.",
+"preuve_pour": "pas d'étude",
+"contre": "Les entreprises de 50 à 249 salariés devraient confier cette mission à un salarié, en plus de son poste.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet du référent handicap sur l'emploi des personnes handicapées ; la règle décrite est celle de l'article L. 5213-6-1 du code du travail, cité par l'Agefiph.",
+"src": [
+{
+"l": "Agefiph, centre d'aide, « Obligation de la présence d'un référent handicap » (article L. 5213-6-1 du code du travail)",
+"a": 2026,
+"u": "https://www.agefiph.fr/centre-aide/obligation"
+}
+]
+},
+"attal.logement.5": {
+"constat": "Ménages propriétaires de leur logement en 2021 : 16,7 % avant 30 ans (12,8 % en 2010), 47,3 % de 30 à 39 ans (47,2 %) (Insee).",
+"constat_s": [
+0
+],
+"pour": "L'acheteur n'emprunterait que pour sa part du prix : des mensualités plus basses pour le même logement.",
+"preuve_pour": "pas d'étude",
+"contre": "La banque publique ne récupère sa part qu'au rachat ou à la revente : elle porte le risque sur le prix.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation française trouvée d'une banque publique qui achète une part du logement avec l'acquéreur.",
+"src": [
+{
+"l": "Insee, « Détention de la résidence principale », Les revenus et le patrimoine des ménages (Insee Références, figure 1)",
+"a": 2024,
+"u": "https://www.insee.fr/fr/statistiques/7941429"
+}
+]
+},
+"attal.economie.5": {
+"constat": "Donateurs : 65 % ont 70 ans ou plus en 2018, contre 56 % en 2010 ; 80 % des bénéficiaires ont 40 ans ou plus (Insee).",
+"constat_s": [
+1
+],
+"pour": "Reçue jeune, une donation aide à acheter son logement : 69 % de propriétaires à 40 ans, contre 58 % sans.",
+"preuve_pour": "mitigé",
+"contre": "Les dons vont surtout aux familles aisées : 43 % des mieux dotées en ont reçu, contre 18 % en moyenne.",
+"preuve_contre": "solide",
+"cas_pour": [
+{
+"t": "Avec une donation, la probabilité d'avoir acheté sa résidence principale à 40 ans passe de 58 % à 69 %, et celle de créer une entreprise est 1,5 fois plus élevée (Économie et Statistique, France, 2014).",
+"s": [
+0
+]
+},
+{
+"t": "Les parents dont le patrimoine serait taxé à la succession font deux fois plus souvent une donation que les autres : ils réagissent aux avantages fiscaux (Économie et Statistique, France, 2014).",
+"s": [
+0
+]
+}
+],
+"cas_contre": [
+{
+"t": "Parmi les 10 % de ménages les mieux dotés en patrimoine, 43 % ont déjà reçu une donation, contre 18 % de l'ensemble des ménages (Insee, France, 2021).",
+"s": [
+1
+]
+}
+],
+"etudes": "Une étude française lie donation reçue jeune et achat du logement ou création d'entreprise ; les donations restent concentrées chez les ménages aisés, dont les héritiers cumulent plusieurs abattements (CAE).",
+"src": [
+{
+"l": "Économie et Statistique n° 472-473, « Inégalités de patrimoine entre générations : les donations aident-elles les jeunes à s'installer ? » (Arrondel, Garbinti, Masson)",
+"a": 2014,
+"u": "https://www.insee.fr/fr/statistiques/fichier/1377767/ES472D.pdf"
+},
+{
+"l": "Insee Focus n° 232, « En 2018, en France, 18 % des ménages ont déjà reçu une donation et 8 % en ont versé une » (Cazenave-Lacrouts, Hubert)",
+"a": 2021,
+"u": "https://www.insee.fr/fr/statistiques/5359234"
+},
+{
+"l": "CAE, note n° 69, « Repenser l'héritage » (Dherbécourt, Fack, Landais, Stantcheva)",
+"a": 2021,
+"u": "https://cae-eco.fr/static/pdf/cae-note069.pdf"
+}
+]
 }
 }

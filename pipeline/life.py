@@ -2186,6 +2186,141 @@ _rem('philippe', 'libertes', 'Réviser la composition du CSM, « devoir de redev
 _put('philippe', 'libertes', _cur('philippe', 'libertes') + [_p("Soumettre chaque année de grandes orientations au vote des Français, selon des modalités non précisées")])
 _so('philippe', 'libertes', add=[_s('Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)', 'https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir')])
 
+# --- review 85 : cahier de campagne de Glucksmann, trains des 18-25 ans de Le Pen, plans thématiques de Mélenchon, règle d'ordre appliquée aux 8 (22/12/2026), registre S106, S470, S473 et S476
+# Règle d'ordre (S106) : 5 par thème ; d'abord 2026, puis les précises, puis les plus récentes ; à égalité, l'ordre affiché est gardé.
+# Glucksmann, cahier de campagne de décembre. Économie : « 100 produits du quotidien à prix coûtant » (précise : nombre et règle de prix nommés)
+#  entre, l'intention « Buy European Act » sort ; « transparence totale sur les marges de l'agroalimentaire » (intention, aucun changement de droit
+#  nommé) : thème plein de précises de 2026, non affichée. Environnement : pass mobilité à 1 € par jour (précise : prix et âge ; livret du 9/11,
+#  périmètre donné en décembre) entre après les précises de 2026 ; la proposition non reconfirmée « Loi climat » (2025) sort.
+_CN = _s('Campagne de R. Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre)', 'https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf')
+_ps = _cur('glucksmann', 'economie'); assert len(_ps) == 5 and _ps[4]['text'].startswith('« Buy European Act »') and not _ps[4]['verifiable'] and all(p['verifiable'] and not p['old'] for p in _ps[:4])
+_put('glucksmann', 'economie', _ps[:4] + [_p("100 produits du quotidien vendus à prix coûtant")])
+_so('glucksmann', 'economie', add=[_CN])
+_ps = _cur('glucksmann', 'environnement'); assert len(_ps) == 5 and _ps[4]['old'] and _ps[4]['text'].startswith('Loi climat') and not _ps[3]['verifiable'] and all(p['verifiable'] for p in _ps[:3])
+_put('glucksmann', 'environnement', _ps[:3] + [_p("Pass mobilité à 1 € par jour pour les moins de 25 ans : trains et transports urbains")] + _ps[3:4])
+_so('glucksmann', 'environnement', add=[_CN])
+# Le Pen, même test pour la mesure du même type : places invendues des trains ouvertes aux 18-25 ans (CNews et Europe 1, 15/10/2026 ; précise :
+#  âge et mécanisme nommés ; jusque-là en liste non comptée seulement) entre après les précises de 2026 ; « Stopper l'éolien » (2022, non
+#  reconfirmée) sort.
+_ps = _cur('le-pen', 'environnement'); assert len(_ps) == 5 and _ps[4]['old'] and _ps[4]['text'].startswith("Stopper l'éolien") and [p['verifiable'] for p in _ps[:4]] == [True, True, False, False]
+_put('le-pen', 'environnement', _ps[:2] + [_p("Permettre aux 18-25 ans de voyager en train sur les places invendues de la SNCF")] + _ps[2:4])
+_so('le-pen', 'environnement', add=[_s('CNews, Le Pen et la jeunesse (15/10)', 'https://www.cnews.fr/france/2026-10-15/parcoursup-aides-pour-les-transports-que-propose-concretement-marine-le-pen-en')])
+# Règle d'ordre appliquée jusqu'au bout (registre S476, tranché le 22/12 par la règle écrite de S106 ; délégation du porteur du 27/10) : dans un
+#  thème plein, une proposition de 2026, précise et datée passe devant toute proposition affichée qu'elle bat strictement (non reconfirmée,
+#  intention, ou précise dont la dernière annonce datée est plus ancienne) ; à égalité de date ou à date inconnue (page de site dont seule la
+#  mise à jour est datée), l'ordre affiché est gardé et la nouvelle vient après ; sort la proposition que la règle classe dernière (à égalité,
+#  la dernière affichée). Une proposition nouvelle se place après celles qui restent ; entre deux nouvelles de même date, l'ordre de la source.
+#  Date = dernière annonce datée du candidat : une proposition redite dans un plan plus récent prend la date de ce plan. La non-entrée des plans
+#  « mer » et « féminisme », le 26/11, était un écart à cette règle. Propositions examinées : celles relevées au registre (S106, S331, S476).
+# Mélenchon, sept plans thématiques, dates de publication des pages (non de leur mise à jour) : mer 23/11, féminisme 24/11, eau et handicap 1/12,
+#  condition animale et laïcité 8/12, sport 11/12 (programme « L'Avenir en commun » : 6/11 ; plans « pauvreté » 13/11 et « enfance » 19/11).
+_PLAN = 'https://melenchon2027.fr/programme/plans-thematiques/'
+_PS = _s("Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)", _PLAN + 'sport/')
+_PL = _s("Mélenchon 2027, plan « Comment nous allons remettre la laïcité au service de l'émancipation » (8/12)", _PLAN + 'laicite/')
+_PA = _s("Mélenchon 2027, plan « Comment nous allons en finir avec la maltraitance animale » (8/12)", _PLAN + 'condition-animale/')
+_PE = _s("Mélenchon 2027, plan « Comment nous allons faire de l'eau un bien commun » (1/12)", _PLAN + 'eau/')
+_PH = _s("Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)", _PLAN + 'handicap/')
+_PF = _s("Mélenchon 2027, plan « Comment nous allons construire une société féministe et émancipatrice » (24/11)", _PLAN + 'feminisme')
+_PM = _s("Mélenchon 2027, plan « Comment nous allons redonner à la mer le goût du futur » (23/11)", _PLAN + 'mer/')
+_TF2411 = 'https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-crise-sociale-crise-lyceenne-de-nombreux-candidats-de-villepin-lisnard-riner-glucksmann-le-pen-melenchon-se-pressent-au-congres-des-maires-de-france-les-dernieres-informations-de-ce-mardi-24-novembre-2026-2477741.html'
+# Sécurité : quatre propositions du plan « féminisme » (24/11, ordre de la page) entrent ; reste la plus récente des affichées (plan « enfance »,
+#  19/11) ; sortent les quatre propositions du programme du 6/11 et d'octobre.
+_ps = _cur('melenchon', 'securite'); assert len(_ps) == 5 and _ps[4]['text'].startswith('Recruter en cinq ans 10 000 personnels') and _ps[0]['text'].startswith('Dissoudre la BRAV-M')
+_put('melenchon', 'securite', _ps[4:] + [_p("Criminaliser la création et la diffusion de « deepfakes » à caractère sexuel sans consentement"),
+                                         _p("Permettre à chaque victime de violences de déposer plainte directement à l'hôpital"),
+                                         _p("Créer un pôle judiciaire spécialisé dans les violences intrafamiliales par cour d'appel"),
+                                         _p("Abroger les cours criminelles départementales et rétablir les cours d'assises avec jury populaire pour tous les crimes")])
+_so('melenchon', 'securite', add=[_PF])
+# Santé : certificat médical des mineurs (11/12), IVG et contraception (24/11) entrent ; « 100 % Sécu » et la réouverture des maternités, redits
+#  dans le plan du 24/11, gardent leur place (égalité de date : l'ordre affiché prime) ; sortent la régulation de l'installation (plan du 9/10),
+#  les arrêts maladie et le cannabis (programme du 6/11). Protections périodiques gratuites et arrêt menstruel (24/11) : 6e et 7e, non affichés.
+_ps = _cur('melenchon', 'sante'); assert len(_ps) == 5 and _ps[1]['text'].startswith('Rouvrir urgences, maternités') and _ps[2]['text'].startswith('« 100 % Sécu »')
+_put('melenchon', 'sante', _ps[1:3] + [_p("Rétablir le certificat médical annuel obligatoire pour la pratique sportive des mineurs"),
+                                       _p("Rendre l'IVG gratuite et supprimer la double clause de conscience des médecins"),
+                                       _p("Contraception hormonale sans ordonnance à partir de 15 ans ; remboursement intégral de tous les moyens de contraception")])
+_so('melenchon', 'sante', add=[_PS, _PF])
+# École : quatre heures d'EPS (11/12) et classes Ulis (1/12) entrent ; sortent les deux moins récentes, le transport scolaire (plan du 9/10) et
+#  la suppression de Parcoursup (document d'octobre).
+_ps = _cur('melenchon', 'ecole'); assert len(_ps) == 5 and _ps[0]['text'] == 'Supprimer Parcoursup et MonMaster' and _ps[2]['text'].startswith('Transport scolaire limité')
+_put('melenchon', 'ecole', _ps[1:2] + _ps[3:] + [_p("Passer à quatre heures d'EPS par semaine"),
+                                                 _p("Abaisser à dix le nombre maximum d'élèves par classe Ulis et garantir une place à chaque élève concerné")])
+_so('melenchon', 'ecole', add=[_PS, _PH])
+# Environnement : le plan « condition animale » (8/12) redit trois propositions du plan « mer » et en ajoute ; les cinq premières dans l'ordre de
+#  la page entrent, les cinq propositions du programme du 6/11 sortent. Non affichées, au-delà de cinq : menus végétariens, corrida, vente
+#  d'animaux de compagnie, chasse (8/12), moratoire sur l'osmose inverse (1/12), yachts et canal Seine-Nord (23/11).
+_ps = _cur('melenchon', 'environnement'); assert len(_ps) == 5 and all(p['verifiable'] and not p['old'] for p in _ps) and _ps[0]['text'].startswith('−65 %')
+_put('melenchon', 'environnement', [_p("Interdire l'élevage des poulpes et le chalutage de fond"),
+                                    _p("Interdire les 12 milles côtiers aux navires-usines de pêche"),
+                                    _p("Limiter le transport des animaux vivants à 8 heures, 4 heures pour les plus fragiles"),
+                                    _p("Rendre les caméras obligatoires dans les abattoirs"),
+                                    _p("Protéger 30 % de l'espace maritime français d'ici 2030, dont un tiers en protection stricte")])
+_so('melenchon', 'environnement', add=[_PA, _PM])
+# Logement : trois propositions du 1/12 entrent (plan « eau », puis plan « handicap », publié plus tôt le même jour) ; sortent les trois moins
+#  récentes (plans du 24/09 et du 9/10) ; restent les deux propositions du plan « pauvreté » (13/11). Quiz aligné.
+_ps = _cur('melenchon', 'logement'); assert len(_ps) == 5 and _ps[3]['text'].startswith('Abroger la loi « Kasbarian »') and _ps[4]['text'].startswith("Interdire les coupures d'énergie")
+_put('melenchon', 'logement', _ps[3:] + [_p("Eau : interdire les réductions de débit"),
+                                         _p("Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes"),
+                                         _p("Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018")])
+_so('melenchon', 'logement', add=[_PE, _PH])
+# Libertés : cinq propositions datées du 24/11 au 11/12 entrent, les cinq du programme du 6/11 sortent. Le contrat d'engagement républicain,
+#  dont l'abrogation figure au plan « laïcité », est redit dans le plan « sport » (11/12).
+_ps = _cur('melenchon', 'libertes'); assert len(_ps) == 5 and _ps[0]['text'].startswith('Convoquer une Constituante') and _ps[4]['text'].startswith('Droit du sol intégral')
+_put('melenchon', 'libertes', [_p("Abroger le contrat d'engagement républicain imposé aux associations"),
+                               _p("Mettre fin aux règlements qui interdisent les tenues ou signes religieux dans les compétitions sportives"),
+                               _p("Interdire aux ministres, préfets et élus locaux d'assister à des cérémonies religieuses dans l'exercice de leurs fonctions"),
+                               _p("Abroger le concordat d'Alsace-Moselle pour les cultes et le statut scolaire particulier"),
+                               _p("Remplacer les parrainages d'élus par 150 000 parrainages de citoyens pour l'élection présidentielle")])
+_so('melenchon', 'libertes', add=[_PS, _PL, _s("TF1 Info, direct du 24/11 (M. Bompard, coordinateur de La France insoumise, sur BFMTV)", _TF2411)])
+# Économie : le référent handicap dès 50 salariés (1/12) entre ; SMIC et contrats précaires sont redits le 24/11 ; sort la dernière affichée
+#  des deux propositions les plus anciennes (document d'octobre, à égalité), la fin des exonérations au-delà de 2 SMIC. Quiz aligné.
+_ps = _cur('melenchon', 'economie'); assert len(_ps) == 5 and _ps[2]['text'] == 'Supprimer les exonérations de cotisations au-delà de 2 SMIC'
+_put('melenchon', 'economie', _ps[:2] + _ps[3:] + [_p("Référent handicap obligatoire dès 50 salariés, contre 250 aujourd'hui")])
+_so('melenchon', 'economie', add=[_PH])
+# Solidarités : pass Sport (11/12) et quatre propositions du plan « handicap » (1/12, ordre de la page) entrent ; les cinq propositions du plan
+#  « féminisme » (24/11) sortent.
+_ps = _cur('melenchon', 'social'); assert len(_ps) == 5 and _ps[0]['text'].startswith("Crédit d'impôt par enfant") and _ps[4]['text'].startswith('Allocation de soutien familial')
+_put('melenchon', 'social', [_p("Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus"),
+                             _p("Créer un droit opposable en cas de refus de prise en charge par une MDPH"),
+                             _p("Porter l'AAH et les pensions d'invalidité au niveau du SMIC"),
+                             _p("Ouvrir la prestation de compensation du handicap (PCH) aux personnes de plus de 60 ans"),
+                             _p("Donner le statut de salarié aux travailleurs handicapés des ESAT")])
+_so('melenchon', 'social', add=[_PS, _PH])
+# Même règle pour les sept autres, sur la liste « hors affichage » du registre (S106), sans nouvelle veille.
+# Attal. Logement : la banque nationale d'investissement pour le logement (entretien à Sud Ouest, 11/11 ; précise : part financée) passe devant
+#  l'intention « droit à la climatisation ». Économie : les donations aux petits-enfants (29/09, redites le 11/11) passent devant la moins récente
+#  des cinq, les prix agricoles (5/10). Rayonnement : les marchés publics (29/09) passent devant la moins récente, l'accord UE-Mercosur (4/06).
+#  Mesures animales (31/07) : précises, plus anciennes que la moins récente des cinq propositions d'environnement (10/08), non affichées.
+_SO1111 = 'https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement'
+_ps = _cur('attal', 'logement'); assert len(_ps) == 5 and _ps[4]['text'].startswith('« Droit à la climatisation »') and not _ps[4]['verifiable'] and all(p['verifiable'] and not p['old'] for p in _ps[:4])
+_put('attal', 'logement', _ps[:4] + [_p("Créer une banque nationale d'investissement pour le logement, qui finance jusqu'à 50 % du prix d'une première résidence aux côtés de l'acquéreur")])
+_ps = _cur('attal', 'economie'); assert len(_ps) == 5 and _ps[3]['text'].startswith('Prix agricoles')
+_put('attal', 'economie', _ps[:3] + _ps[4:] + [_p("Donations : jusqu'à 100 000 € sans impôt de chaque grand-parent à chaque petit-enfant, contre 31 865 € aujourd'hui")])
+_so('attal', 'economie', add=[_s("attalpresident.fr, mesure « Faciliter les donations » (29/09)", ATP + 'faciliter-donations'),
+                              _s("attalpresident.fr, entretien à Sud Ouest (11/11)", _SO1111)])
+_ps = _cur('attal', 'rayonnement'); assert len(_ps) == 5 and _ps[2]['text'].startswith("Refuser l'accord UE-Mercosur")
+_put('attal', 'rayonnement', _ps[:2] + _ps[3:] + [_p("Marchés publics : une entreprise chinoise exclue dans un pays de l'Union européenne pour subventions excessives le serait dans tous les autres")])
+_so('attal', 'rayonnement', add=[_s("attalpresident.fr, mesure « Marchés publics : interdiction étendue » (29/09)", ATP + 'interdiction-marche-public-europeen-etendue')])
+# Lisnard, libertés : l'anonymat des parrainages (Grand Oral du 22/11, compte rendu du parti du 23/11, redit le 26/11) passe devant les deux
+#  propositions du discours de Bayeux (juin, à égalité) : sort la dernière affichée des deux. 1er-Mai : aucune adresse de source au registre.
+_ps = _cur('lisnard', 'libertes'); assert len(_ps) == 5 and _ps[0]['text'] == 'Rétablir le septennat' and _ps[1]['text'].startswith('Article 11 sans limite thématique')
+_put('lisnard', 'libertes', _ps[:1] + _ps[2:] + [_p("Rétablir l'anonymat des parrainages pour l'élection présidentielle")])
+_so('lisnard', 'libertes', add=[NE_GO])
+# Lisnard, sécurité : la déchéance de nationalité étendue (entretien du 18/12 repris par le parti) passe devant les deux propositions du 23/10 (à
+#  égalité) : sort la dernière affichée des deux, le fichier des casseurs. École, même entretien : il redit les propositions affichées (examen
+#  d'entrée en sixième, carte scolaire, contractuels, philosophie) : égalité de date, les trois filières dès la 4e et la formation en alternance
+#  des enseignants n'entrent pas.
+_NE1812 = _s("Nouvelle Énergie, entretien de D. Lisnard à Valeurs actuelles (18/12)", 'https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/')
+_ps = _cur('lisnard', 'securite'); assert len(_ps) == 5 and _ps[3]['text'].startswith('Fichier des casseurs') and _ps[2]['text'].startswith('Faire payer les dégâts aux casseurs')
+_put('lisnard', 'securite', _ps[:3] + _ps[4:] + [_p("Étendre la déchéance de nationalité aux crimes et délits graves et répétés des binationaux récemment naturalisés (délai envisagé : cinq ans)")])
+_so('lisnard', 'securite', add=[_NE1812])
+# Philippe, sécurité : 30 000 places de prison (Public Sénat, 18/11) et officiers de police judiciaire municipaux (LCI, 24/11, cité par TF1 Info)
+#  entrent ; sortent la moins récente (interdiction de paraître et pointage, 29/10), puis la dernière affichée des trois propositions du 12/11.
+_ps = _cur('philippe', 'securite'); assert len(_ps) == 5 and _ps[2]['text'].startswith('Interdire à des casseurs de paraître') and _ps[3]['text'] == "Supprimer le juge d'application des peines"
+_put('philippe', 'securite', _ps[:2] + _ps[4:] + [_p("Construire 30 000 places de prison pour les peines courtes, avec une loi d'accélération des prisons"),
+                                                  _p("Créer des officiers de police judiciaire municipaux ; pouvoir pour le maire de sanctionner les petites atteintes du quotidien")])
+_so('philippe', 'securite', add=[_s("Public Sénat, programme d'É. Philippe (18/11)", 'https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et'),
+                                 _s("TF1 Info, direct du 24/11 (É. Philippe sur LCI)", _TF2411)])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

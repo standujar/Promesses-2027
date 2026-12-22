@@ -301,11 +301,6 @@
 "Pour isoler ou changer de chauffage, l'État prête sans intérêts au lieu de verser une prime.",
 "Remplacer MaPrimeRénov' par un prêt à taux zéro « 100 % rénov »"
 ],
-"melenchon.logement.1": [
-"Rénover et isoler au moins 700 000 logements par an",
-"Un service public finance l'isolation des logements, d'abord pour les ménages en précarité énergétique.",
-"Rénover au moins 700 000 logements par an"
-],
 "philippe.logement.1": [
 "Créer un prêt à taux zéro pour acheter plus grand à l'arrivée d'un enfant",
 "Une famille qui doit déménager parce qu'un enfant arrive peut emprunter sans intérêts pour acheter.",
@@ -351,11 +346,6 @@
 "Plus d'objectif national pour réduire puis stopper la construction sur les terres agricoles et naturelles.",
 "Supprimer l'objectif zéro artificialisation nette (ZAN) tel qu'il est conçu"
 ],
-"melenchon.ecole.3": [
-"Garder les écoles à classe unique et limiter le trajet scolaire à 15 minutes",
-"Les petites écoles de village restent ouvertes ; plus d'écoles et de collèges ruraux pour des trajets courts.",
-"Transport scolaire limité à 15 minutes, écoles à classe unique maintenues"
-],
 "philippe.ecole.3": [
 "Permettre au maire de mettre à l'amende les parents d'élèves absentéistes ou perturbateurs",
 "Sur proposition de l'école, les parents d'un élève absentéiste, harceleur ou perturbateur paient une amende.",
@@ -392,11 +382,6 @@
 "Supprimer la carte scolaire"
 ],
 "melenchon.sante.1": [
-"Réguler l'installation des médecins et recruter des médecins salariés publics",
-"Les médecins ne pourraient plus s'installer librement partout ; l'État en salarierait davantage.",
-"Réguler l'installation des médecins, recruter des médecins publics salariés"
-],
-"melenchon.sante.2": [
 "Rouvrir urgences, maternités et maisons de retraite publiques à moins de 30 minutes de chez soi",
 "Des services d'urgences, de maternité et des maisons de retraite fermés rouvriraient près de chez vous.",
 "Rouvrir urgences, maternités, EHPAD publics : soins à moins de 30 minutes"
@@ -431,8 +416,8 @@
 "Le litre d'essence, de gazole et de fioul coûte quelques centimes de moins."
 ],
 "zemmour.accise": [
-"Baisser fortement les taxes sur les carburants",
-"Le litre d'essence ou de gazole coûte environ 40 centimes de moins."
+"Baisser d'un tiers la taxe sur les carburants",
+"Le litre d'essence ou de gazole coûte environ 25 centimes de moins."
 ],
 "le-pen.successions": [
 "Ne plus taxer l'héritage d'un logement jusqu'à 300 000 €",
@@ -614,11 +599,6 @@
 "Limiter le RSA à trois ans pour les personnes capables de travailler",
 "Au bout de trois ans, un allocataire apte au travail ne toucherait plus le RSA."
 ],
-"melenchon.ecole.1": [
-"Supprimer Parcoursup et MonMaster, les plateformes d'admission après le bac et en master",
-"Les formations ne classent plus les candidats ; l'université ouvre des places pour accueillir ceux qui la demandent.",
-"Supprimer Parcoursup et MonMaster"
-],
 "glucksmann.ecole.3": [
 "Supprimer Parcoursup et le remplacer après une grande concertation sur l'orientation",
 "Parcoursup disparaît ; le système qui le remplace serait défini avec les lycéens, les parents et les enseignants.",
@@ -659,7 +639,7 @@
 "Supprimer l'aide publique au développement et l'agence publique qui la gère",
 "La France cesse de financer, par dons ou prêts, des projets de santé, d'eau, d'école ou d'infrastructures dans les pays pauvres."
 ],
-"melenchon.ecole.2": [
+"melenchon.ecole.1": [
 "Passer sous 19 élèves par classe partout, en commençant par la maternelle et l'éducation prioritaire",
 "Les classes de maternelle et des écoles et collèges des quartiers d'éducation prioritaire sont allégées en premier, puis toutes les autres.",
 "Réduire partout les effectifs sous la moyenne européenne de 19 élèves par classe, priorité aux maternelles et aux réseaux d'éducation prioritaire (REP)"
@@ -716,11 +696,6 @@
 "Les formations où beaucoup d'étudiants abandonnent ou trouvent mal un emploi seraient réorientées ou fermées.",
 "Évaluer licences et masters tous les trois ans (décrochage, insertion) ; réorienter ou fermer les filières les moins performantes"
 ],
-"melenchon.sante.4": [
-"Payer les arrêts maladie en entier dès le premier jour, et laisser chacun déclarer lui-même un arrêt court",
-"Plus aucun jour d'arrêt non payé ; pour un arrêt de quelques jours, plus besoin de passer chez le médecin.",
-"Arrêts maladie payés à 100 %, sans jour de carence ; auto-déclaration pour les arrêts courts"
-],
 "philippe.sante.1": [
 "Trois jours d'arrêt maladie non payés pour tous, dans le privé comme dans la fonction publique",
 "Les fonctionnaires, qui ont aujourd'hui un jour d'arrêt non payé, en auraient trois, comme les salariés du privé.",
@@ -731,7 +706,7 @@
 "Les élèves auraient des notes chiffrées et passeraient des évaluations communes en CM2, en 6e et en 3e ; la philosophie serait enseignée dès le primaire.",
 "Rétablir les notes chiffrées ; évaluations en CM2, en 6e et en 3e ; philosophie dès l'école primaire"
 ],
-"melenchon.ecole.4": [
+"melenchon.ecole.2": [
 "Rendre l'école obligatoire jusqu'à 18 ans",
 "L'école est obligatoire jusqu'à 16 ans, puis une formation, un apprentissage ou un emploi jusqu'à 18 ans ; l'école le deviendrait jusqu'à 18 ans.",
 "Scolarité obligatoire jusqu'à 18 ans"
@@ -766,11 +741,6 @@
 "Deux rendez-vous de santé entièrement pris en charge, pour repérer tôt un problème de santé.",
 "Consultations gratuites de dépistage en santé à 16 et à 20 ans"
 ],
-"melenchon.sante.5": [
-"Légaliser le cannabis, pour soigner et pour le loisir, avec une production et une vente réservées à l'État",
-"L'État produirait et vendrait seul le cannabis ; en consommer ne serait plus puni.",
-"Légaliser le cannabis (usage médical et récréatif) sous monopole d'État de production et de vente"
-],
 "le-pen.ecole.1": [
 "Exclure du lycée ou de l'université les jeunes de plus de 16 ans qui dégradent ou menacent",
 "Un lycéen ou un étudiant de plus de 16 ans auteur de dégradations ou de menaces perdrait sa place dans son établissement.",
@@ -785,16 +755,6 @@
 "Supprimer Parcoursup : l'entrée dans le supérieur se ferait sur le seul bac, passé fin mai, sans contrôle continu",
 "Plus de dossier sur Parcoursup : le résultat au bac, avancé à la fin mai, déciderait de l'entrée dans les formations du supérieur.",
 "Supprimer Parcoursup : entrée dans le supérieur sur le seul baccalauréat, avancé à la seconde quinzaine de mai ; plus de contrôle continu en première et en terminale"
-],
-"melenchon.logement.2": [
-"Construire 200 000 logements publics par an pendant cinq ans",
-"Les organismes publics bâtiraient un million de logements sur le quinquennat.",
-"200 000 logements publics par an pendant cinq ans"
-],
-"melenchon.logement.3": [
-"Limiter à 60 jours par an la location d'un logement aux touristes",
-"Au-delà de 60 jours dans l'année, un logement ne pourrait plus être loué en meublé de tourisme.",
-"Plafonner les meublés touristiques à 60 jours par an"
 ],
 "melenchon.secu100": [
 "Rembourser entièrement les soins prescrits par la Sécurité sociale, qui reprendrait le rôle des mutuelles",
@@ -848,15 +808,25 @@
 "Avoir un emploi deviendrait un critère de priorité dans l'attribution des logements sociaux.",
 "Logement social : priorité aux personnes qui travaillent dans les critères d'attribution"
 ],
-"melenchon.logement.4": [
+"melenchon.logement.1": [
 "Abroger la loi de 2023 qui a durci les peines contre les squats et raccourci les délais en cas de loyers impayés",
 "Les règles d'avant 2023 reviendraient pour les squats, les loyers impayés et les expulsions.",
 "Abroger la loi « Kasbarian » de 2023 (squats, loyers impayés et procédures d'expulsion)"
 ],
-"melenchon.logement.5": [
+"melenchon.logement.2": [
 "Interdire toute l'année les coupures d'électricité et de gaz pour factures impayées",
 "Un foyer en impayé garderait toujours assez de courant pour se chauffer et avoir de l'eau chaude.",
 "Interdire les coupures d'énergie toute l'année, avec une puissance minimale garantie fixée par décret"
+],
+"melenchon.logement.5": [
+"Rendre tous les logements neufs accessibles aux personnes handicapées",
+"Dans les immeubles neufs, tous les logements devraient être accessibles dès la construction, et non plus un sur cinq.",
+"Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018"
+],
+"melenchon.logement.4": [
+"Supprimer l'abonnement d'eau et rendre gratuits les premiers mètres cubes",
+"La facture d'eau n'aurait plus de part fixe : les premiers mètres cubes seraient gratuits, les suivants payés selon la consommation.",
+"Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes"
 ],
 "glucksmann.logement.3": [
 "Construire 420 000 logements par an, avec une loi qui fixe pour cinq ans la politique du logement",
@@ -932,11 +902,6 @@
 "La loi garderait 50 principes ; le reste du Code ne s'appliquerait qu'à défaut d'accord d'entreprise ou de branche.",
 "Code du travail refondé sur 50 principes, le reste supplétif et renvoyé aux accords d'entreprise ou de branche"
 ],
-"attal.economie.4": [
-"Interdire d'acheter les produits agricoles en dessous de leur coût de production, établi pour chaque filière",
-"Un coût de production serait établi et indexé pour chaque filière ; acheter en dessous serait interdit.",
-"Prix agricoles : coûts de production établis et indexés par filière, vente en dessous interdite"
-],
 "retailleau.economie.4": [
 "Durcir les règles des négociations entre agriculteurs, industriels et supermarchés",
 "La part des matières agricoles dans le prix ne se négocierait plus ; les négociations finiraient au 31 décembre ; les enseignes répondraient de leurs centrales d'achat.",
@@ -952,7 +917,7 @@
 "Un impôt ne pourrait être relevé qu'une fois entre deux élections législatives.",
 "Interdire de modifier un impôt à la hausse plus d'une fois par législature"
 ],
-"attal.economie.5": [
+"attal.economie.4": [
 "Ne lancer aucun nouveau contrôle fiscal, social ou douanier des entreprises en juillet et en août",
 "Pendant les deux mois d'été, l'administration ne commencerait aucun nouveau contrôle des entreprises.",
 "« Droit au répit » : aucun nouveau contrôle fiscal, social ou douanier lancé en juillet et en août"
@@ -968,16 +933,11 @@
 "Rémunérer au moins 1 000 € par mois tout stage de plus de deux mois"
 ],
 "melenchon.economie.3": [
-"Supprimer les baisses de cotisations patronales sur les salaires au-dessus de deux SMIC",
-"Les entreprises paieraient toutes les cotisations patronales sur les salaires de plus de deux SMIC.",
-"Supprimer les exonérations de cotisations au-delà de 2 SMIC"
-],
-"melenchon.economie.4": [
 "Garantir à tout chômeur de longue durée volontaire un emploi payé au moins au SMIC",
 "Un chômeur de longue durée qui le souhaite pourrait être embauché, au moins au SMIC, dans des activités jugées utiles.",
 "Garantie d'emploi : tout chômeur de longue durée volontaire peut être embauché au moins au SMIC dans un « secteur d'urgence »"
 ],
-"melenchon.economie.5": [
+"melenchon.economie.4": [
 "Payer toujours 25 % puis 50 % de plus les heures au-delà de 35 h, et limiter la part des CDD et de l'intérim dans les entreprises",
 "Un accord ne pourrait plus baisser la majoration des heures supplémentaires ; CDD et intérim seraient limités à 10 % des emplois dans les PME, 5 % dans les grandes entreprises.",
 "Rétablir les 35 heures (heures supplémentaires majorées de 25 % puis 50 %) ; contrats précaires limités à 10 % des emplois en PME, 5 % dans les grandes entreprises"
@@ -1021,5 +981,50 @@
 "Ouvrir des filières professionnelles et technologiques dès la quatrième",
 "Les élèves pourraient s'engager dans une filière professionnelle ou technologique un an avant la fin du collège, quels que soient leurs résultats.",
 "Organiser un collège modulaire dès la 4e, avec des filières professionnelles et technologiques ouvertes aussi aux élèves les mieux classés"
+],
+"melenchon.sante.3": [
+"Rendre de nouveau obligatoire un certificat médical chaque année pour les mineurs qui font du sport en club",
+"Un jeune licencié verrait un médecin chaque année avant de s'inscrire ; aujourd'hui, un questionnaire de santé rempli avec ses parents suffit le plus souvent.",
+"Rétablir le certificat médical annuel obligatoire pour la pratique sportive des mineurs"
+],
+"melenchon.sante.4": [
+"Rendre l'avortement gratuit et supprimer la clause de conscience propre à l'IVG",
+"Un médecin ou une sage-femme ne pourrait plus refuser une IVG au nom de la clause prévue pour cet acte ; il resterait la clause générale de leur profession.",
+"Rendre l'IVG gratuite et supprimer la double clause de conscience des médecins"
+],
+"melenchon.sante.5": [
+"Délivrer la pilule sans ordonnance dès 15 ans et rembourser en entier tous les moyens de contraception",
+"Une contraception hormonale s'obtiendrait en pharmacie sans passer par un médecin ou une sage-femme, à partir de 15 ans ; tous les contraceptifs seraient remboursés en entier.",
+"Contraception hormonale sans ordonnance à partir de 15 ans ; remboursement intégral de tous les moyens de contraception"
+],
+"melenchon.ecole.4": [
+"Passer à quatre heures d'éducation physique et sportive par semaine",
+"Les élèves auraient quatre heures d'EPS chaque semaine ; les programmes en prévoient trois à l'école primaire et de la 5e à la 3e.",
+"Passer à quatre heures d'EPS par semaine"
+],
+"melenchon.ecole.5": [
+"Limiter à dix élèves les classes Ulis, qui accueillent des élèves handicapés, et garantir une place à chacun",
+"À l'école primaire, une Ulis accueillerait dix élèves au plus, au lieu de douze ; de nouvelles Ulis ouvriraient pour que chaque élève orienté ait une place.",
+"Abaisser à dix le nombre maximum d'élèves par classe Ulis et garantir une place à chaque élève concerné"
+],
+"melenchon.logement.3": [
+"Interdire de réduire le débit d'eau d'un foyer qui n'a pas payé sa facture",
+"Un distributeur ne pourrait plus limiter le débit au robinet d'un logement dont la facture d'eau est impayée.",
+"Eau : interdire les réductions de débit"
+],
+"melenchon.economie.5": [
+"Obliger les entreprises d'au moins 50 salariés à désigner un référent handicap",
+"Un salarié chargé d'informer et d'accompagner ses collègues handicapés serait désigné dès 50 salariés ; c'est obligatoire aujourd'hui à partir de 250.",
+"Référent handicap obligatoire dès 50 salariés, contre 250 aujourd'hui"
+],
+"attal.logement.5": [
+"Créer une banque publique qui paie jusqu'à la moitié du prix d'un premier logement",
+"La banque achèterait une part du logement avec vous : vous n'empruntez que le reste, puis vous rachetez sa part ou la remboursez à la revente.",
+"Créer une banque nationale d'investissement pour le logement, qui finance jusqu'à 50 % du prix d'une première résidence aux côtés de l'acquéreur"
+],
+"attal.economie.5": [
+"Permettre à chaque grand-parent de donner jusqu'à 100 000 € sans impôt à chaque petit-enfant",
+"Un grand-parent pourrait donner sans impôt à un petit-enfant autant qu'un parent à son enfant : 100 000 €, contre 31 865 € aujourd'hui.",
+"Donations : jusqu'à 100 000 € sans impôt de chaque grand-parent à chaque petit-enfant, contre 31 865 € aujourd'hui"
 ]
 }

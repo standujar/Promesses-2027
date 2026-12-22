@@ -6106,6 +6106,145 @@ a = "L'Agirc-Arrco financerait l'amorçage par un excédent présenté comme pro
 assert est84['value'] == a, est84['value']
 est84['value'] = "« Le surplus de l’Agirc-Arrco, ça représente quasiment 2 % de cotisations, si mes calculs sont bons […] »"
 
+# --- review 85 : carburants et électricité de Zemmour, handicap de Lisnard, cahier de Glucksmann, cinq plans de Mélenchon (22/12/2026) ; registre S281 (repris), S470 à S473 (résolus), S074, S106, S267, S278 (mis à jour), S474 et suivants
+D['asof'] = '22 décembre 2026'
+# Le site combienjegagne.fr (signé Sarah Knafo) renvoie depuis décembre au simulateur du site de campagne : les citations relevées en novembre
+# restent attachées à la copie archivée de la page d'origine.
+URLFIX = {'https://combienjegagne.fr/': 'https://web.archive.org/web/20261111200040/https://combienjegagne.fr/'}
+USED = set()
+fix_urls(D)
+assert USED == set(URLFIX), f"URLFIX sans effet : {set(URLFIX) - USED}"
+
+# (1) Zemmour, carburants : le candidat dit lui-même baisser l'accise d'un tiers (Europe 1 et CNews, 26/11) et le simulateur de son site de
+# campagne rend 0,40 et 0,39 € par litre, soit la décomposition publiée en novembre (un tiers de l'accise + fin des certificats). Condition écrite
+# au registre le 16/11 : la fiche revient au tiers de l'accise, même calcul qu'avant le 11/11 ; la fin des certificats reste dans sa fiche.
+SIMZ = 'https://www.ericzemmour.fr/simulateur'
+SIMZ_S = "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)"
+CIT_Z13 = "Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre. Ça coûtera 12 milliards"
+m = M('zemmour', 'accise'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (-14.5, -15.4, -12.7)
+T3_GZ, T3_ES = 60.75 / 3, 68.02 / 3  # €/hl : un tiers des tarifs 2026 (gazole ; moyenne SP95-E5 et E10)
+assert 39.19 < 60.75 - T3_GZ < 45.19  # le tarif national passe sous le tarif net des poids lourds, pas sous celui des autocars
+gz, pl, es = 23.6 * T3_GZ / 100, 7.57 * (45.19 - (60.75 - T3_GZ)) / 100, 15.6 * T3_ES / 100
+tot = gz + pl + es; cal = tot * 0.948; tva, isr = cal * 0.63 * 0.2, cal * 0.37 * 0.2
+ac_c, ac_h, ac_l = round(-(cal + tva - isr), 1), round(-(cal - isr), 1), round(-12 * (1 - 0.37 * 0.175), 1)
+assert (round(gz, 2), round(pl, 2), round(es, 2), round(tot, 2), round(cal, 2), round(tva, 2), round(isr, 2)) == (4.78, 0.36, 3.54, 8.67, 8.22, 1.04, 0.61)
+assert (ac_c, ac_l, ac_h) == (-8.6, -11.2, -7.6), (ac_c, ac_l, ac_h)
+m.update(title="Taxe sur les carburants baissée d'un tiers",
+         proposal="Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; avec la fin des certificats d'économies d'énergie, il annonce 40 centimes de moins par litre.",
+         claimed="12 Md€ par an (« Ça coûtera 12 milliards », É. Zemmour, CNews et Europe 1, 26/11/2026)", claimed_md=-12)
+m['estimates'].append(ZE(E1Z_S, E1Z, "« " + CIT_Z13 + " »", -12, -12))
+m['estimates'].append(ZE(SIMZ_S, SIMZ, "Baisse comptée par litre : 0,40 € pour l'essence, 0,39 € pour le gazole."))
+SET('zemmour', 'accise', ac_c, ac_l, ac_h,
+    "Mécanisme donné par le candidat le 26/11/2026 : un tiers de l'accise. Même base que la TICPE de Le Pen : volumes 2025 (gazole 32 Mm³, dont 7,6 Mm³ remboursés aux poids lourds et 0,8 Mm³ aux autocars ; essences 15,6 Mm³) × tarifs 2026 (gazole 60,75 €/hl ; SP95-E5 69,02 et E10 67,02, moyenne 68,02). Un tiers : gazole non remboursé 23,6 Mm³ × 20,25 €/hl = 4,78 ; poids lourds : le tarif national (40,50) passe sous leur tarif net (45,19), perte 4,69 €/hl × 7,57 Mm³ = 0,36 ; autocars : tarif net (39,19) inchangé, 0 ; essences 15,6 Mm³ × 22,67 €/hl = 3,54 ; total 8,67 aux tarifs normaux. Calage sur les recettes 2025 publiées (CPO 27,2 / 28,7 aux tarifs normaux = 0,948 ; tarifs réduits E85, B100, Corse, taxis) : 8,22 ; + TVA sur la part qui n'est pas payée par les entreprises (63 %), à 20 % : 1,04 ; moins l'impôt sur les sociétés récupéré sur la part payée par les entreprises (37 %, SDES ; 20 %, règle commune) : 0,61 → ≈ −8,6. Borne haute : accise seule, nette de l'impôt sur les sociétés (−7,6) ; borne basse : chiffre du candidat (−12), net au taux de 17,5 % sur 37 % (−11,2)")
+for i in k['inputs']:
+    if 'combienjegagne' in i['url']:
+        assert i['label'] == "Coût annoncé (baisse d'un tiers, mai 2026)", i['label']
+        i.update(label="Décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais au simulateur du candidat",
+                 value="« Baisser l’accise d’un tiers : 27 centimes de moins par litre d’essence, 24 centimes par litre de gazole. Supprimer les certificats d’économie d’énergie (CEE) : 15 centimes de moins par litre. » « Total : de 39 à 42 centimes d’économie par litre de carburant. » « La baisse de l’accise : 12 milliards d’euros de manque à gagner pour l’État. »")
+assert sum('combienjegagne' in i['url'] for i in k['inputs']) == 1
+k['inputs'][:0] = [{"label": "Mécanisme et coût donnés par le candidat (26/11/2026)", "value": "« " + CIT_Z13 + " »", "source": E1Z_S, "url": E1Z},
+                   {"label": "Baisse par litre comptée par le simulateur du candidat", "value": "0,40 € par litre d'essence, 0,39 € par litre de gazole", "source": SIMZ_S, "url": SIMZ}]
+k['note'] = _nb(k['note']); _a = "Aucun chiffrage indépendant ; base 2025 non projetée en 2030"; assert k['note'].count(_a) == 1 and k['note'].startswith("Le site du candidat (2026) écrit « 40 centimes")
+k['note'] = ("Le candidat annonce 40 centimes de moins par litre (site de campagne ; JDD, 15/11/2026) et dit les obtenir en supprimant un tiers de l'accise "
+             "(CNews et Europe 1, 26/11/2026). Le simulateur de son site de campagne compte 0,40 € par litre d'essence et 0,39 € par litre de gazole : ce sont "
+             "les montants de la décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais à ce simulateur (un tiers de l'accise, "
+             "27 c€ par litre d'essence et 24 c€ de gazole TVA comprise, plus la fin des certificats d'économies d'énergie, 15 c€). La fiche compte donc le "
+             "tiers de l'accise, et la fin des certificats dans sa propre fiche. Du 11/11 au 22/12/2026, elle comptait 40 c€ d'accise et de TVA (−14,5 Md€), "
+             "lecture faite avant que le candidat ne donne le mécanisme. " + k['note'][k['note'].index(_a):])
+s = C['zemmour']['sim']; assert s['accise_carburant']['essence'] == 0.3333 and s['cee_carburant']['litre'] == 0.07
+s['accise_carburant'] = {"essence": round(0.6902 / 3, 4), "gazole": round(0.6075 / 3, 4),
+                         "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes) ; le simulateur du candidat compte 40 et 39 c€ par litre, fin des certificats comprise (ligne suivante)"}
+assert (s['accise_carburant']['essence'], s['accise_carburant']['gazole']) == (0.2301, 0.2025)
+s['cee_carburant'] = dict(s['cee_carburant'], note=s['cee_carburant']['note'] + " ; le camp du candidat compte 15 c€ par litre (site signé Sarah Knafo, 2026)")
+assert C['retailleau']['sim']['cee_carburant']['litre'] == s['cee_carburant']['litre']  # même hypothèse officielle chez les deux
+k = M('zemmour', 'cee')['claude']; _a = "Simulateur : −7 c€ par litre, la même hypothèse chez Retailleau et Zemmour."; assert k['note'].count(_a) == 1
+k['note'] = k['note'].replace(_a, _a + " Le camp du candidat compte 15 c€ par litre de carburant et environ 1 centime par kWh d'électricité (site signé Sarah Knafo, 2026) : chiffres du camp, non repris.")
+
+# (2) Zemmour, électricité : le simulateur du site de campagne compte une baisse des taxes de 4,8 c€ par kWh ; ni les taxes visées ni les
+# consommateurs concernés ne sont publiés : fiche non chiffrable, fourchette indicative sur la base officielle de la fiche de Lisnard.
+F_EL = 1 - 0.37 * 0.20 + 0.63 * 0.20  # même calcul que la part de l'État de Lisnard, au taux normal d'impôt sur les sociétés de 20 % (programme sans changement de taux)
+assert (round(5.1 * F_EL, 1), round(10.3 * F_EL, 1)) == (5.4, 10.8)
+ADD('zemmour', {'id': 'taxes_electricite', 'theme': 'energie', 'title': "Baisse des taxes sur l'électricité",
+    'proposal': "Baisser les taxes sur l'électricité : 4,8 centimes de moins par kilowattheure selon le simulateur du site de campagne.",
+    'claimed': 'Non chiffré par le camp', 'claimed_md': None,
+    'estimates': [ZE(SIMZ_S, SIMZ, "« La CSG qui disparaît de votre fiche de paye, la baisse des taxes sur le carburant et la baisse des taxes sur l’électricité. » Baisse comptée : 0,048 € par kWh, pour la facture du logement comme pour la recharge d'une voiture électrique."), accise20],
+    'consensus': 'isolé', 'verdict': 'faisable',
+    'obstacle': "Par la loi de finances ; financement non précisé dans la mesure ; taxes visées et consommateurs concernés non publiés.",
+    'claude': {'id': 'taxes_electricite', 'central': 0, 'low': 0, 'high': 0, 'method': 'ascendant',
+        'formula': "Paramètre non publié : le site donne une baisse par kilowattheure, sans dire quelles taxes baissent (accise, autres contributions, TVA) ni pour quels consommateurs (ménages seuls ou entreprises aussi). La perte de recettes ne peut pas être calculée.",
+        'inputs': [{'label': 'Baisse comptée par le simulateur du candidat', 'value': "0,048 € de moins par kWh (calcul relevé le 22/12/2026)", 'source': SIMZ_S, 'url': SIMZ},
+                   {'label': "Accise sur l'électricité, prévision 2027", 'value': "Accise brute 10,3 Md€ ; transferts aux collectivités territoriales −2,5 ; autres transferts −2,5 ; remboursements et dégrèvements −0,2 ; part de l'État nette 5,1 Md€", 'source': accise20['source'], 'url': accise20['url']}],
+        'note': "Fourchette indicative, même calcul que la part de l'État supprimée par Lisnard (part des entreprises 37 %, impôt sur les sociétés récupéré à 20 %, TVA perdue sur les 63 % restants : × 1,052) : de −5,4 Md€ (part de l'État de l'accise, 5,1 Md€) à −10,8 Md€ (accise entière, 10,3 Md€, parts des collectivités comprises). La baisse des taxes est distincte de la fin des certificats d'économies d'énergie (fiche à part). Simulateur : gain non calculé, le profil ne distingue pas l'électricité du gaz."}})
+s['tous'].append("Baisse des taxes sur l'électricité : gain non calculé ici, le profil ne distingue pas l'électricité du gaz.")
+
+# (3) Lisnard, entretien à Valeurs actuelles repris par son parti le 18/12 : plan handicap chiffré avec la règle des places (prisons, crèches) ;
+# économies liées à la démographie scolaire et à France Travail : chiffres du camp, non comptés (même règle que Retailleau et Attal).
+VA18 = 'https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/'
+VA18_S = 'Nouvelle Énergie, entretien de David Lisnard à Valeurs actuelles (repris le 18/12/2026)'
+IGAS_IME = 'https://igas.gouv.fr/sites/igas/files/2026-02/Rapport%20Igas%20%28IME%29.pdf'
+IGAS_IME_S = 'IGAS, « Les instituts médico-éducatifs au défi de la transformation de l’offre » (février 2026), § 41-42'
+ime = 20000 * 51314 / 1e9
+assert (round(ime, 2), round(ime * 0.7, 2), round(ime * 0.5, 2)) == (1.03, 0.72, 0.51)
+a = annonce20(VA18_S, "« Je veux un plan permettant de prendre en charge 20 000 enfants supplémentaires sur le quinquennat. Lorsque les économies liées à la démographie scolaire seront arrivées à plein régime, je propose d’y consacrer environ un milliard d’euros. »", VA18)
+ADD('lisnard', {'id': 'places_handicap', 'theme': 'social', 'title': '20 000 places pour les enfants handicapés',
+    'proposal': "Prendre en charge 20 000 enfants handicapés de plus en structures spécialisées sur le quinquennat.",
+    'claimed': "Environ 1 Md€ par an, pris sur les économies liées à la baisse du nombre d'élèves", 'claimed_md': -1,
+    'estimates': [a], 'consensus': 'isolé', 'verdict': 'sous_conditions',
+    'obstacle': "Par les lois de financement de la Sécurité sociale ; places à ouvrir avec les agences régionales de santé et les gestionnaires d'établissements ; professionnels à former et recruter.",
+    'claude': {'id': 'places_handicap', 'central': -round(ime * 0.7, 2), 'low': -round(ime, 2), 'high': -round(ime * 0.5, 2), 'method': 'ascendant',
+        'formula': "Règle des places, comme pour les prisons et les crèches : coût public annuel d'une place × nombre de places × 70 % en 2030 pour un plan étalé sur le mandat. Coût moyen annuel d'une place d'institut médico-éducatif, financé par l'Assurance maladie : 51 314 € en 2023 ; 20 000 × 51 314 € = 1,03 Md€ ; × 70 % ≈ −0,72 Md€. Borne basse : plan entier en 2030 (−1,03) ; borne haute : la moitié des places ouvertes (−0,51).",
+        'inputs': [{'label': 'Plan sur le quinquennat', 'value': a['value'], 'source': a['source'], 'url': a['url']},
+                   {'label': "Coût annuel d'une place et financement", 'value': "« Le financement des IME est inscrit au sein de l’objectif national de dépenses d’assurance maladie (Ondam) » ; « Le coût moyen annuel par place d’IME s’élève à 51 314 € en 2023 »", 'source': IGAS_IME_S, 'url': IGAS_IME}],
+        'note': "« Structures spécialisées » lues comme des places d'institut médico-éducatif : la question posée au candidat porte sur ces instituts, dont il cite les 75 700 places et le délai d'attente de 21 mois ; il veut aussi développer les classes Ulis, sans nombre. Coût de 2023 non revalorisé ; pas de coût de construction publié. Le financement annoncé, les économies liées à la baisse du nombre d'élèves, n'est pas compté, comme les redéploiements du même type de Retailleau et d'Attal."}})
+MISS_ADD('lisnard', "économies liées à la baisse du nombre d'élèves, « environ six milliards d'euros » à l'horizon 2032 à encadrement constant selon le candidat (entretien à Valeurs actuelles repris par son parti le 18/12/2026 : chiffre du camp, sans nombre de postes ni chiffrage indépendant ; environ 1 Md€ en serait affecté au handicap et au moins 2 Md€ aux rémunérations et au reste de la réforme de l'école), automatisation de France Travail, « plus d'un milliard en dix-huit mois » selon le candidat (postes non publiés ; s'il s'agit de postes publics, ils sont déjà compris dans les 450 000 postes en moins)")
+m = M('lisnard', 'profs'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (-5.5, -7.8, -5.5)
+m['estimates'].append(annonce20(VA18_S, "« Je propose d’en affecter environ un milliard au handicap et au moins deux milliards au reste de la réforme, notamment aux rémunérations. »", VA18))
+k['note'] += " Le 18/12/2026, le candidat dit affecter « au moins deux milliards » des économies liées à la baisse du nombre d'élèves « au reste de la réforme, notamment aux rémunérations » : une affectation de moyens, pas un chiffrage de la hausse de 20 % ; calcul inchangé."
+
+# (4) Glucksmann, cahier de campagne de décembre : le pass mobilité (déjà compris dans le plan de 200 Md€) reçoit son périmètre ; prix coûtant et
+# marges : sans dépense publique, Vie quotidienne (life.py) ; séjour collectif et fonds pour l'IA : sans montant, liste non comptée.
+CAHIER = 'https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf'
+CAHIER_S = 'Campagne de Raphaël Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre 2026)'
+m = M('glucksmann', 'plan_ecologique'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (-42.9, -64.4, -21.5)
+m['estimates'].append(annonce20(CAHIER_S + ', p. 11', "« Un pass mobilité à 1 € par jour pour les moins de 25 ans : trains et transports urbains. »", CAHIER))
+_a = "(contrat avec les régions, plan « droit à la fraîcheur ») : mise en œuvre avec elles ;"; assert _nb(m['obstacle']).count(_a) == 1
+m['obstacle'] = _nb(m['obstacle']).replace(_a, _a + " pass mobilité des moins de 25 ans : accord des régions, pour les trains régionaux, et des autorités organisatrices des transports urbains, trains concernés non publiés ;")
+k['note'] += " Le cahier de campagne de décembre 2026 donne le périmètre du pass mobilité à 1 € par jour : « trains et transports urbains » ; les trains concernés ne sont pas publiés."
+MISS('glucksmann', "séjour collectif garanti à chaque enfant (paramètres non publiés)", "« Colo pour tous », un séjour collectif garanti à chaque enfant (cahier de campagne de décembre 2026 : âge, durée et prise en charge non publiés)")
+MISS_ADD('glucksmann', "fonds souverain pour l'IA et marchés publics réservés aux IA européennes (cahier de campagne de décembre 2026 : montant non publié)")
+
+# (5) Mélenchon, cinq plans thématiques (eau et handicap le 1/12, laïcité et condition animale le 8/12, sport le 11/12) : aucun montant global.
+# Pass Sport : montant et âges publiés, conditions de ressources non écrites : non chiffrable, fourchette indicative ; le reste en liste non comptée.
+PLAN_LFI = 'https://melenchon2027.fr/programme/plans-thematiques/'
+def plan85(nom, titre, date): return f"La France insoumise, plan thématique « {titre} » ({date}/2026)", PLAN_LFI + nom + '/'
+SPORT_S, SPORT_U = plan85('sport', 'Comment nous allons défendre un sport populaire', '11/12')
+HAND_S, HAND_U = plan85('handicap', 'Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme', '1/12')
+SENAT_SPORT = 'https://www.senat.fr/rap/l26-156-331/l26-156-331_mono.html'
+INSEE_PYR = 'https://www.insee.fr/fr/outil-interactif/5014911/pyramide.htm'
+n318 = 12842132  # 3 à 18 ans révolus au 1er janvier 2026, France (Insee, pyramide des âges, données provisoires)
+assert (round(39.2 * 4 / 1e3 - 0.0392, 1), round(n318 * 200 / 1e9 - 0.0392, 1)) == (0.1, 2.5)
+a = annonce20(SPORT_S, "« Nous augmenterons son montant à 200 € et étendrons son accès aux enfants de 3 à 18 ans et aux adultes à faibles revenus. »", SPORT_U)
+ADD('melenchon', {'id': 'pass_sport', 'theme': 'social', 'title': 'Pass Sport à 200 €',
+    'proposal': "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus.",
+    'claimed': 'Non chiffré par le camp', 'claimed_md': None, 'estimates': [a], 'consensus': 'isolé', 'verdict': 'faisable',
+    'obstacle': "Par décret et la loi de financement de la Sécurité sociale ; financement annoncé par des taxes sur le sport professionnel, taux non publiés ; conditions de ressources non publiées.",
+    'claude': {'id': 'pass_sport', 'central': 0, 'low': 0, 'high': 0, 'method': 'ascendant',
+        'formula': "Montant et âges publiés ; paramètre non publié : le plan ne dit pas si la condition de ressources en vigueur est gardée pour les 3-18 ans, ni le seuil retenu pour les adultes. Le nombre de bénéficiaires ne peut pas être établi.",
+        'inputs': [{'label': 'Proposition', 'value': a['value'], 'source': a['source'], 'url': a['url']},
+                   {'label': 'Droit en vigueur (campagne 2026-2027)', 'value': "50 € par personne ; enfants de 6 à 17 ans d'un foyer dont le quotient familial est d'au plus 699 € ; 39,2 M€ en loi de finances pour 2026 ; financé par les caisses d'allocations familiales à partir de 2027, enveloppe non précisée", 'source': 'Sénat, commission des finances, rapport spécial « Sport, jeunesse et vie associative », projet de loi de finances pour 2027', 'url': SENAT_SPORT},
+                   {'label': 'Jeunes de 3 à 18 ans', 'value': '12,84 millions au 1er janvier 2026 (France, données provisoires)', 'source': 'Insee, pyramide des âges (estimations de population)', 'url': INSEE_PYR}],
+        'note': "Fourchette indicative, hors adultes : de −0,1 Md€ (aide portée de 50 à 200 € pour le seul public de 2026 : 39,2 M€ × 4, moins les 39,2 M€ déjà financés) à −2,5 Md€ (200 € versés aux 12,84 millions de jeunes de 3 à 18 ans, sans condition de ressources : 2,57 Md€, moins 39,2 M€). Le chiffre de 2 Md€ et la lecture « sans condition de ressources » parus dans la presse le 22/12/2026 ne figurent pas dans le plan. Recettes annoncées pour le sport (droits de retransmission, vente d'équipements, paris sportifs, transferts) : taux non publiés, non comptées."}})
+m = M('melenchon', 'aah'); k = m['claude']; assert (k['central'], k['low'], k['high']) == (-9.3, -9.3, -6.5)
+m['estimates'].append(annonce20(HAND_S, "« Revaloriser l’AAH et les pensions d’invalidité au niveau du SMIC, revoir les conditions d’attribution pour prendre en compte la situation réelle de la personne et la maintenir pour les personnes à la retraite ayant des droits inférieurs à son montant »", HAND_U))
+k['note'] += " Redite dans le plan « handicap » du 1/12/2026, qui y ajoute les pensions d'invalidité, le maintien de l'allocation à la retraite et l'alignement du montant à Mayotte : coûts non publiés, listés non comptés ; calcul inchangé."
+MISS('melenchon', "plan d'urgence du groupe LFI pour l'éducation (1/09/2026) : AESH fonctionnaires de catégorie B (coût non publié)",
+     "plan d'urgence du groupe LFI pour l'éducation (1/09/2026) et plan « handicap » (1/12/2026) : AESH dans un nouveau corps de fonctionnaires de catégorie B, avec un service de 24 heures pour un temps plein et la titularisation des AESH en poste (effectifs et grille non publiés)")
+MISS_ADD('melenchon', "plan « sport » (11/12/2026) : suppression de l'Agence nationale du sport, missions et personnels repris par l'État (agence nommée, missions reprises : 0, règle commune des agences), plan de rénovation et de construction d'équipements sportifs et soutien au fonctionnement des piscines (montants non publiés), recrutement de conseillers d'animation sportive et de conseillers techniques sportifs (nombre non publié), recettes annoncées sans taux publié (taxe sur les droits de retransmission élargie et rendue progressive, taxe sur la vente d'équipements sportifs, prélèvements relevés sur les paris sportifs, taxe sur les hauts transferts) ; "
+    "plan « handicap » (1/12/2026) : pensions d'invalidité portées au niveau du SMIC (répartition des pensions concernées non publiée), prestation de compensation du handicap ouverte après 60 ans et besoins financés intégralement, statut de salarié pour les travailleurs des ESAT (coûts non publiés) ; "
+    "plan « eau » (1/12/2026) : gratuité des premiers mètres cubes et suppression de l'abonnement (volumes et compensation aux services d'eau non publiés, même lecture que la gratuité des premières quantités d'énergie), fin des délégations au privé pour une gestion publique à 100 % (indemnités de fin de contrat non publiées), effectifs de la police de l'eau et des inspecteurs de l'environnement au moins triplés (effectif de départ non publié), fin du plafond des recettes des agences de l'eau et affectation de toutes les redevances (montant aujourd'hui reversé au budget général non publié par le plan), fonds de dépollution et taxe sur l'eau embouteillée exportée (taux non publiés) ; "
+    "plan « laïcité » (8/12/2026) : abrogation du concordat d'Alsace-Moselle pour les cultes (« plus de 55 millions d'euros d'argent public par an » selon le plan : chiffre du camp, sous 1 Md€), abrogation de la loi Carle et fin des subventions facultatives des collectivités à l'investissement de l'enseignement privé (montant visé non publié ; les « plus de 12 milliards d'euros d'argent public par an » cités par le plan décrivent le financement de l'enseignement privé, non une économie annoncée), avantages fiscaux des cultes abrogés (liste et rendement non publiés), service public gratuit des obsèques (périmètre de la gratuité non publié) ; "
+    "plan « condition animale » (8/12/2026) : TVA à 20 % pour les établissements à but lucratif qui reposent sur la captivité animale (assiette non publiée), fermeture des fermes-usines et sortie de l'élevage en cages (accompagnement non publié)")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

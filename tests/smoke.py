@@ -278,12 +278,12 @@ with sync_playwright() as p:
     # signalement visible sur chaque page : bouton en bas de page, formulaire qui s'ouvre ; rubrique Contact
     r = pg.evaluate("(()=>{ go('quiz'); const b=document.getElementById('foot-report'); const vis=b.offsetParent!==null; b.click(); const f=document.getElementById('foot-rep'); const ok=!f.hidden && !!f.querySelector('textarea'); go('accueil'); return [vis, ok, f.hidden, document.getElementById('contact').textContent.length>50 && /indépendant/.test(document.getElementById('about').textContent) && /Hébergeur/.test(document.getElementById('legal').textContent)]; })()")
     check(r == [True, True, True, True], f'signalement : bouton en bas de page, formulaire, fermé au changement de page ; contact, qui fait ce site, mentions légales {r}')
-    # carburant : baisse de la taxe par litre (Le Pen : tarif 2017 avec TVA à 5,5 % ; Zemmour : 40 c€ par litre TVA comprise, paramètre publié sur son
-    # site de campagne en 2026, à la place de la baisse d'un tiers : 300 / 1,94 × 0,40 ≈ 62 €, au lieu de 43 €) pour 300 €/mois d'essence (review 46)
+    # carburant : baisse de la taxe par litre (Le Pen : tarif 2017 avec TVA à 5,5 % ; Zemmour : un tiers de l'accise, mécanisme donné par le candidat
+    # le 26/11/2026 : 300 / 1,94 × 0,2301 × 1,2 ≈ 43 €, la fin des certificats étant comptée à part) pour 300 €/mois d'essence (review 85)
     r = pg.evaluate("""(()=>{ document.getElementById('s-fuel').value=300; document.querySelector('#s-status [data-v="prive"]').click(); openSim.clear(); ['le-pen','zemmour'].forEach(i=>openSim.add(i)); sim();
       const v=id=>{ const row=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].find(x=>/Taxe sur les carburants/.test(x.textContent)); const m=row&&row.textContent.match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };
       const out=[v('le-pen'), v('zemmour')]; document.getElementById('s-fuel').value=100; sim(); return out; })()""")
-    check(r[0] in (5, 6) and r[1] in (61, 62, 63), f'simulateur : taxe carburant Le Pen ≈ 5,3 €, Zemmour ≈ 62 € pour 300 €/mois d\'essence au prix moyen des 12 derniers mois {r}')
+    check(r[0] in (5, 6) and r[1] in (42, 43, 44), f'simulateur : taxe carburant Le Pen ≈ 5,3 €, Zemmour ≈ 43 € pour 300 €/mois d\'essence au prix moyen des 12 derniers mois {r}')
     # fin des certificats d'économies d'énergie : même hypothèse officielle (−7 c€ par litre, TTC) chez Retailleau et Zemmour, rien chez les autres
     r = pg.evaluate("""(()=>{ document.getElementById('s-fuel').value=300; document.querySelector('#s-status [data-v="prive"]').click(); openSim.clear(); D.candidates.forEach(c=>openSim.add(c.id)); sim();
       const v=id=>{ const row=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].find(x=>/certificats d'économies d'énergie/.test(x.textContent)); const m=row&&row.textContent.match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };

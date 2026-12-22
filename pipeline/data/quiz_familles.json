@@ -12,7 +12,7 @@
   "Former plus de médecins": ["attal.sante.1", "lisnard.sante.1", "zemmour.sante.1", "philippe.sante.4"],
   "Service ou engagement obligatoire des jeunes": ["glucksmann.service_civique", "attal.engagement_civique", "melenchon.service_citoyen", "philippe.service_national"],
   "Fusion des aides sociales": ["lisnard.allocation", "retailleau.travail", "attal.allocation"],
-  "Suppression de Parcoursup": ["melenchon.ecole.1", "glucksmann.ecole.3", "le-pen.ecole.2"],
+  "Suppression de Parcoursup": ["glucksmann.ecole.3", "le-pen.ecole.2"],
   "Fin du collège unique": ["retailleau.ecole.2", "zemmour.ecole.3", "le-pen.ecole.3"],
   "Moins d'éolien et de solaire": ["le-pen.enr", "zemmour.enr", "retailleau.energie"],
   "Taxes sur l'énergie et les carburants en baisse": ["le-pen.tva", "le-pen.ticpe", "zemmour.accise"],
@@ -21,14 +21,12 @@
   "Gel des prestations": ["attal.annee_blanche", "lisnard.gel_pensions"],
   "Écarter les élèves violents ou perturbateurs": ["le-pen.ecole.1", "zemmour.ecole.2"],
   "Dépistages de santé à un âge fixé": ["glucksmann.sante.1", "attal.sante.2"],
-  "Construire plus de logements": ["retailleau.logement.1", "melenchon.logement.2", "philippe.logement.2", "glucksmann.logement.3"],
+  "Construire plus de logements": ["retailleau.logement.1", "philippe.logement.2", "glucksmann.logement.3"],
   "Soins remboursés entièrement par la Sécurité sociale": ["le-pen.dentaire", "melenchon.secu100"],
   "Normes de construction et de location allégées": ["philippe.logement.5", "le-pen.logement.4", "retailleau.logement.4", "attal.logement.4"],
   "Heures au-delà de 35 h exonérées de cotisations": ["philippe.heures_sup", "retailleau.economie.5"],
   "Code du travail réduit à des principes": ["attal.economie.1", "retailleau.economie.2"],
-  "Prix agricoles protégés dans les négociations": ["attal.economie.4", "retailleau.economie.4"],
   "Impôts stables": ["attal.economie.2", "lisnard.economie.3"],
-  "Plus de places de prison": ["philippe.prisons", "le-pen.prisons", "lisnard.prisons", "zemmour.prisons", "retailleau.securite"],
-  "Plan public de logement et de rénovation énergétique": ["melenchon.planification", "melenchon.logement.1", "melenchon.logement.2"]
+  "Plus de places de prison": ["philippe.prisons", "le-pen.prisons", "lisnard.prisons", "zemmour.prisons", "retailleau.securite"]
  }
 }
