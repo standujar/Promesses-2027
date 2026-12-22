@@ -873,7 +873,7 @@ assert set(_ze) == {"Six EPR d'ici 2035 et quatorze d'ici 2045", 'Abroger le mar
 _SQ = "Marché carbone des carburants (en place en 2028) : +10 à 15 c€ par litre à son entrée en vigueur (Institut Montaigne, 2025) ; taxe carbone suédoise : émissions des transports −11 % (2019)."
 assert OVR[('zemmour', 'environnement')]['evidence'] == EPR + " " + _SQ + " " + RTE
 BUDGET_ZEMMOUR_ARCHIVE = 'https://web.archive.org/web/20261201233243/https://www.budget2027.fr/'
-_ev('zemmour', 'environnement', EPR + " " + RTE + " " + _SQ, drop=AGG, add=[_s('budget2027.fr, plan de 140 Md€ repris par le candidat (17/09), version archivée', BUDGET_ZEMMOUR_ARCHIVE),
+_ev('zemmour', 'environnement', EPR + " " + RTE + " " + _SQ, drop=AGG, add=[_s('budget2027.fr, plan de 140 Md€ repris par le candidat (17/09) (copie archivée)', BUDGET_ZEMMOUR_ARCHIVE),
     _src("Le Journal de l'Automobile, entretien avec le candidat (24/03/2022)", 2022, 'https://journalauto.com/services/presidentielle-2022-eric-zemmour-r-jai-lintime-conviction-que-la-voiture-va-evoluer-avec-son-temps-et-perdurer/')])
 OVR[('zemmour', 'logement')] = {'proposals': [], 'indicator': None, 'evidence': 'Pas de proposition publiée sur ce thème.', 'drop': ['http'], 'add': []}
 _put('zemmour', 'libertes', [_p('Article 55 révisé : toute nouvelle loi nationale au-dessus du droit européen existant', True, True)])
