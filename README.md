@@ -5,18 +5,18 @@ Les programmes des candidats à la présidentielle française de 2027 (1er tour 
 **Site : [p2027.org](https://p2027.org)**
 
 <!-- totaux:debut (généré par pipeline/run.py, ne pas modifier à la main) -->
-Données à jour au 20 décembre 2026 : 8 candidats, 190 mesures.
+Données à jour au 22 décembre 2026 : 8 candidats, 190 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
 | Marine Le Pen | RN | 30 | −90,5 | −118,2 à −71,4 |
-| David Lisnard | Nouvelle Énergie | 15 | −77,8 | −92,6 à −71,8 |
 | Jean-Luc Mélenchon | LFI | 31 | −256,8 | −287,2 à −213,2 |
+| David Lisnard | Nouvelle Énergie | 15 | −77,8 | −92,6 à −71,8 |
 | Raphaël Glucksmann | PS-Place publique | 9 | −86,0 | −114,8 à −64,8 |
 | Édouard Philippe | Horizons | 12 | −2,0 | −28,2 à +1,4 |
+| Gabriel Attal | Renaissance | 10 | −76,1 | −87,0 à −71,1 |
 | Éric Zemmour | Reconquête | 19 | −103,1 | −120,1 à −72,8 |
 | Bruno Retailleau | LR | 23 | −26,5 | −33,9 à −14,2 |
-| Gabriel Attal | Renaissance | 10 | −76,1 | −87,0 à −71,1 |
 <!-- totaux:fin -->
 
 Un montant négatif creuse le déficit. Ces totaux supposent que toutes les mesures passent, y compris celles qui exigent une révision de la Constitution ou des traités. Les mesures non reconfirmées en 2026 et celles dont un paramètre clé n'est pas publié sont hors total.
