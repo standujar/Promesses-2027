@@ -16084,7 +16084,7 @@
      "id": "accise",
      "theme": "fiscalite",
      "title": "Taxe sur les carburants baissée d'un tiers",
-     "proposal": "Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; avec la fin des certificats d'économies d'énergie, il annonce 40 centimes de moins par litre.",
+     "proposal": "Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; il annonce 40 centimes de moins par litre.",
      "claimed": "12 Md€ par an (« Ça coûtera 12 milliards », É. Zemmour, CNews et Europe 1, 26/11/2026)",
      "claimed_md": -12,
      "estimates": [
@@ -16189,7 +16189,7 @@
         "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-02/BOD%20DetT%20mars%202026.pdf"
        },
        {
-        "label": "Décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais au simulateur du candidat",
+        "label": "Ancienne décomposition (site signé Sarah Knafo, novembre 2026, copie archivée)",
         "value": "« Baisser l’accise d’un tiers : 27 centimes de moins par litre d’essence, 24 centimes par litre de gazole. Supprimer les certificats d’économie d’énergie (CEE) : 15 centimes de moins par litre. » « Total : de 39 à 42 centimes d’économie par litre de carburant. » « La baisse de l’accise : 12 milliards d’euros de manque à gagner pour l’État. »",
         "source": "combienjegagne.fr (camp) (copie archivée)",
         "url": "https://web.archive.org/web/20261111200040/https://combienjegagne.fr/"
@@ -16207,7 +16207,7 @@
         "url": "https://www.statistiques.developpement-durable.gouv.fr/la-fiscalite-environnementale-en-france-etat-des-connaissances-en-2025"
        }
       ],
-      "note": "Le candidat annonce 40 centimes de moins par litre (site de campagne ; JDD, 15/11/2026) et dit les obtenir en supprimant un tiers de l'accise (CNews et Europe 1, 26/11/2026). Le simulateur de son site de campagne compte 0,40 € par litre d'essence et 0,39 € par litre de gazole : ce sont les montants de la décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais à ce simulateur (un tiers de l'accise, 27 c€ par litre d'essence et 24 c€ de gazole TVA comprise, plus la fin des certificats d'économies d'énergie, 15 c€). La fiche compte donc le tiers de l'accise, et la fin des certificats dans sa propre fiche. Du 11/11 au 22/12/2026, elle comptait 40 c€ d'accise et de TVA (−14,5 Md€), lecture faite avant que le candidat ne donne le mécanisme. Aucun chiffrage indépendant ; base 2025 non projetée en 2030 ; le chiffre de 24,8 Md€ (attribué à la Cour des comptes sans référence) est retiré (baisse de la consommation de carburants non comptée). Fin des certificats d'économies d'énergie, proposée en même temps (pétition de Reconquête) : fiche à part (−0,9). Les taux restent au-dessus des minima de la directive 2003/96 : une loi de finances suffit. Impôt sur les sociétés récupéré et TVA (règle commune des prélèvements déductibles) : l'accise payée par les entreprises est déductible de leur bénéfice, et la TVA qui s'y ajoute est récupérée par elles ; leur part est prise à 37 %, part des taxes sur l'énergie payée par les branches d'activité en 2023 (SDES, répartition stable depuis 2018), aucune part propre aux carburants n'étant publiée ; la même chez Le Pen et Zemmour, pour la TVA comme pour l'impôt sur les sociétés."
+      "note": "Le candidat annonce 40 centimes de moins par litre (site de campagne ; JDD, 15/11/2026) et dit les obtenir en supprimant un tiers de l'accise (« Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre », CNews et Europe 1, 26/11/2026). La fiche compte donc le tiers de l'accise : c'est la condition écrite au registre de suivi le 16/11/2026 (si le candidat reprend le tiers de l'accise, la fiche y revient) ; la fin des certificats d'économies d'énergie garde sa propre fiche. Lecture, non retenue comme preuve : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 (gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (site signé Sarah Knafo, novembre 2026) donnait 27 + 15 = 42 c€ pour l'essence et 24 + 15 = 39 pour le gazole. Du 11/11 au 22/12/2026, la fiche comptait 40 c€ d'accise et de TVA (−14,5 Md€), lecture faite avant que le candidat ne donne le mécanisme. Aucun chiffrage indépendant ; base 2025 non projetée en 2030 ; le chiffre de 24,8 Md€ (attribué à la Cour des comptes sans référence) est retiré (baisse de la consommation de carburants non comptée). Fin des certificats d'économies d'énergie, proposée en même temps (pétition de Reconquête) : fiche à part (−0,9). Les taux restent au-dessus des minima de la directive 2003/96 : une loi de finances suffit. Impôt sur les sociétés récupéré et TVA (règle commune des prélèvements déductibles) : l'accise payée par les entreprises est déductible de leur bénéfice, et la TVA qui s'y ajoute est récupérée par elles ; leur part est prise à 37 %, part des taxes sur l'énergie payée par les branches d'activité en 2023 (SDES, répartition stable depuis 2018), aucune part propre aux carburants n'étant publiée ; la même chez Le Pen et Zemmour, pour la TVA comme pour l'impôt sur les sociétés."
      },
      "quiz_text": "Baisser d'un tiers la taxe sur les carburants",
      "quiz_concret": "Le litre d'essence ou de gazole coûte environ 25 centimes de moins.",
@@ -17646,7 +17646,7 @@
     "accise_carburant": {
      "essence": 0.2301,
      "gazole": 0.2025,
-     "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes) ; le simulateur du candidat compte 40 et 39 c€ par litre, fin des certificats comprise (ligne suivante)"
+     "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes). Lecture : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 (gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (combienjegagne, novembre) donnait 27 + 15 = 42 c€ pour l'essence et 24 + 15 = 39 pour le gazole"
     },
     "cee_carburant": {
      "litre": 0.07,
@@ -20701,7 +20701,7 @@
  "changelog": [
   {
    "date": "22/12/2026",
-   "text": "Mélenchon, cinq plans thématiques (eau, handicap, laïcité, condition animale, sport) : nouvelle fiche sur le pass Sport à 200 €, non chiffrable tant que les conditions de ressources ne sont pas publiées ; les autres mesures, sans montant, sont listées non comptées. Vie quotidienne : la règle d'affichage (cinq propositions par thème, les précises les plus récentes d'abord) est appliquée jusqu'au bout, pour les huit candidats. Chez Mélenchon, les propositions précises de sept plans publiés du 23 novembre au 11 décembre (mer, féminisme, eau, handicap, laïcité, condition animale, sport) remplacent des propositions plus anciennes dans huit thèmes, par exemple la Constituante, la sortie du nucléaire ou la légalisation du cannabis, qui restent dans son programme. Avec la même règle, sept propositions datées entrent chez Attal (banque du logement, donations aux petits-enfants, marchés publics), Lisnard (anonymat des parrainages, déchéance de nationalité étendue) et Philippe (30 000 places de prison, officiers de police judiciaire municipaux). Quiz mis à jour. Totaux inchangés."
+   "text": "Mélenchon, cinq plans thématiques (eau, handicap, laïcité, condition animale, sport) : nouvelle fiche sur le pass Sport à 200 €, non chiffrable tant que les conditions de ressources ne sont pas publiées ; les autres mesures, sans montant, sont listées non comptées. Vie quotidienne et quiz : statut de salarié en ESAT, pass Sport, logements neufs tous accessibles, abonnement d'eau supprimé et abrogation du concordat d'Alsace-Moselle remplacent des propositions plus anciennes. Total inchangé."
   },
   {
    "date": "22/12/2026",
@@ -20713,7 +20713,7 @@
   },
   {
    "date": "22/12/2026",
-   "text": "Zemmour, carburants : le candidat dit obtenir ses 40 centimes de moins par litre en baissant l'accise d'un tiers, la fin des certificats d'économies d'énergie faisant le reste. La fiche revient donc au tiers de l'accise (−8,6 Md€ au lieu de −14,5) et son total passe de −103,1 à −97,2 Md€ ; simulateur mis à jour. Nouvelle fiche, non chiffrable : la baisse des taxes sur l'électricité (4,8 centimes par kWh selon le simulateur de son site ; taxes visées non publiées)."
+   "text": "Zemmour, carburants : le candidat dit obtenir ses 40 centimes de moins par litre en baissant l'accise d'un tiers (CNews et Europe 1, 26 novembre). La fiche revient donc au tiers de l'accise (−8,6 Md€ au lieu de −14,5) et son total passe de −103,1 à −97,2 Md€ ; simulateur mis à jour. Nouvelle fiche, non chiffrable : la baisse des taxes sur l'électricité (4,8 centimes par kWh selon le simulateur de son site ; taxes visées non publiées)."
   },
   {
    "date": "22/12/2026",
@@ -21955,27 +21955,27 @@
     "theme": "securite",
     "proposals": [
      {
+      "text": "Dissoudre la BRAV-M, interdire LBD et grenades, remplacer l'IGPN",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Démanteler les BAC",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Mécanisme contraignant de régulation carcérale contre la surpopulation",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Récépissé de contrôle d'identité remis par la police et la gendarmerie",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Recruter en cinq ans 10 000 personnels de la protection judiciaire de la jeunesse, 235 juges des enfants et 235 greffiers",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Criminaliser la création et la diffusion de « deepfakes » à caractère sexuel sans consentement",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Permettre à chaque victime de violences de déposer plainte directement à l'hôpital",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Créer un pôle judiciaire spécialisé dans les violences intrafamiliales par cour d'appel",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Abroger les cours criminelles départementales et rétablir les cours d'assises avec jury populaire pour tous les crimes",
       "verifiable": true,
       "old": false
      }
@@ -21983,20 +21983,40 @@
     "indicator": null,
     "sources": [
      {
+      "label": "AFP/La Libre, LFI et la police",
+      "year": 2026,
+      "url": "https://www.lalibre.be/dernieres-depeches/2026/10/22/reformer-la-police-de-la-cave-au-grenier-les-relations-tumultueuses-entre-lfi-et-les-policiers-HOTBLDJ2PRHHBOMOELKHZ6C3FQ/"
+     },
+     {
+      "label": "Mélenchon 2027, synthèse des contributions, chapitre 4 (17/07)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/synthese-des-contributions/chapitre-4-etendre-le-domaine-de-la-liberte/"
+     },
+     {
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Fonder la 6e République », chapitre 2",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
+     },
+     {
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Mettre en sécurité sociale », chapitre 4",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
+     },
+     {
       "label": "Mélenchon 2027, plan « Comment nous allons garantir les droits des enfants » (19/11)",
       "year": 2026,
       "url": "https://melenchon2027.fr/plans-thematiques/enfance/"
-     },
-     {
-      "label": "Mélenchon 2027, plan « Comment nous allons construire une société féministe et émancipatrice » (24/11)",
-      "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/feminisme"
      }
     ]
    },
    {
     "theme": "sante",
     "proposals": [
+     {
+      "text": "Réguler l'installation des médecins, recruter des médecins publics salariés",
+      "verifiable": true,
+      "old": false
+     },
      {
       "text": "Rouvrir urgences, maternités, EHPAD publics : soins à moins de 30 minutes",
       "verifiable": true,
@@ -22008,17 +22028,12 @@
       "old": false
      },
      {
-      "text": "Rétablir le certificat médical annuel obligatoire pour la pratique sportive des mineurs",
+      "text": "Arrêts maladie payés à 100 %, sans jour de carence ; auto-déclaration pour les arrêts courts",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Rendre l'IVG gratuite et supprimer la double clause de conscience des médecins",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Contraception hormonale sans ordonnance à partir de 15 ans ; remboursement intégral de tous les moyens de contraception",
+      "text": "Légaliser le cannabis (usage médical et récréatif) sous monopole d'État de production et de vente",
       "verifiable": true,
       "old": false
      }
@@ -22041,14 +22056,14 @@
       "url": "https://melenchon.fr/wp-content/uploads/2022/04/PF_Jean-Luc-Melenchon_FALC.pdf"
      },
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Mettre en sécurité sociale », chapitre 1",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
+      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
      },
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons construire une société féministe et émancipatrice » (24/11)",
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Le goût du futur », chapitre 4",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/feminisme"
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
      }
     ]
    },
@@ -22056,7 +22071,17 @@
     "theme": "ecole",
     "proposals": [
      {
+      "text": "Supprimer Parcoursup et MonMaster",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Réduire partout les effectifs sous la moyenne européenne de 19 élèves par classe, priorité aux maternelles et aux réseaux d'éducation prioritaire (REP)",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Transport scolaire limité à 15 minutes, écoles à classe unique maintenues",
       "verifiable": true,
       "old": false
      },
@@ -22069,20 +22094,25 @@
       "text": "Interdire aux collectivités d'exclure un enfant de la cantine pour impayés",
       "verifiable": true,
       "old": false
-     },
-     {
-      "text": "Passer à quatre heures d'EPS par semaine",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Abaisser à dix le nombre maximum d'élèves par classe Ulis et garantir une place à chaque élève concerné",
-      "verifiable": true,
-      "old": false
      }
     ],
     "indicator": null,
     "sources": [
+     {
+      "label": "Mélenchon 2027, plan ruralités",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/ruralite/"
+     },
+     {
+      "label": "LFI, note sur les comptes publics (14/10)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     },
+     {
+      "label": "L'Express via Orange, meeting de Clermont-Ferrand (11/10)",
+      "year": 2026,
+      "url": "https://actu.orange.fr/politique/presidentielle-2027-suppression-de-parcoursup-droit-de-vote-a-16-ans-jean-luc-melenchon-multiplie-les-propositions-pour-les-jeunes-magic-CNT000002sCYOg.html"
+     },
      {
       "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Le goût du futur », chapitre 2",
       "year": 2026,
@@ -22092,16 +22122,6 @@
       "label": "Mélenchon 2027, plan « Comment nous allons abolir la pauvreté » (16/11)",
       "year": 2026,
       "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
-     },
-     {
-      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
-      "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
-     },
-     {
-      "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
-      "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
      }
     ]
    },
@@ -22109,27 +22129,27 @@
     "theme": "environnement",
     "proposals": [
      {
-      "text": "Interdire l'élevage des poulpes et le chalutage de fond",
+      "text": "−65 % d'émissions de gaz à effet de serre d'ici 2033, bilan public annuel incluant les émissions importées",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Interdire les 12 milles côtiers aux navires-usines de pêche",
+      "text": "Fermeture progressive des centrales nucléaires sans prolongation au-delà de 60 ans, arrêt du programme EPR2",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Limiter le transport des animaux vivants à 8 heures, 4 heures pour les plus fragiles",
+      "text": "Interdire les vols de nuit dans tous les aéroports, de 23 h à 6 h",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Rendre les caméras obligatoires dans les abattoirs",
+      "text": "Interdire immédiatement le glyphosate et les néonicotinoïdes, et l'importation de produits qui en contiennent",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Protéger 30 % de l'espace maritime français d'ici 2030, dont un tiers en protection stricte",
+      "text": "Moratoire sur les zones à faibles émissions (ZFE) dans leur conception actuelle",
       "verifiable": true,
       "old": false
      }
@@ -22137,20 +22157,30 @@
     "indicator": "−65 % d'émissions de gaz à effet de serre d'ici 2033",
     "sources": [
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons en finir avec la maltraitance animale » (8/12)",
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Pour une bifurcation écologique et sociale », chapitre 1",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/condition-animale/"
+      "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1"
      },
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons redonner à la mer le goût du futur » (23/11)",
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Pour une bifurcation écologique et sociale », chapitre 3",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/mer/"
+      "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+     },
+     {
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Le goût du futur », chapitre 1",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1"
      }
     ]
    },
    {
     "theme": "logement",
     "proposals": [
+     {
+      "text": "Rénover au moins 700 000 logements par an",
+      "verifiable": true,
+      "old": false
+     },
      {
       "text": "Abroger la loi « Kasbarian » de 2023 (squats, loyers impayés et procédures d'expulsion)",
       "verifiable": true,
@@ -22162,7 +22192,7 @@
       "old": false
      },
      {
-      "text": "Eau : interdire les réductions de débit",
+      "text": "Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018",
       "verifiable": true,
       "old": false
      },
@@ -22170,29 +22200,34 @@
       "text": "Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes",
       "verifiable": true,
       "old": false
-     },
-     {
-      "text": "Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018",
-      "verifiable": true,
-      "old": false
      }
     ],
     "indicator": "700 000 logements rénovés par an",
     "sources": [
+     {
+      "label": "Mélenchon 2027, plan ruralités",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/ruralite/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « BTP et logement » (24/09)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/"
+     },
      {
       "label": "Mélenchon 2027, plan « Comment nous allons abolir la pauvreté » (16/11)",
       "year": 2026,
       "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
      },
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons faire de l'eau un bien commun » (1/12)",
-      "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/eau/"
-     },
-     {
       "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
       "year": 2026,
       "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons faire de l'eau un bien commun » (1/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/eau/"
      }
     ]
    },
@@ -22200,17 +22235,22 @@
     "theme": "libertes",
     "proposals": [
      {
-      "text": "Abroger le contrat d'engagement républicain imposé aux associations",
+      "text": "Convoquer une Constituante pour une 6e République",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Mettre fin aux règlements qui interdisent les tenues ou signes religieux dans les compétitions sportives",
+      "text": "Droit de vote à 16 ans",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Interdire aux ministres, préfets et élus locaux d'assister à des cérémonies religieuses dans l'exercice de leurs fonctions",
+      "text": "Proportionnelle à l'Assemblée et RIC",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Abolir le 49.3",
       "verifiable": true,
       "old": false
      },
@@ -22218,29 +22258,29 @@
       "text": "Abroger le concordat d'Alsace-Moselle pour les cultes et le statut scolaire particulier",
       "verifiable": true,
       "old": false
-     },
-     {
-      "text": "Remplacer les parrainages d'élus par 150 000 parrainages de citoyens pour l'élection présidentielle",
-      "verifiable": true,
-      "old": false
      }
     ],
     "indicator": null,
     "sources": [
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
+      "label": "L'Express via Orange, meeting de Clermont-Ferrand (11/10)",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
+      "url": "https://actu.orange.fr/politique/presidentielle-2027-suppression-de-parcoursup-droit-de-vote-a-16-ans-jean-luc-melenchon-multiplie-les-propositions-pour-les-jeunes-magic-CNT000002sCYOg.html"
+     },
+     {
+      "label": "Mélenchon 2027, synthèse des contributions, chapitre 1 (17/07)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/synthese-des-contributions/chapitre-1-le-pouvoir-au-peuple/"
+     },
+     {
+      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Fonder la 6e République », chapitre 1",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"
      },
      {
       "label": "Mélenchon 2027, plan « Comment nous allons remettre la laïcité au service de l'émancipation » (8/12)",
       "year": 2026,
       "url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/"
-     },
-     {
-      "label": "TF1 Info, direct du 24/11 (M. Bompard, coordinateur de La France insoumise, sur BFMTV)",
-      "year": 2026,
-      "url": "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-crise-sociale-crise-lyceenne-de-nombreux-candidats-de-villepin-lisnard-riner-glucksmann-le-pen-melenchon-se-pressent-au-congres-des-maires-de-france-les-dernieres-informations-de-ce-mardi-24-novembre-2026-2477741.html"
      }
     ]
    },
@@ -22258,17 +22298,17 @@
       "old": false
      },
      {
+      "text": "Supprimer les exonérations de cotisations au-delà de 2 SMIC",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Garantie d'emploi : tout chômeur de longue durée volontaire peut être embauché au moins au SMIC dans un « secteur d'urgence »",
       "verifiable": true,
       "old": false
      },
      {
       "text": "Rétablir les 35 heures (heures supplémentaires majorées de 25 % puis 50 %) ; contrats précaires limités à 10 % des emplois en PME, 5 % dans les grandes entreprises",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Référent handicap obligatoire dès 50 salariés, contre 250 aujourd'hui",
       "verifiable": true,
       "old": false
      }
@@ -22284,11 +22324,6 @@
       "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Mettre en sécurité sociale », chapitre 1",
       "year": 2026,
       "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
-     },
-     {
-      "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
-      "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
      }
     ]
    },
@@ -22296,22 +22331,17 @@
     "theme": "social",
     "proposals": [
      {
-      "text": "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus",
+      "text": "Crédit d'impôt par enfant pour toutes les familles ; fin du quotient conjugal",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Créer un droit opposable en cas de refus de prise en charge par une MDPH",
+      "text": "Congé d'accueil de l'enfant de 20 semaines pour chaque parent, à la place des congés de maternité et de paternité",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Porter l'AAH et les pensions d'invalidité au niveau du SMIC",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Ouvrir la prestation de compensation du handicap (PCH) aux personnes de plus de 60 ans",
+      "text": "500 000 places en crèche et modes de garde en cinq ans",
       "verifiable": true,
       "old": false
      },
@@ -22319,18 +22349,28 @@
       "text": "Donner le statut de salarié aux travailleurs handicapés des ESAT",
       "verifiable": true,
       "old": false
+     },
+     {
+      "text": "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus",
+      "verifiable": true,
+      "old": false
      }
     ],
     "sources": [
      {
-      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
+      "label": "La France insoumise, plan thématique « Comment nous allons construire une société féministe et émancipatrice » (site de campagne, lu le 26/11/2026)",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/feminisme"
      },
      {
       "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
       "year": 2026,
       "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
      }
     ]
    },
@@ -22408,12 +22448,12 @@
       "old": false
      },
      {
-      "text": "Rétablir les peines planchers pour les récidivistes",
+      "text": "Fichier des casseurs avec obligation de pointer pendant les manifestations ; cagoule interdite, circonstance aggravante",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Étendre la déchéance de nationalité aux crimes et délits graves et répétés des binationaux récemment naturalisés (délai envisagé : cinq ans)",
+      "text": "Rétablir les peines planchers pour les récidivistes",
       "verifiable": true,
       "old": false
      }
@@ -22431,6 +22471,11 @@
       "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
      },
      {
+      "label": "Nouvelle Énergie, entretien au Point (23/10)",
+      "year": 2026,
+      "url": "https://www.unenouvelleenergie.fr/quand-macron-a-parle-pas-un-casseur-na-tremble/"
+     },
+     {
       "label": "Nouvelle Énergie, entretien au Figaro Magazine (23/10)",
       "year": 2026,
       "url": "https://www.unenouvelleenergie.fr/stop-a-lincompetence-et-a-la-pretention-dune-technocratie-depassee"
@@ -22439,11 +22484,6 @@
       "label": "Nouvelle Énergie, compte rendu de l'entretien de D. Lisnard sur BFMTV (4/11)",
       "year": 2026,
       "url": "https://www.unenouvelleenergie.fr/toc-toc-on-arrive-david-lisnard-annonce-plus-de-100-000-adherents-a-nouvelle-energie-sur-bfmtv/"
-     },
-     {
-      "label": "Nouvelle Énergie, entretien de D. Lisnard à Valeurs actuelles (18/12)",
-      "year": 2026,
-      "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
      }
     ]
    },
@@ -22648,6 +22688,11 @@
       "old": false
      },
      {
+      "text": "Article 11 sans limite thématique et référendum d'initiative populaire à seuil atteignable",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Interdire les Frères musulmans et le voile à l'université",
       "verifiable": true,
       "old": false
@@ -22659,11 +22704,6 @@
      },
      {
       "text": "Créer des provinces à la place des départements et des régions",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Rétablir l'anonymat des parrainages pour l'élection présidentielle",
       "verifiable": true,
       "old": false
      }
@@ -22689,11 +22729,6 @@
       "label": "Nouvelle Énergie, « Quel candidat veut remplacer les départements et les régions ? » (meeting de Saint-Raphaël, 3/07)",
       "year": 2026,
       "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-remplacer-les-departements-et-les-regions/"
-     },
-     {
-      "label": "Nouvelle Énergie, Grand Oral BFMTV-Le Figaro de D. Lisnard (22/11, compte rendu du 23/11)",
-      "year": 2026,
-      "url": "https://www.unenouvelleenergie.fr/david-lisnard-sur-bfmtv-le-figaro-je-veux-faire-le-menage-au-sommet-de-letat/"
      }
     ]
    },
@@ -23334,17 +23369,17 @@
       "old": false
      },
      {
+      "text": "Interdire à des casseurs de paraître dans certains lieux et les obliger à pointer au commissariat avant les manifestations",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Supprimer le juge d'application des peines",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Contre les casseurs, les mêmes mesures de prévention que contre le terrorisme : fichier sur le modèle du FSPRT, visites domiciliaires, contrôle administratif, assignation à résidence lors des manifestations à risque",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Construire 30 000 places de prison pour les peines courtes, avec une loi d'accélération des prisons",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Créer des officiers de police judiciaire municipaux ; pouvoir pour le maire de sanctionner les petites atteintes du quotidien",
       "verifiable": true,
       "old": false
      }
@@ -23355,6 +23390,11 @@
       "label": "Capital, plan contre les casseurs (29/10)",
       "year": 2026,
       "url": "https://www.capital.fr/economie-politique/prison-des-la-premiere-casse-et-salaire-ponctionne-le-plan-dedouard-philippe-contre-les-casseurs-1531388"
+     },
+     {
+      "label": "L'Express via Orange, entretien au Point (27/10)",
+      "year": 2026,
+      "url": "https://actu.orange.fr/politique/presidentielle-2027-edouard-philippe-veut-diviser-l-immigration-legale-par-deux-face-a-l-echec-de-l-integration-l-express-via-6medias-CNT000002tpDKM.html"
      },
      {
       "label": "Site de campagne d'Édouard Philippe, programme « Justice » (12/11)",
@@ -23375,16 +23415,6 @@
       "label": "franceinfo, présentation du programme d'É. Philippe (18/11)",
       "year": 2026,
       "url": "https://www.franceinfo.fr/politique/edouard-philippe/priorite-donnee-a-l-ecole-retablissement-des-comptes-publics-edouard-philippe-met-en-lumiere-plusieurs-mesures-de-son-programme-presidentiel_8287970.html"
-     },
-     {
-      "label": "Public Sénat, programme d'É. Philippe (18/11)",
-      "year": 2026,
-      "url": "https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et"
-     },
-     {
-      "label": "TF1 Info, direct du 24/11 (É. Philippe sur LCI)",
-      "year": 2026,
-      "url": "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-presidentielle-2027-crise-sociale-crise-lyceenne-de-nombreux-candidats-de-villepin-lisnard-riner-glucksmann-le-pen-melenchon-se-pressent-au-congres-des-maires-de-france-les-dernieres-informations-de-ce-mardi-24-novembre-2026-2477741.html"
      }
     ]
    },
@@ -24039,8 +24069,8 @@
       "old": false
      },
      {
-      "text": "Créer une banque nationale d'investissement pour le logement, qui finance jusqu'à 50 % du prix d'une première résidence aux côtés de l'acquéreur",
-      "verifiable": true,
+      "text": "« Droit à la climatisation » : lever les blocages des copropriétés et alléger les contraintes des Architectes des Bâtiments de France",
+      "verifiable": false,
       "old": false
      }
     ],
@@ -24060,6 +24090,11 @@
       "label": "attalpresident.fr, logement et bâtiment (29/09)",
       "year": 2026,
       "url": "https://attalpresident.fr/actualites/gabriel-attal-veut-liberer-l-acces-au-logement-et-relancer-le-secteur-du-batiment"
+     },
+     {
+      "label": "attalpresident.fr, droit à la climatisation (25/06)",
+      "year": 2026,
+      "url": "https://attalpresident.fr/programme/mesures/droit-a-la-climatisation"
      },
      {
       "label": "Site de campagne de G. Attal, entretien à Sud Ouest sur le logement (11/11)",
@@ -24165,12 +24200,12 @@
       "old": false
      },
      {
-      "text": "« Droit au répit » : aucun nouveau contrôle fiscal, social ou douanier lancé en juillet et en août",
+      "text": "Prix agricoles : coûts de production établis et indexés par filière, vente en dessous interdite",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Donations : jusqu'à 100 000 € sans impôt de chaque grand-parent à chaque petit-enfant, contre 31 865 € aujourd'hui",
+      "text": "« Droit au répit » : aucun nouveau contrôle fiscal, social ou douanier lancé en juillet et en août",
       "verifiable": true,
       "old": false
      }
@@ -24188,6 +24223,11 @@
       "url": "https://actu.orange.fr/politique/attal-veut-une-economie-quot-liberale-quot-mais-quot-planifiee-quot-pour-financer-un-quot-capitalisme-de-l-innovation-quot-CNT000002tqRW2.html"
      },
      {
+      "label": "attalpresident.fr, Blois et Bourges (5/10)",
+      "year": 2026,
+      "url": "https://attalpresident.fr/actualites/gabriel-attal-debat-avec-les-francais-a-blois-et-a-bourges"
+     },
+     {
       "label": "TF1 Info, direct de l'émission de LCI avec l'U2P, G. Attal face aux petits patrons (12/11)",
       "year": 2026,
       "url": "https://www.tf1info.fr/politique/elections/presidentielle/direct-video-gabriel-attal-face-aux-petits-patrons-suivez-l-emission-sur-lci-en-collaboration-avec-l-u2p-2475506.html"
@@ -24196,16 +24236,6 @@
       "label": "attalpresident.fr, débat Adopt IA du 4/12/2026",
       "year": 2026,
       "url": "https://attalpresident.fr/actualites/gabriel-attal-grand-gagnant-debat-ia"
-     },
-     {
-      "label": "attalpresident.fr, mesure « Faciliter les donations » (29/09)",
-      "year": 2026,
-      "url": "https://attalpresident.fr/programme/mesures/faciliter-donations"
-     },
-     {
-      "label": "attalpresident.fr, entretien à Sud Ouest (11/11)",
-      "year": 2026,
-      "url": "https://attalpresident.fr/actualites/gabriel-attal-sud-ouest-tous-proprietaires-banque-investissement-logement"
      }
     ]
    },
@@ -24290,17 +24320,17 @@
       "old": false
      },
      {
+      "text": "Refuser l'accord UE-Mercosur en l'état ; clauses miroirs dans tous les accords commerciaux",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Nouveau Livre blanc de la défense dès 2027, avec une revue complète des programmes d'équipement",
       "verifiable": true,
       "old": false
      },
      {
       "text": "Diviser au moins par deux la part des équipements militaires achetés en Europe qui dépendent de chaînes logistiques hors d'Europe (près de 10 %)",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Marchés publics : une entreprise chinoise exclue dans un pays de l'Union européenne pour subventions excessives le serait dans tous les autres",
       "verifiable": true,
       "old": false
      }
@@ -24318,6 +24348,11 @@
       "url": "https://attalpresident.fr/programme/frontieres"
      },
      {
+      "label": "attalpresident.fr, refuser le traité Mercosur (4/06)",
+      "year": 2026,
+      "url": "https://attalpresident.fr/programme/mesures/refuser-mercosur"
+     },
+     {
       "label": "attalpresident.fr, mesure « Livre blanc de la défense » (Rencontres d'Aix, 3/07)",
       "year": 2026,
       "url": "https://attalpresident.fr/programme/mesures/livre-blanc-defense-2027"
@@ -24326,11 +24361,6 @@
       "label": "attalpresident.fr, mesure « Diviser par deux la dépendance militaire » (Eurosatory, 16/06)",
       "year": 2026,
       "url": "https://attalpresident.fr/programme/mesures/diviser-par-deux-dependance-militaire"
-     },
-     {
-      "label": "attalpresident.fr, mesure « Marchés publics : interdiction étendue » (29/09)",
-      "year": 2026,
-      "url": "https://attalpresident.fr/programme/mesures/interdiction-marche-public-europeen-etendue"
      }
     ]
    }
@@ -26723,6 +26753,66 @@
    "quiz_fam": "le-pen.logement.3"
   },
   {
+   "c": "melenchon",
+   "id": "logement.1",
+   "life": true,
+   "theme": "logement",
+   "title": "Rénover et isoler au moins 700 000 logements par an",
+   "quiz_text": "Rénover et isoler au moins 700 000 logements par an",
+   "quiz_concret": "Un service public finance l'isolation des logements, d'abord pour les ménages en précarité énergétique.",
+   "quiz_plus": "Isoler les logements mal chauffés baisse leur consommation, surtout dans les plus énergivores.",
+   "quiz_moins": "Viser beaucoup de chantiers favorise des petits travaux qui économisent moins que prévu.",
+   "quiz_preuve_pour": "solide",
+   "quiz_preuve_contre": "solide",
+   "quiz_cas_pour": [
+    {
+     "t": "Après des travaux d'isolation aidés, les maisons chauffées au gaz ont consommé 6,6 % de moins, et 12,7 % de moins pour les plus énergivores (Insee-SDES, France, 2026).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_cas_contre": [
+    {
+     "t": "644 000 dossiers aidés en 2021, au-delà de l'objectif ; début 2023, 73 % finançaient un seul geste et 1,7 % une rénovation complète (France Stratégie, France, 2024).",
+     "s": [
+      1
+     ]
+    },
+    {
+     "t": "Les économies d'énergie mesurées après isolation n'atteignent qu'environ 42 % de celles calculées sur plan (Insee-SDES, France, 2026).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_etudes": "Les mesures françaises sur compteurs concordent : l'isolation réduit la consommation, mais bien moins que les calculs (environ 42 % des gains prévus).",
+   "quiz_src": [
+    {
+     "l": "Insee-SDES, document de travail 2025-16, isolation et consommation réelle d'énergie",
+     "a": 2026,
+     "u": "https://www.insee.fr/fr/statistiques/fichier/version-html/8607754/DT2025-16.pdf"
+    },
+    {
+     "l": "France Stratégie, Comité d'évaluation de France Relance, MaPrimeRénov'",
+     "a": 2024,
+     "u": "https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2024-rapport-france_relance_vol_ii_6_maprimerenov.pdf"
+    },
+    {
+     "l": "SDES, Le parc de logements par classe de performance énergétique au 1er janvier 2025",
+     "a": 2025,
+     "u": "https://www.statistiques.developpement-durable.gouv.fr/le-parc-de-logements-par-classe-de-performance-energetique-au-1er-janvier-2025"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Passoires énergétiques : 12,7 % des résidences principales au 1/1/2025 (15,7 % en 2023), baisse en partie due au calcul (SDES).",
+    "s": [
+     2
+    ]
+   },
+   "quiz_fam": "melenchon.planification"
+  },
+  {
    "c": "philippe",
    "id": "logement.1",
    "life": true,
@@ -27243,6 +27333,48 @@
    "quiz_fam": "le-pen.logement.2"
   },
   {
+   "c": "melenchon",
+   "id": "ecole.3",
+   "life": true,
+   "theme": "ecole",
+   "title": "Garder les écoles à classe unique et limiter le trajet scolaire à 15 minutes",
+   "quiz_text": "Garder les écoles à classe unique et limiter le trajet scolaire à 15 minutes",
+   "quiz_concret": "Les petites écoles de village restent ouvertes ; plus d'écoles et de collèges ruraux pour des trajets courts.",
+   "quiz_plus": "Une petite école proche évite de longs trajets en car aux jeunes enfants.",
+   "quiz_moins": "Regrouper les élèves permet des classes d'un seul niveau, où chacun est mieux suivi.",
+   "quiz_preuve_pour": "pas d'étude",
+   "quiz_preuve_contre": "mitigé",
+   "quiz_cas_pour": [],
+   "quiz_cas_contre": [
+    {
+     "t": "En CP, les élèves des classes CP-CE1 ont un peu moins progressé que ceux des CP seuls, surtout les plus faibles (Suchaut, Bourgogne, France, 2010).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_etudes": "Une étude française : en CP, les classes à plusieurs niveaux font à peine moins bien. Pas d'évaluation française des regroupements d'écoles ; des évaluations à l'étranger, dans des contextes différents, trouvent qu'ils perturbent un temps puis changent peu les résultats.",
+   "quiz_src": [
+    {
+     "l": "Suchaut, Efficacité pédagogique des classes à cours double : le cas du CP (Revue française de pédagogie n° 173)",
+     "a": 2010,
+     "u": "https://journals.openedition.org/rfp/2551"
+    },
+    {
+     "l": "DEPP, Repères et références statistiques 2026, chapitre 2 (les établissements)",
+     "a": 2026,
+     "u": "https://www.education.gouv.fr/sites/default/files/document/2-les-etablissementspdf-519279.pdf"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Écoles publiques : −8 % de 2016 à 2025 ; 3 300 n'ont qu'une classe (DEPP).",
+    "s": [
+     1
+    ]
+   },
+   "quiz_fam": "melenchon.ecole.3"
+  },
+  {
    "c": "philippe",
    "id": "ecole.3",
    "life": true,
@@ -27576,6 +27708,65 @@
    "id": "sante.1",
    "life": true,
    "theme": "sante",
+   "title": "Réguler l'installation des médecins et recruter des médecins salariés publics",
+   "quiz_text": "Réguler l'installation des médecins et recruter des médecins salariés publics",
+   "quiz_concret": "Les médecins ne pourraient plus s'installer librement partout ; l'État en salarierait davantage.",
+   "quiz_plus": "Fermer les zones déjà bien pourvues oriente les nouveaux médecins vers celles qui en manquent.",
+   "quiz_moins": "Encadrer les installations ne crée pas de médecins : la pénurie se contourne ou se déplace.",
+   "quiz_preuve_pour": "mitigé",
+   "quiz_preuve_contre": "mitigé",
+   "quiz_cas_pour": [
+    {
+     "t": "L'écart de densité d'infirmières libérales entre zones sur-dotées et très sous-dotées s'est réduit de moitié avec la limitation des installations (Irdes, France, 2022).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_cas_contre": [
+    {
+     "t": "La limitation des installations d'infirmières a été en partie contournée par des remplacements et des installations en bordure des zones fermées (Irdes, France, 2022).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_etudes": "Une évaluation française, chez les infirmières : la limitation rapproche les densités mais est en partie contournée ; selon la DREES, ailleurs elle n'évite pas les pénuries.",
+   "quiz_src": [
+    {
+     "l": "Irdes, Questions d'économie de la santé n° 270 (Duchaine, Chevillard, Mousquès), zonage des infirmières libérales",
+     "a": 2022,
+     "u": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante/270-inegalites-territoriales-de-repartition-des-infirmieres-liberales.pdf"
+    },
+    {
+     "l": "Cour des comptes, Les aides à l'installation des médecins libéraux",
+     "a": 2025,
+     "u": "https://www.ccomptes.fr/sites/default/files/2025-11/20251112-Aides-installation-des-medecins-liberaux.pdf"
+    },
+    {
+     "l": "Cour des comptes, L'organisation territoriale des soins de premier recours (synthèse)",
+     "a": 2024,
+     "u": "https://www.ccomptes.fr/sites/default/files/2024-05/20240513-synthese-Organisation-territoriale-soins-premier-recours.pdf"
+    },
+    {
+     "l": "Sécurité sociale, rapport d'évaluation (REPSS Maladie), fiche 2.7.4 « Assurer l'accès à un médecin traitant »",
+     "a": 2026,
+     "u": "https://evaluation.securite-sociale.fr/home/maladie/2-7-4-assurer-l-acces-a-un-medecin-traitant.html"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Sans médecin traitant en 2025 : 11,4 % des 16 ans et plus (11,5 % en 2022), 3,9 % des malades chroniques (6 %) (Sécurité sociale).",
+    "s": [
+     3
+    ]
+   },
+   "quiz_fam": "melenchon.sante.1"
+  },
+  {
+   "c": "melenchon",
+   "id": "sante.2",
+   "life": true,
+   "theme": "sante",
    "title": "Rouvrir urgences, maternités et maisons de retraite publiques à moins de 30 minutes de chez soi",
    "quiz_text": "Rouvrir urgences, maternités et maisons de retraite publiques à moins de 30 minutes de chez soi",
    "quiz_concret": "Des services d'urgences, de maternité et des maisons de retraite fermés rouvriraient près de chez vous.",
@@ -27632,10 +27823,11 @@
    "quiz_complement": {
     "t": "Le même programme prévoit aussi un plan pluriannuel de recrutement de soignants et de médecins à l'hôpital.",
     "ref": [
-     "melenchon.hopitaux"
+     "melenchon.hopitaux",
+     "melenchon.sante.1"
     ]
    },
-   "quiz_fam": "melenchon.sante.1"
+   "quiz_fam": "melenchon.sante.2"
   },
   {
    "c": "retailleau",
@@ -27966,6 +28158,79 @@
    "quiz_fam": "lisnard.sante.3"
   },
   {
+   "c": "melenchon",
+   "id": "ecole.1",
+   "life": true,
+   "theme": "ecole",
+   "title": "Supprimer Parcoursup et MonMaster, les plateformes d'admission après le bac et en master",
+   "quiz_text": "Supprimer Parcoursup et MonMaster, les plateformes d'admission après le bac et en master",
+   "quiz_concret": "Les formations ne classent plus les candidats ; l'université ouvre des places pour accueillir ceux qui la demandent.",
+   "quiz_plus": "Les classements restent opaques : jusqu'à une licence très demandée sur cinq tient compte du lycée d'origine.",
+   "quiz_moins": "Les moins préparés réussissent peu à l'université : 7,9 % des bacheliers pro y obtiennent leur licence.",
+   "quiz_preuve_pour": "mitigé",
+   "quiz_preuve_contre": "mitigé",
+   "quiz_cas_pour": [
+    {
+     "t": "Jusqu'à 20 % des commissions des licences les plus demandées ont tenu compte du lycée d'origine des candidats en 2019 (Cour des comptes, France, 2020).",
+     "s": [
+      0
+     ]
+    },
+    {
+     "t": "Les quotas de boursiers et de bacheliers technologiques ou professionnels n'ont eu que de faibles effets (Cour des comptes, France, 2020).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_cas_contre": [
+    {
+     "t": "Avant Parcoursup, les licences plus demandées que leurs places départageaient les candidats, en dernier recours, par tirage au sort (Cour des comptes, France, 2020).",
+     "s": [
+      0
+     ]
+    },
+    {
+     "t": "Parmi les bacheliers 2021 inscrits en licence, 42,4 % l'ont obtenue en 3 ou 4 ans : 15,9 % des bacheliers technologiques, 7,9 % des professionnels (SIES, France, 2026).",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "quiz_etudes": "Aucune évaluation directe d'une suppression de Parcoursup ni d'une sélection généralisée. La Cour des comptes (2020) note la fin du tirage au sort mais des critères peu transparents.",
+   "quiz_src": [
+    {
+     "l": "Cour des comptes, Un premier bilan de l'accès à l'enseignement supérieur dans le cadre de la loi ORE",
+     "a": 2020,
+     "u": "https://www.ccomptes.fr/system/files/2020-03/20200227-rapport-premier-bilan-loi-ORE-3.pdf"
+    },
+    {
+     "l": "SIES, Note Flash n° 26, Parcoursup 2026 : les propositions d'admission dans l'enseignement supérieur",
+     "a": 2026,
+     "u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-10/NF2_Admission_Parcoursup_2026_def.pdf"
+    },
+    {
+     "l": "SIES, Note Flash n° 31, Parcours et réussite en licence : les résultats de la session 2025",
+     "a": 2026,
+     "u": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/NF%20SIES%202026-31%20Parcours%20et%20r%C3%A9ussite%20en%20licence.pdf"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Néo-bacheliers : 93,7 % avec une proposition Parcoursup en 2026 (93,5 % en 2025) ; 50,6 % passent en 2e année de licence (SIES).",
+    "s": [
+     1,
+     2
+    ]
+   },
+   "quiz_complement": {
+    "t": "Le même programme prévoit aussi de créer un grand nombre de places à l'université.",
+    "ref": [
+     "melenchon.universites"
+    ]
+   },
+   "quiz_fam": "melenchon.ecole.1"
+  },
+  {
    "c": "glucksmann",
    "id": "ecole.3",
    "life": true,
@@ -28030,7 +28295,7 @@
      2
     ]
    },
-   "quiz_fam": "glucksmann.ecole.3"
+   "quiz_fam": "melenchon.ecole.1"
   },
   {
    "c": "retailleau",
@@ -28179,7 +28444,7 @@
   },
   {
    "c": "melenchon",
-   "id": "ecole.1",
+   "id": "ecole.2",
    "life": true,
    "theme": "ecole",
    "title": "Passer sous 19 élèves par classe partout, en commençant par la maternelle et l'éducation prioritaire",
@@ -28253,7 +28518,7 @@
      3
     ]
    },
-   "quiz_fam": "melenchon.ecole.1"
+   "quiz_fam": "melenchon.ecole.2"
   },
   {
    "c": "zemmour",
@@ -28576,6 +28841,78 @@
    "quiz_fam": "attal.ecole.3"
   },
   {
+   "c": "melenchon",
+   "id": "sante.4",
+   "life": true,
+   "theme": "sante",
+   "title": "Payer les arrêts maladie en entier dès le premier jour, et laisser chacun déclarer lui-même un arrêt court",
+   "quiz_text": "Payer les arrêts maladie en entier dès le premier jour, et laisser chacun déclarer lui-même un arrêt court",
+   "quiz_concret": "Plus aucun jour d'arrêt non payé ; pour un arrêt de quelques jours, plus besoin de passer chez le médecin.",
+   "quiz_plus": "Sans jour non payé, on ne repousse pas son arrêt : les arrêts longs augmentent moins.",
+   "quiz_moins": "Sans jour non payé, les arrêts d'un ou deux jours sont nettement plus nombreux.",
+   "quiz_preuve_pour": "mitigé",
+   "quiz_preuve_contre": "solide",
+   "quiz_cas_pour": [
+    {
+     "t": "Les absences d'une semaine à trois mois des agents de l'État ont augmenté de 25 % pendant le jour de carence de 2012-2013 (Insee, France, 2017).",
+     "s": [
+      1
+     ]
+    },
+    {
+     "t": "Les salariés du privé sans jour de carence, payé par l'employeur ou en Alsace-Moselle, ne cumulent pas plus de jours d'arrêt par an (DREES ; Insee, France, 2015-2017).",
+     "s": [
+      2,
+      1
+     ]
+    }
+   ],
+   "quiz_cas_contre": [
+    {
+     "t": "Les arrêts maladie des personnels de l'Éducation nationale ont baissé de 23 % en nombre et de 6 % en jours, sans effet mesuré sur la santé perçue (Insee, France, 2023).",
+     "s": [
+      0
+     ]
+    },
+    {
+     "t": "Les absences de deux jours des agents de l'État ont baissé de plus de moitié pendant le jour de carence de 2012-2013 (Insee, France, 2017).",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "quiz_etudes": "Les évaluations concordent : un jour de carence réduit nettement les arrêts courts mais allonge une partie des autres ; la baisse du total des jours d'absence est faible. L'auto-déclaration des arrêts courts n'a pas d'évaluation française.",
+   "quiz_src": [
+    {
+     "l": "Insee, Document de travail n° 2023-06 (Hillion, Maugendre), L'effet du « jour de carence » sur les absences pour maladie ordinaire, la santé perçue et le recours aux soins",
+     "a": 2023,
+     "u": "https://www.insee.fr/fr/statistiques/6964865"
+    },
+    {
+     "l": "Insee Analyses n° 36 (Cazenave-Lacroutz, Godzinski), Le jour de carence dans la fonction publique de l'État",
+     "a": 2017,
+     "u": "https://www.insee.fr/fr/statistiques/3181789"
+    },
+    {
+     "l": "DREES (C. Pollak), L'effet du délai de carence sur le recours aux arrêts maladie des salariés du secteur privé (fiche de la Cour des comptes)",
+     "a": 2015,
+     "u": "https://www.ccomptes.fr/fr/plateformes-citoyennes/plateforme-evaluations-politique-publique/explorer-evaluations/leffet-du-0"
+    },
+    {
+     "l": "Sécurité sociale, rapport d'évaluation (REPSS Maladie), fiche 2.13.1 « Dynamique des indemnités journalières »",
+     "a": 2026,
+     "u": "https://evaluation.securite-sociale.fr/home/maladie/2121-dynamique-des-indemnites-jo.html"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Indemnités d'arrêt maladie : +66 % de 2014 à 2025, à 11,3 Md€ (Sécurité sociale, hors crise sanitaire).",
+    "s": [
+     3
+    ]
+   },
+   "quiz_fam": "melenchon.sante.4"
+  },
+  {
    "c": "philippe",
    "id": "sante.1",
    "life": true,
@@ -28684,7 +29021,7 @@
   },
   {
    "c": "melenchon",
-   "id": "ecole.2",
+   "id": "ecole.4",
    "life": true,
    "theme": "ecole",
    "title": "Rendre l'école obligatoire jusqu'à 18 ans",
@@ -28733,7 +29070,7 @@
      1
     ]
    },
-   "quiz_fam": "melenchon.ecole.2"
+   "quiz_fam": "melenchon.ecole.4"
   },
   {
    "c": "glucksmann",
@@ -28982,6 +29319,43 @@
    "quiz_fam": "glucksmann.sante.1"
   },
   {
+   "c": "melenchon",
+   "id": "sante.5",
+   "life": true,
+   "theme": "sante",
+   "title": "Légaliser le cannabis, pour soigner et pour le loisir, avec une production et une vente réservées à l'État",
+   "quiz_text": "Légaliser le cannabis, pour soigner et pour le loisir, avec une production et une vente réservées à l'État",
+   "quiz_concret": "L'État produirait et vendrait seul le cannabis ; en consommer ne serait plus puni.",
+   "quiz_plus": "Vendu par l'État, il aurait une teneur contrôlée ; celle de la résine de rue a plus que doublé depuis 2011.",
+   "quiz_moins": "Rendu légal et vendu en boutique, le cannabis devient plus facile à acheter pour les adultes.",
+   "quiz_preuve_pour": "faible",
+   "quiz_preuve_contre": "pas d'étude",
+   "quiz_cas_pour": [
+    {
+     "t": "La teneur moyenne en THC de la résine de cannabis est passée de 12,3 % en 2011 à 29 % en 2023 (OFDT, France, 2025).",
+     "s": [
+      0
+     ]
+    }
+   ],
+   "quiz_cas_contre": [],
+   "quiz_etudes": "Pas d'évaluation française de la légalisation. La teneur en THC de la résine vendue en France a plus que doublé depuis 2011 (OFDT).",
+   "quiz_src": [
+    {
+     "l": "OFDT, Cannabis : résine, herbe, huile, CBD, synthèse des connaissances",
+     "a": 2025,
+     "u": "https://www.ofdt.fr/cannabis-resine-herbe-huile-cbd-synthese-des-connaissances-1724"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Usage de cannabis dans l'année : 10,8 % des 18-64 ans en 2023, stable depuis près de dix ans (OFDT).",
+    "s": [
+     0
+    ]
+   },
+   "quiz_fam": "melenchon.sante.5"
+  },
+  {
    "c": "le-pen",
    "id": "ecole.1",
    "life": true,
@@ -29100,7 +29474,7 @@
      2
     ]
    },
-   "quiz_fam": "glucksmann.ecole.3"
+   "quiz_fam": "melenchon.ecole.1"
   },
   {
    "c": "attal",
@@ -29421,7 +29795,7 @@
   },
   {
    "c": "melenchon",
-   "id": "logement.1",
+   "id": "logement.2",
    "life": true,
    "theme": "logement",
    "title": "Abroger la loi de 2023 qui a durci les peines contre les squats et raccourci les délais en cas de loyers impayés",
@@ -29452,11 +29826,11 @@
      1
     ]
    },
-   "quiz_fam": "melenchon.logement.1"
+   "quiz_fam": "melenchon.logement.2"
   },
   {
    "c": "melenchon",
-   "id": "logement.2",
+   "id": "logement.3",
    "life": true,
    "theme": "logement",
    "title": "Interdire toute l'année les coupures d'électricité et de gaz pour factures impayées",
@@ -29487,11 +29861,11 @@
      0
     ]
    },
-   "quiz_fam": "melenchon.logement.2"
+   "quiz_fam": "melenchon.logement.3"
   },
   {
    "c": "melenchon",
-   "id": "logement.5",
+   "id": "logement.4",
    "life": true,
    "theme": "logement",
    "title": "Rendre tous les logements neufs accessibles aux personnes handicapées",
@@ -29511,11 +29885,11 @@
      "u": "https://www.ecologie.gouv.fr/politiques-publiques/laccessibilite-du-logement"
     }
    ],
-   "quiz_fam": "melenchon.logement.5"
+   "quiz_fam": "melenchon.logement.4"
   },
   {
    "c": "melenchon",
-   "id": "logement.4",
+   "id": "logement.5",
    "life": true,
    "theme": "logement",
    "title": "Supprimer l'abonnement d'eau et rendre gratuits les premiers mètres cubes",
@@ -29546,7 +29920,7 @@
      0
     ]
    },
-   "quiz_fam": "melenchon.logement.4"
+   "quiz_fam": "melenchon.logement.5"
   },
   {
    "c": "glucksmann",
@@ -29815,7 +30189,7 @@
      3
     ]
    },
-   "quiz_fam": "philippe.sante.3"
+   "quiz_fam": "melenchon.sante.1"
   },
   {
    "c": "philippe",
@@ -30153,6 +30527,30 @@
    "quiz_fam": "attal.economie.1"
   },
   {
+   "c": "attal",
+   "id": "economie.4",
+   "life": true,
+   "theme": "economie",
+   "title": "Interdire d'acheter les produits agricoles en dessous de leur coût de production, établi pour chaque filière",
+   "quiz_text": "Interdire d'acheter les produits agricoles en dessous de leur coût de production, établi pour chaque filière",
+   "quiz_concret": "Un coût de production serait établi et indexé pour chaque filière ; acheter en dessous serait interdit.",
+   "quiz_plus": "Après les lois Egalim, la part agricole du prix payé en magasin a augmenté de 2021 à 2023.",
+   "quiz_moins": "L'effet économique des lois Egalim reste difficile à établir, et leurs contrats écrits sont peu appliqués.",
+   "quiz_preuve_pour": "faible",
+   "quiz_preuve_contre": "faible",
+   "quiz_cas_pour": [],
+   "quiz_cas_contre": [],
+   "quiz_etudes": "L'évaluation de l'Assemblée (2025) juge l'efficacité économique des lois Egalim difficile à établir et relève des contrats écrits peu appliqués ; la part agricole du prix au détail a augmenté de 2021 à 2023.",
+   "quiz_src": [
+    {
+     "l": "Assemblée nationale, rapport d'information n° 1014 sur l'évaluation de la loi Egalim 2 (commission des affaires économiques)",
+     "a": 2025,
+     "u": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-eco/l17b1014_rapport-information.pdf"
+    }
+   ],
+   "quiz_fam": "attal.economie.4"
+  },
+  {
    "c": "retailleau",
    "id": "economie.4",
    "life": true,
@@ -30174,7 +30572,7 @@
      "u": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-eco/l17b1014_rapport-information.pdf"
     }
    ],
-   "quiz_fam": "retailleau.economie.4"
+   "quiz_fam": "attal.economie.4"
   },
   {
    "c": "attal",
@@ -30226,7 +30624,7 @@
   },
   {
    "c": "attal",
-   "id": "economie.4",
+   "id": "economie.5",
    "life": true,
    "theme": "economie",
    "title": "Ne lancer aucun nouveau contrôle fiscal, social ou douanier des entreprises en juillet et en août",
@@ -30240,7 +30638,7 @@
    "quiz_cas_contre": [],
    "quiz_etudes": "Aucune évaluation française.",
    "quiz_src": [],
-   "quiz_fam": "attal.economie.4"
+   "quiz_fam": "attal.economie.5"
   },
   {
    "c": "lisnard",
@@ -30295,6 +30693,30 @@
    "id": "economie.3",
    "life": true,
    "theme": "economie",
+   "title": "Supprimer les baisses de cotisations patronales sur les salaires au-dessus de deux SMIC",
+   "quiz_text": "Supprimer les baisses de cotisations patronales sur les salaires au-dessus de deux SMIC",
+   "quiz_concret": "Les entreprises paieraient toutes les cotisations patronales sur les salaires de plus de deux SMIC.",
+   "quiz_plus": "L'effet des baisses de cotisations sur l'emploi décroît à mesure qu'on s'éloigne du SMIC.",
+   "quiz_moins": "L'ampleur de leur effet sur l'emploi reste débattue : les supprimer peut aussi coûter des emplois.",
+   "quiz_preuve_pour": "mitigé",
+   "quiz_preuve_contre": "faible",
+   "quiz_cas_pour": [],
+   "quiz_cas_contre": [],
+   "quiz_etudes": "Consensus des économistes sur un effet des baisses de cotisations sur l'emploi au niveau du SMIC, qui décroît quand on s'en éloigne ; son ampleur selon le niveau de salaire reste débattue (Haut Conseil des rémunérations, 2024).",
+   "quiz_src": [
+    {
+     "l": "Haut Conseil des rémunérations, de l'emploi et de la productivité, note d'orientation sur les exonérations de cotisations sociales (16/12/2024)",
+     "a": 2024,
+     "u": "https://www.strategie-plan.gouv.fr/files/2024-12/hcrep_2024_note_orientation_16_decembre.pdf"
+    }
+   ],
+   "quiz_fam": "melenchon.economie.3"
+  },
+  {
+   "c": "melenchon",
+   "id": "economie.4",
+   "life": true,
+   "theme": "economie",
    "title": "Garantir à tout chômeur de longue durée volontaire un emploi payé au moins au SMIC",
    "quiz_text": "Garantir à tout chômeur de longue durée volontaire un emploi payé au moins au SMIC",
    "quiz_concret": "Un chômeur de longue durée qui le souhaite pourrait être embauché, au moins au SMIC, dans des activités jugées utiles.",
@@ -30337,11 +30759,11 @@
      1
     ]
    },
-   "quiz_fam": "melenchon.economie.3"
+   "quiz_fam": "melenchon.economie.4"
   },
   {
    "c": "melenchon",
-   "id": "economie.4",
+   "id": "economie.5",
    "life": true,
    "theme": "economie",
    "title": "Payer toujours 25 % puis 50 % de plus les heures au-delà de 35 h, et limiter la part des CDD et de l'intérim dans les entreprises",
@@ -30361,7 +30783,7 @@
      "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2391"
     }
    ],
-   "quiz_fam": "melenchon.economie.4"
+   "quiz_fam": "melenchon.economie.5"
   },
   {
    "c": "le-pen",
@@ -30465,276 +30887,6 @@
     ]
    },
    "quiz_fam": "retailleau.ecole.2"
-  },
-  {
-   "c": "melenchon",
-   "id": "sante.3",
-   "life": true,
-   "theme": "sante",
-   "title": "Rendre de nouveau obligatoire un certificat médical chaque année pour les mineurs qui font du sport en club",
-   "quiz_text": "Rendre de nouveau obligatoire un certificat médical chaque année pour les mineurs qui font du sport en club",
-   "quiz_concret": "Un jeune licencié verrait un médecin chaque année avant de s'inscrire ; aujourd'hui, un questionnaire de santé rempli avec ses parents suffit le plus souvent.",
-   "quiz_plus": "Chaque jeune licencié verrait un médecin une fois par an ; un questionnaire de santé suffit aujourd'hui.",
-   "quiz_moins": "Une consultation de plus chaque année pour tout jeune licencié, même sans problème de santé signalé.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation trouvée de l'effet du questionnaire de santé, qui remplace le certificat médical des mineurs hors disciplines à contraintes particulières, sur la santé des jeunes sportifs ; les règles décrites sont celles que publie Service-public.",
-   "quiz_src": [
-    {
-     "l": "Service-public.gouv.fr, « Un certificat médical est-il obligatoire pour faire du sport ? » (vérifié le 30/10/2026)",
-     "a": 2026,
-     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1030"
-    }
-   ],
-   "quiz_fam": "melenchon.sante.3"
-  },
-  {
-   "c": "melenchon",
-   "id": "sante.4",
-   "life": true,
-   "theme": "sante",
-   "title": "Rendre l'avortement gratuit et supprimer la clause de conscience propre à l'IVG",
-   "quiz_text": "Rendre l'avortement gratuit et supprimer la clause de conscience propre à l'IVG",
-   "quiz_concret": "Un médecin ou une sage-femme ne pourrait plus refuser une IVG au nom de la clause prévue pour cet acte ; il resterait la clause générale de leur profession.",
-   "quiz_plus": "Une clause de conscience propre à l'IVG s'ajoute à la clause générale des médecins : elle disparaîtrait.",
-   "quiz_moins": "L'IVG est déjà remboursée à 100 %, sans avance de frais ; le médecin qui refuse doit orienter la patiente.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation trouvée de l'effet de la clause de conscience propre à l'IVG sur l'accès à l'avortement ; les règles décrites sont celles que publient Service-public et le ministère de la Santé.",
-   "quiz_src": [
-    {
-     "l": "Service-public.gouv.fr, « Interruption volontaire de grossesse (IVG) » : prise en charge à 100 %, sans avance de frais",
-     "a": 2025,
-     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1551"
-    },
-    {
-     "l": "Sénat, question écrite n° 07058 : réponse du ministère des Solidarités et de la Santé sur la clause de conscience spécifique à l'IVG (JO Sénat du 31/01/2019)",
-     "a": 2019,
-     "u": "https://www.senat.fr/questions/base/2018/qSEQ181007058.html"
-    }
-   ],
-   "quiz_fam": "melenchon.sante.4"
-  },
-  {
-   "c": "melenchon",
-   "id": "sante.5",
-   "life": true,
-   "theme": "sante",
-   "title": "Délivrer la pilule sans ordonnance dès 15 ans et rembourser en entier tous les moyens de contraception",
-   "quiz_text": "Délivrer la pilule sans ordonnance dès 15 ans et rembourser en entier tous les moyens de contraception",
-   "quiz_concret": "Une contraception hormonale s'obtiendrait en pharmacie sans passer par un médecin ou une sage-femme, à partir de 15 ans ; tous les contraceptifs seraient remboursés en entier.",
-   "quiz_plus": "Après 26 ans, les contraceptifs remboursables ne le sont qu'à 65 % par l'Assurance maladie.",
-   "quiz_moins": "Avant 26 ans, la contraception prescrite est déjà gratuite ; la consultation sert à choisir la méthode.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation française trouvée d'une délivrance de la pilule sans ordonnance ; les règles de prescription et de remboursement décrites sont celles que publie l'Assurance maladie.",
-   "quiz_src": [
-    {
-     "l": "Assurance maladie (ameli.fr), « Contraception : dispositifs et remboursements »",
-     "a": 2026,
-     "u": "https://www.ameli.fr/assure/remboursements/rembourse/contraception-ivg/contraception"
-    }
-   ],
-   "quiz_fam": "melenchon.sante.5"
-  },
-  {
-   "c": "melenchon",
-   "id": "ecole.4",
-   "life": true,
-   "theme": "ecole",
-   "title": "Passer à quatre heures d'éducation physique et sportive par semaine",
-   "quiz_text": "Passer à quatre heures d'éducation physique et sportive par semaine",
-   "quiz_concret": "Les élèves auraient quatre heures d'EPS chaque semaine ; les programmes en prévoient trois à l'école primaire et de la 5e à la 3e.",
-   "quiz_plus": "Les programmes prévoient 3 heures d'EPS par semaine à l'école et de la 5e à la 3e ; seule la 6e en a 4.",
-   "quiz_moins": "À l'école primaire, l'horaire actuel n'est pas tenu : 1 h 45 d'EPS par semaine en moyenne, pour 3 prévues.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "faible",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [
-    {
-     "t": "À l'école primaire, le temps d'EPS réellement fait est en moyenne d'1 h 45 par semaine, pour 3 heures inscrites aux programmes (Assemblée nationale, France, 2025).",
-     "s": [
-      0
-     ]
-    }
-   ],
-   "quiz_etudes": "Pas d'évaluation française trouvée de l'effet d'une heure d'EPS en plus sur la santé ou les résultats des élèves. Une mission de l'Assemblée nationale relève que l'horaire officiel n'est pas tenu à l'école primaire (2025).",
-   "quiz_src": [
-    {
-     "l": "Vie-publique.fr, « Activité physique à l'école : une pratique à renforcer » (conclusions de la mission flash de l'Assemblée nationale, 19/03/2025)",
-     "a": 2025,
-     "u": "https://www.vie-publique.fr/en-bref/298065-activite-physique-lecole-une-pratique-renforcer"
-    }
-   ],
-   "quiz_fam": "melenchon.ecole.4"
-  },
-  {
-   "c": "melenchon",
-   "id": "ecole.5",
-   "life": true,
-   "theme": "ecole",
-   "title": "Limiter à dix élèves les classes Ulis, qui accueillent des élèves handicapés, et garantir une place à chacun",
-   "quiz_text": "Limiter à dix élèves les classes Ulis, qui accueillent des élèves handicapés, et garantir une place à chacun",
-   "quiz_concret": "À l'école primaire, une Ulis accueillerait dix élèves au plus, au lieu de douze ; de nouvelles Ulis ouvriraient pour que chaque élève orienté ait une place.",
-   "quiz_plus": "Une Ulis d'école accueille jusqu'à 12 élèves ; au collège et au lycée, le maximum est déjà de 10.",
-   "quiz_moins": "Avec moins d'élèves par Ulis, il faut ouvrir plus de dispositifs et former plus d'enseignants spécialisés.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation trouvée de l'effet du nombre d'élèves par Ulis sur leurs résultats ; les effectifs décrits sont ceux que publie le portail public Mon Parcours Handicap.",
-   "quiz_src": [
-    {
-     "l": "Mon Parcours Handicap (portail public), « Qu'est-ce qu'une Ulis : unité localisée pour l'inclusion scolaire ? »",
-     "a": 2026,
-     "u": "https://www.monparcourshandicap.gouv.fr/scolarite/quest-ce-quune-ulis-unite-localisee-pour-linclusion-scolaire"
-    }
-   ],
-   "quiz_fam": "melenchon.ecole.5"
-  },
-  {
-   "c": "melenchon",
-   "id": "logement.3",
-   "life": true,
-   "theme": "logement",
-   "title": "Interdire de réduire le débit d'eau d'un foyer qui n'a pas payé sa facture",
-   "quiz_text": "Interdire de réduire le débit d'eau d'un foyer qui n'a pas payé sa facture",
-   "quiz_concret": "Un distributeur ne pourrait plus limiter le débit au robinet d'un logement dont la facture d'eau est impayée.",
-   "quiz_plus": "L'interdiction de couper l'eau d'une résidence principale, valable toute l'année, s'étendrait au débit.",
-   "quiz_moins": "Sans coupure ni débit réduit, il reste au distributeur la procédure de recouvrement de la facture.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation trouvée de l'effet d'une interdiction des réductions de débit sur les impayés ; la règle décrite pour les coupures d'eau est celle que publie Service-public.",
-   "quiz_src": [
-    {
-     "l": "Service-public.gouv.fr, « Impayés de factures (gaz, électricité, eau, téléphone, internet) : quelles conséquences ? » (vérifié le 19/11/2025)",
-     "a": 2025,
-     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F20055"
-    }
-   ],
-   "quiz_fam": "melenchon.logement.3"
-  },
-  {
-   "c": "melenchon",
-   "id": "economie.5",
-   "life": true,
-   "theme": "economie",
-   "title": "Obliger les entreprises d'au moins 50 salariés à désigner un référent handicap",
-   "quiz_text": "Obliger les entreprises d'au moins 50 salariés à désigner un référent handicap",
-   "quiz_concret": "Un salarié chargé d'informer et d'accompagner ses collègues handicapés serait désigné dès 50 salariés ; c'est obligatoire aujourd'hui à partir de 250.",
-   "quiz_plus": "Le référent informe et accompagne les salariés handicapés ; la loi ne l'impose qu'à partir de 250 salariés.",
-   "quiz_moins": "Les entreprises de 50 à 249 salariés devraient confier cette mission à un salarié, en plus de son poste.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation trouvée de l'effet du référent handicap sur l'emploi des personnes handicapées ; la règle décrite est celle de l'article L. 5213-6-1 du code du travail, cité par l'Agefiph.",
-   "quiz_src": [
-    {
-     "l": "Agefiph, centre d'aide, « Obligation de la présence d'un référent handicap » (article L. 5213-6-1 du code du travail)",
-     "a": 2026,
-     "u": "https://www.agefiph.fr/centre-aide/obligation"
-    }
-   ],
-   "quiz_fam": "melenchon.economie.5"
-  },
-  {
-   "c": "attal",
-   "id": "logement.5",
-   "life": true,
-   "theme": "logement",
-   "title": "Créer une banque publique qui paie jusqu'à la moitié du prix d'un premier logement",
-   "quiz_text": "Créer une banque publique qui paie jusqu'à la moitié du prix d'un premier logement",
-   "quiz_concret": "La banque achèterait une part du logement avec vous : vous n'empruntez que le reste, puis vous rachetez sa part ou la remboursez à la revente.",
-   "quiz_plus": "L'acheteur n'emprunterait que pour sa part du prix : des mensualités plus basses pour le même logement.",
-   "quiz_moins": "La banque publique ne récupère sa part qu'au rachat ou à la revente : elle porte le risque sur le prix.",
-   "quiz_preuve_pour": "pas d'étude",
-   "quiz_preuve_contre": "pas d'étude",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation française trouvée d'une banque publique qui achète une part du logement avec l'acquéreur.",
-   "quiz_src": [
-    {
-     "l": "Insee, « Détention de la résidence principale », Les revenus et le patrimoine des ménages (Insee Références, figure 1)",
-     "a": 2024,
-     "u": "https://www.insee.fr/fr/statistiques/7941429"
-    }
-   ],
-   "quiz_constat": {
-    "t": "Ménages propriétaires de leur logement en 2021 : 16,7 % avant 30 ans (12,8 % en 2010), 47,3 % de 30 à 39 ans (47,2 %) (Insee).",
-    "s": [
-     0
-    ]
-   },
-   "quiz_fam": "attal.logement.5"
-  },
-  {
-   "c": "attal",
-   "id": "economie.5",
-   "life": true,
-   "theme": "economie",
-   "title": "Permettre à chaque grand-parent de donner jusqu'à 100 000 € sans impôt à chaque petit-enfant",
-   "quiz_text": "Permettre à chaque grand-parent de donner jusqu'à 100 000 € sans impôt à chaque petit-enfant",
-   "quiz_concret": "Un grand-parent pourrait donner sans impôt à un petit-enfant autant qu'un parent à son enfant : 100 000 €, contre 31 865 € aujourd'hui.",
-   "quiz_plus": "Reçue jeune, une donation aide à acheter son logement : 69 % de propriétaires à 40 ans, contre 58 % sans.",
-   "quiz_moins": "Les dons vont surtout aux familles aisées : 43 % des mieux dotées en ont reçu, contre 18 % en moyenne.",
-   "quiz_preuve_pour": "mitigé",
-   "quiz_preuve_contre": "solide",
-   "quiz_cas_pour": [
-    {
-     "t": "Avec une donation, la probabilité d'avoir acheté sa résidence principale à 40 ans passe de 58 % à 69 %, et celle de créer une entreprise est 1,5 fois plus élevée (Économie et Statistique, France, 2014).",
-     "s": [
-      0
-     ]
-    },
-    {
-     "t": "Les parents dont le patrimoine serait taxé à la succession font deux fois plus souvent une donation que les autres : ils réagissent aux avantages fiscaux (Économie et Statistique, France, 2014).",
-     "s": [
-      0
-     ]
-    }
-   ],
-   "quiz_cas_contre": [
-    {
-     "t": "Parmi les 10 % de ménages les mieux dotés en patrimoine, 43 % ont déjà reçu une donation, contre 18 % de l'ensemble des ménages (Insee, France, 2021).",
-     "s": [
-      1
-     ]
-    }
-   ],
-   "quiz_etudes": "Une étude française lie donation reçue jeune et achat du logement ou création d'entreprise ; les donations restent concentrées chez les ménages aisés, dont les héritiers cumulent plusieurs abattements (CAE).",
-   "quiz_src": [
-    {
-     "l": "Économie et Statistique n° 472-473, « Inégalités de patrimoine entre générations : les donations aident-elles les jeunes à s'installer ? » (Arrondel, Garbinti, Masson)",
-     "a": 2014,
-     "u": "https://www.insee.fr/fr/statistiques/fichier/1377767/ES472D.pdf"
-    },
-    {
-     "l": "Insee Focus n° 232, « En 2018, en France, 18 % des ménages ont déjà reçu une donation et 8 % en ont versé une » (Cazenave-Lacrouts, Hubert)",
-     "a": 2021,
-     "u": "https://www.insee.fr/fr/statistiques/5359234"
-    },
-    {
-     "l": "CAE, note n° 69, « Repenser l'héritage » (Dherbécourt, Fack, Landais, Stantcheva)",
-     "a": 2021,
-     "u": "https://cae-eco.fr/static/pdf/cae-note069.pdf"
-    }
-   ],
-   "quiz_constat": {
-    "t": "Donateurs : 65 % ont 70 ans ou plus en 2018, contre 56 % en 2010 ; 80 % des bénéficiaires ont 40 ans ou plus (Insee).",
-    "s": [
-     1
-    ]
-   },
-   "quiz_fam": "le-pen.donations"
   }
  ]
 }

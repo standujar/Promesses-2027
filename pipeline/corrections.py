@@ -6115,9 +6115,10 @@ USED = set()
 fix_urls(D)
 assert USED == set(URLFIX), f"URLFIX sans effet : {set(URLFIX) - USED}"
 
-# (1) Zemmour, carburants : le candidat dit lui-même baisser l'accise d'un tiers (Europe 1 et CNews, 26/11) et le simulateur de son site de
-# campagne rend 0,40 et 0,39 € par litre, soit la décomposition publiée en novembre (un tiers de l'accise + fin des certificats). Condition écrite
-# au registre le 16/11 : la fiche revient au tiers de l'accise, même calcul qu'avant le 11/11 ; la fin des certificats reste dans sa fiche.
+# (1) Zemmour, carburants : le candidat dit lui-même baisser l'accise d'un tiers (Europe 1 et CNews, 26/11). Condition écrite au registre le
+# 16/11 (S281 : si le candidat reprend le tiers de l'accise, la fiche y revient) : remplie par cette citation ; même calcul qu'avant le 11/11,
+# la fin des certificats reste dans sa fiche. Le simulateur de son site de campagne rend 0,40 et 0,39 € par litre sans nommer les taxes ni les
+# certificats : relevé comme une lecture, pas comme une preuve (l'ancienne décomposition donnait 27 + 15 = 42 et 24 + 15 = 39 c€).
 SIMZ = 'https://www.ericzemmour.fr/simulateur'
 SIMZ_S = "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)"
 CIT_Z13 = "Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre. Ça coûtera 12 milliards"
@@ -6130,7 +6131,7 @@ ac_c, ac_h, ac_l = round(-(cal + tva - isr), 1), round(-(cal - isr), 1), round(-
 assert (round(gz, 2), round(pl, 2), round(es, 2), round(tot, 2), round(cal, 2), round(tva, 2), round(isr, 2)) == (4.78, 0.36, 3.54, 8.67, 8.22, 1.04, 0.61)
 assert (ac_c, ac_l, ac_h) == (-8.6, -11.2, -7.6), (ac_c, ac_l, ac_h)
 m.update(title="Taxe sur les carburants baissée d'un tiers",
-         proposal="Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; avec la fin des certificats d'économies d'énergie, il annonce 40 centimes de moins par litre.",
+         proposal="Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; il annonce 40 centimes de moins par litre.",
          claimed="12 Md€ par an (« Ça coûtera 12 milliards », É. Zemmour, CNews et Europe 1, 26/11/2026)", claimed_md=-12)
 m['estimates'].append(ZE(E1Z_S, E1Z, "« " + CIT_Z13 + " »", -12, -12))
 m['estimates'].append(ZE(SIMZ_S, SIMZ, "Baisse comptée par litre : 0,40 € pour l'essence, 0,39 € pour le gazole."))
@@ -6139,21 +6140,22 @@ SET('zemmour', 'accise', ac_c, ac_l, ac_h,
 for i in k['inputs']:
     if 'combienjegagne' in i['url']:
         assert i['label'] == "Coût annoncé (baisse d'un tiers, mai 2026)", i['label']
-        i.update(label="Décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais au simulateur du candidat",
+        i.update(label="Ancienne décomposition (site signé Sarah Knafo, novembre 2026, copie archivée)",
                  value="« Baisser l’accise d’un tiers : 27 centimes de moins par litre d’essence, 24 centimes par litre de gazole. Supprimer les certificats d’économie d’énergie (CEE) : 15 centimes de moins par litre. » « Total : de 39 à 42 centimes d’économie par litre de carburant. » « La baisse de l’accise : 12 milliards d’euros de manque à gagner pour l’État. »")
 assert sum('combienjegagne' in i['url'] for i in k['inputs']) == 1
 k['inputs'][:0] = [{"label": "Mécanisme et coût donnés par le candidat (26/11/2026)", "value": "« " + CIT_Z13 + " »", "source": E1Z_S, "url": E1Z},
                    {"label": "Baisse par litre comptée par le simulateur du candidat", "value": "0,40 € par litre d'essence, 0,39 € par litre de gazole", "source": SIMZ_S, "url": SIMZ}]
 k['note'] = _nb(k['note']); _a = "Aucun chiffrage indépendant ; base 2025 non projetée en 2030"; assert k['note'].count(_a) == 1 and k['note'].startswith("Le site du candidat (2026) écrit « 40 centimes")
 k['note'] = ("Le candidat annonce 40 centimes de moins par litre (site de campagne ; JDD, 15/11/2026) et dit les obtenir en supprimant un tiers de l'accise "
-             "(CNews et Europe 1, 26/11/2026). Le simulateur de son site de campagne compte 0,40 € par litre d'essence et 0,39 € par litre de gazole : ce sont "
-             "les montants de la décomposition publiée en 2026 sur le site signé Sarah Knafo, qui renvoie désormais à ce simulateur (un tiers de l'accise, "
-             "27 c€ par litre d'essence et 24 c€ de gazole TVA comprise, plus la fin des certificats d'économies d'énergie, 15 c€). La fiche compte donc le "
-             "tiers de l'accise, et la fin des certificats dans sa propre fiche. Du 11/11 au 22/12/2026, elle comptait 40 c€ d'accise et de TVA (−14,5 Md€), "
+             "(« " + CIT_Z13.split('.')[0] + " », CNews et Europe 1, 26/11/2026). La fiche compte donc le tiers de l'accise : c'est la condition écrite au "
+             "registre de suivi le 16/11/2026 (si le candidat reprend le tiers de l'accise, la fiche y revient) ; la fin des certificats d'économies "
+             "d'énergie garde sa propre fiche. Lecture, non retenue comme preuve : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 "
+             "(gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (site signé Sarah Knafo, novembre 2026) donnait 27 + 15 = 42 c€ "
+             "pour l'essence et 24 + 15 = 39 pour le gazole. Du 11/11 au 22/12/2026, la fiche comptait 40 c€ d'accise et de TVA (−14,5 Md€), "
              "lecture faite avant que le candidat ne donne le mécanisme. " + k['note'][k['note'].index(_a):])
 s = C['zemmour']['sim']; assert s['accise_carburant']['essence'] == 0.3333 and s['cee_carburant']['litre'] == 0.07
 s['accise_carburant'] = {"essence": round(0.6902 / 3, 4), "gazole": round(0.6075 / 3, 4),
-                         "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes) ; le simulateur du candidat compte 40 et 39 c€ par litre, fin des certificats comprise (ligne suivante)"}
+                         "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes). Lecture : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 (gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (combienjegagne, novembre) donnait 27 + 15 = 42 c€ pour l'essence et 24 + 15 = 39 pour le gazole"}
 assert (s['accise_carburant']['essence'], s['accise_carburant']['gazole']) == (0.2301, 0.2025)
 s['cee_carburant'] = dict(s['cee_carburant'], note=s['cee_carburant']['note'] + " ; le camp du candidat compte 15 c€ par litre (site signé Sarah Knafo, 2026)")
 assert C['retailleau']['sim']['cee_carburant']['litre'] == s['cee_carburant']['litre']  # même hypothèse officielle chez les deux
