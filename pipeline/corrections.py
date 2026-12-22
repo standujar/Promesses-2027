@@ -6085,6 +6085,27 @@ ADD('attal', {'id': 'plus_values_logements', 'theme': 'fiscalite', 'title': 'Ven
         'note': "La proposition écrite vise les logements, pas seulement les résidences secondaires. Elle ne précise pas si les prélèvements sociaux sont également supprimés."}})
 MISS('attal', ", suspension pendant deux ans de l'imposition des plus-values de cession des résidences secondaires (porte-parole de campagne, RCF, 12/11/2026 : mesure temporaire, dates non publiées ; achevée avant 2030 si elle commence avec la première loi de finances du mandat, sans effet sur le solde de 2030)", "")
 
+# --- review 84 : sondages, archive du plan de 140 Md€ et citation des retraites (22/12/2026) ; S438, S464, S467
+D['asof'] = '22 décembre 2026'
+URLFIX = {'https://www.budget2027.fr/': 'https://web.archive.org/web/20261201233243/https://www.budget2027.fr/'}
+USED = set()
+fix_urls(D)
+assert USED == set(URLFIX), f"URLFIX sans effet : {set(URLFIX) - USED}"
+
+# Le plan repris en septembre et la nouvelle ventilation de décembre sont deux documents distincts.
+t = C['zemmour']['total']
+a = "seul le plan de 140 Md€ publié sur budget2027.fr (S. Knafo, repris par le candidat le 17/09/2026) est détaillé ligne à ligne"
+assert t['claimed'].count(a) == 1, t['claimed']
+t['claimed'] = t['claimed'].replace(a, "plan de 140 Md€ repris par le candidat le 17/09/2026. Ventilation de décembre pour 2032 "
+    "(312 Md€ d'économies, 32 Md€ de dépenses) signée Sarah Knafo, sans reprise par le candidat de ces vingt lignes.")
+
+# Capital cite une part « de cotisations », sans assiette publiée : ne pas la convertir en points.
+a = "L'Agirc-Arrco financerait l'amorçage par un excédent présenté comme proche de 2 points de cotisation."
+[est84] = [e for e in M('philippe', 'retraites')['estimates'] if e['url'] ==
+    'https://www.capital.fr/votre-retraite/500-euros-sur-un-plan-d-epargne-retraite-des-votre-premier-contrat-ce-que-propose-edouard-philippe-1532746']
+assert est84['value'] == a, est84['value']
+est84['value'] = "« Le surplus de l’Agirc-Arrco, ça représente quasiment 2 % de cotisations, si mes calculs sont bons […] »"
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

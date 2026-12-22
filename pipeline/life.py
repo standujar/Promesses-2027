@@ -872,7 +872,8 @@ assert set(_ze) == {"Six EPR d'ici 2035 et quatorze d'ici 2045", 'Abroger le mar
                     "Fin des financements français et européens à l'éolien", "Abroger l'interdiction des voitures thermiques neuves en 2035"}
 _SQ = "Marché carbone des carburants (en place en 2028) : +10 à 15 c€ par litre à son entrée en vigueur (Institut Montaigne, 2025) ; taxe carbone suédoise : émissions des transports −11 % (2019)."
 assert OVR[('zemmour', 'environnement')]['evidence'] == EPR + " " + _SQ + " " + RTE
-_ev('zemmour', 'environnement', EPR + " " + RTE + " " + _SQ, drop=AGG, add=[_s('budget2027.fr, plan de 140 Md€ repris par le candidat (17/09)', 'https://www.budget2027.fr/'),
+BUDGET_ZEMMOUR_ARCHIVE = 'https://web.archive.org/web/20261201233243/https://www.budget2027.fr/'
+_ev('zemmour', 'environnement', EPR + " " + RTE + " " + _SQ, drop=AGG, add=[_s('budget2027.fr, plan de 140 Md€ repris par le candidat (17/09) (copie archivée)', BUDGET_ZEMMOUR_ARCHIVE),
     _src("Le Journal de l'Automobile, entretien avec le candidat (24/03/2022)", 2022, 'https://journalauto.com/services/presidentielle-2022-eric-zemmour-r-jai-lintime-conviction-que-la-voiture-va-evoluer-avec-son-temps-et-perdurer/')])
 OVR[('zemmour', 'logement')] = {'proposals': [], 'indicator': None, 'evidence': 'Pas de proposition publiée sur ce thème.', 'drop': ['http'], 'add': []}
 _put('zemmour', 'libertes', [_p('Article 55 révisé : toute nouvelle loi nationale au-dessus du droit européen existant', True, True)])
@@ -893,7 +894,7 @@ _so('zemmour', 'rayonnement', drop=AGG, add=[MONT_ZEM])
 OFFICIEL = {'le-pen': ('rassemblementnational.fr', 'deputes-rn.fr'), 'melenchon': ('melenchon2027.fr', 'melenchon.fr'), 'philippe': ('edouardphilippe.fr',),
             'glucksmann': ('place-publique.eu',), 'attal': ('attalpresident.fr',), 'retailleau': ('avecretailleau.fr', 'republicains.fr'),
             'lisnard': ('unenouvelleenergie.fr', 'nouvelle-energie-media-prod.s3.fr-par.scw.cloud'),
-            'zemmour': ('parti-reconquete.fr', 'stop-hausse-carburant.fr', 'budget2027.fr')}
+            'zemmour': ('parti-reconquete.fr', 'stop-hausse-carburant.fr')}
 OFFICIEL_U = {'glucksmann': ('https://bsky.app/profile/placepublique.bsky.social/',)}  # compte officiel du parti
 MEDIAS = ('franceinfo.fr', 'capital.fr', 'europe1.fr', 'lcp.fr', 'publicsenat.fr', 'cnews.fr', 'sudradio.fr', 'lalibre.be', 'actu.orange.fr', 'euronews.com',
           'thestar.com.my', 'acteurspublics.fr', 'lequotidiendumedecin.fr', 'journaldunet.com', 'lagazettefrance.fr', 'radiofrance.fr', 'touteleurope.eu',
@@ -951,7 +952,7 @@ SRU_S = _src('Banque des Territoires – étude CGDD SRU', 2014, 'https://www.ba
 R71 = _s('avecretailleau.fr, mesure n° 71 « Mettre fin aux quotas SRU » (12/09)', 'https://www.avecretailleau.fr/projet/mesure/construire-des-logements-sociaux-selon-les-besoins-locaux')
 Z22 = _src("Programme présidentiel d'Éric Zemmour, « Pour que la France reste la France » (25/03/2022)", 2022,
            'https://assets.nationbuilder.com/themes/61c071ce4764e8b1483d1a8c/attachments/original/1648220408/programme_eric_zemmour_presidentielle_2022.pdf')
-OFFICIEL_U['zemmour'] = (Z22['url'],)  # document du candidat, pour lui seul
+OFFICIEL_U['zemmour'] = (Z22['url'], BUDGET_ZEMMOUR_ARCHIVE)  # document du candidat et version du plan qu'il a reprise
 DENT = ("Soins dentaires : 30,5 % des personnes sans complémentaire qui en avaient besoin n'ont pas pu les payer, 11,2 % avec (Drees, 2019) ; reste à charge "
         "supprimé sur une partie des prothèses : 92 % des patients avaient déjà consulté un dentiste, surtout plus de prothèses par patient (Cour des comptes, 2022) ; "
         "prise en charge intégrale par la Sécurité sociale non évaluée.")
