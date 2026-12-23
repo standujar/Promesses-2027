@@ -2186,6 +2186,47 @@ _rem('philippe', 'libertes', 'Réviser la composition du CSM, « devoir de redev
 _put('philippe', 'libertes', _cur('philippe', 'libertes') + [_p("Soumettre chaque année de grandes orientations au vote des Français, selon des modalités non précisées")])
 _so('philippe', 'libertes', add=[_s('Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)', 'https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir')])
 
+# --- review 85 : cahier de campagne de Glucksmann, trains des 18-25 ans de Le Pen, plans thématiques de Mélenchon (22/12/2026), registre S106, S470 et S473
+# Règle d'ordre (S106) : 5 par thème ; d'abord 2026, puis les précises, puis les plus récentes ; à égalité, l'ordre affiché est gardé.
+# Glucksmann, cahier de campagne de décembre. Économie : « 100 produits du quotidien à prix coûtant » (précise : nombre et règle de prix nommés)
+#  entre, l'intention « Buy European Act » sort ; « transparence totale sur les marges de l'agroalimentaire » (intention, aucun changement de droit
+#  nommé) : thème plein de précises de 2026, non affichée. Environnement : pass mobilité à 1 € par jour (précise : prix et âge ; livret du 9/11,
+#  périmètre donné en décembre) entre après les précises de 2026 ; la proposition non reconfirmée « Loi climat » (2025) sort.
+_CN = _s('Campagne de R. Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre)', 'https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf')
+_ps = _cur('glucksmann', 'economie'); assert len(_ps) == 5 and _ps[4]['text'].startswith('« Buy European Act »') and not _ps[4]['verifiable'] and all(p['verifiable'] and not p['old'] for p in _ps[:4])
+_put('glucksmann', 'economie', _ps[:4] + [_p("100 produits du quotidien vendus à prix coûtant")])
+_so('glucksmann', 'economie', add=[_CN])
+_ps = _cur('glucksmann', 'environnement'); assert len(_ps) == 5 and _ps[4]['old'] and _ps[4]['text'].startswith('Loi climat') and not _ps[3]['verifiable'] and all(p['verifiable'] for p in _ps[:3])
+_put('glucksmann', 'environnement', _ps[:3] + [_p("Pass mobilité à 1 € par jour pour les moins de 25 ans : trains et transports urbains")] + _ps[3:4])
+_so('glucksmann', 'environnement', add=[_CN])
+# Le Pen, même test pour la mesure du même type : places invendues des trains ouvertes aux 18-25 ans (CNews et Europe 1, 15/10/2026 ; précise :
+#  âge et mécanisme nommés ; jusque-là en liste non comptée seulement) entre après les précises de 2026 ; « Stopper l'éolien » (2022, non
+#  reconfirmée) sort.
+_ps = _cur('le-pen', 'environnement'); assert len(_ps) == 5 and _ps[4]['old'] and _ps[4]['text'].startswith("Stopper l'éolien") and [p['verifiable'] for p in _ps[:4]] == [True, True, False, False]
+_put('le-pen', 'environnement', _ps[:2] + [_p("Permettre aux 18-25 ans de voyager en train sur les places invendues de la SNCF")] + _ps[2:4])
+_so('le-pen', 'environnement', add=[_s('CNews, Le Pen et la jeunesse (15/10)', 'https://www.cnews.fr/france/2026-10-15/parcoursup-aides-pour-les-transports-que-propose-concretement-marine-le-pen-en')])
+# Mélenchon, plans thématiques datés (handicap et eau le 1/12, laïcité le 8/12, sport le 11/12) : thèmes pleins de précises de 2026, les annonces
+#  précises plus récentes remplacent les moins récentes (précédent du 9/12). Solidarités : statut de salarié en ESAT et pass Sport à 200 € entrent ;
+#  sortent les deux dernières affichées du plan « féminisme » (page sans date). Logement : logements neufs tous accessibles et abonnement d'eau
+#  supprimé entrent ; sortent, parmi les trois propositions du plan du 24/09, les deux dernières affichées (quiz aligné). Libertés : abrogation du
+#  concordat entre ; sort la dernière affichée des propositions du programme du 6/11, le droit du sol intégral.
+_PLAN = 'https://melenchon2027.fr/programme/plans-thematiques/'
+_PH = _s("Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)", _PLAN + 'handicap/')
+_PE = _s("Mélenchon 2027, plan « Comment nous allons faire de l'eau un bien commun » (1/12)", _PLAN + 'eau/')
+_PL = _s("Mélenchon 2027, plan « Comment nous allons remettre la laïcité au service de l'émancipation » (8/12)", _PLAN + 'laicite/')
+_PS = _s("Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)", _PLAN + 'sport/')
+_ps = _cur('melenchon', 'social'); assert len(_ps) == 5 and _ps[3]['text'].startswith('Majoration des allocations familiales') and _ps[4]['text'].startswith('Allocation de soutien familial')
+_put('melenchon', 'social', _ps[:3] + [_p("Donner le statut de salarié aux travailleurs handicapés des ESAT"),
+                                       _p("Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus")])
+_so('melenchon', 'social', add=[_PH, _PS])
+_ps = _cur('melenchon', 'logement'); assert [p['text'] for p in _ps[1:3]] == ['200 000 logements publics par an pendant cinq ans', 'Plafonner les meublés touristiques à 60 jours par an'] and len(_ps) == 5
+_put('melenchon', 'logement', _ps[:1] + _ps[3:] + [_p("Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018"),
+                                                    _p("Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes")])
+_so('melenchon', 'logement', add=[_PH, _PE])
+_ps = _cur('melenchon', 'libertes'); assert len(_ps) == 5 and _ps[4]['text'].startswith('Droit du sol intégral')
+_put('melenchon', 'libertes', _ps[:4] + [_p("Abroger le concordat d'Alsace-Moselle pour les cultes et le statut scolaire particulier")])
+_so('melenchon', 'libertes', add=[_PL])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

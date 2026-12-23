@@ -6409,6 +6409,14 @@
        "low_md": null,
        "high_md": null,
        "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+      },
+      {
+       "source": "La France insoumise, plan thématique « Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme » (1/12/2026)",
+       "year": 2026,
+       "value": "« Revaloriser l’AAH et les pensions d’invalidité au niveau du SMIC, revoir les conditions d’attribution pour prendre en compte la situation réelle de la personne et la maintenir pour les personnes à la retraite ayant des droits inférieurs à son montant »",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
       }
      ],
      "consensus": "isolé",
@@ -6435,7 +6443,7 @@
         "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
        }
       ],
-      "note": "Hausse proportionnelle de la dépense : sous-estimation probable (l'allocation différentielle augmente du même montant pour les allocataires à taux réduit, et de nouveaux allocataires entrent sous le plafond relevé) ; nombre d'allocataires et ressources non pris en compte faute de source officielle ouverte. Même lecture que la pension minimale au niveau du SMIC, non chiffrée : la répartition des pensions concernées n'est pas publiée."
+      "note": "Hausse proportionnelle de la dépense : sous-estimation probable (l'allocation différentielle augmente du même montant pour les allocataires à taux réduit, et de nouveaux allocataires entrent sous le plafond relevé) ; nombre d'allocataires et ressources non pris en compte faute de source officielle ouverte. Même lecture que la pension minimale au niveau du SMIC, non chiffrée : la répartition des pensions concernées n'est pas publiée. Redite dans le plan « handicap » du 1/12/2026, qui y ajoute les pensions d'invalidité, le maintien de l'allocation à la retraite et l'alignement du montant à Mayotte : coûts non publiés, listés non comptés ; calcul inchangé."
      },
      "quiz_text": "Porter l'allocation aux adultes handicapés au niveau du salaire minimum",
      "quiz_concret": "Une personne handicapée sans autre revenu toucherait autant qu'un salaire minimum à plein temps, au lieu d'environ 1 040 € par mois aujourd'hui.",
@@ -6919,6 +6927,58 @@
       "note": "Les annonces nationales sur le SMIC, le point d'indice et les APL ne sont pas ajoutées de nouveau. Pas de montant ajouté pour l'eau en Guadeloupe : le camp ne distingue pas la part déjà incluse dans l'enveloppe outre-mer ni la part financée par les administrations publiques."
      },
      "quiz_text": "Engager un plan pluriannuel pour les canalisations, les énergies renouvelables et l'agriculture et pour développer les services publics en outre-mer, à hauteur de 2 Md€ par an sur le mandat."
+    },
+    {
+     "id": "pass_sport",
+     "theme": "social",
+     "title": "Pass Sport à 200 €",
+     "proposal": "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus.",
+     "claimed": "Non chiffré par le camp",
+     "claimed_md": null,
+     "estimates": [
+      {
+       "source": "La France insoumise, plan thématique « Comment nous allons défendre un sport populaire » (11/12/2026)",
+       "year": 2026,
+       "value": "« Nous augmenterons son montant à 200 € et étendrons son accès aux enfants de 3 à 18 ans et aux adultes à faibles revenus. »",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
+      }
+     ],
+     "consensus": "isolé",
+     "verdict": "faisable",
+     "obstacle": "Par décret et la loi de financement de la Sécurité sociale ; financement annoncé par des taxes sur le sport professionnel, taux non publiés ; conditions de ressources non publiées.",
+     "claude": {
+      "id": "pass_sport",
+      "central": 0,
+      "low": 0,
+      "high": 0,
+      "method": "ascendant",
+      "formula": "Montant et âges publiés ; paramètre non publié : le plan ne dit pas si la condition de ressources en vigueur est gardée pour les 3-18 ans, ni le seuil retenu pour les adultes. Le nombre de bénéficiaires ne peut pas être établi.",
+      "inputs": [
+       {
+        "label": "Proposition",
+        "value": "« Nous augmenterons son montant à 200 € et étendrons son accès aux enfants de 3 à 18 ans et aux adultes à faibles revenus. »",
+        "source": "La France insoumise, plan thématique « Comment nous allons défendre un sport populaire » (11/12/2026)",
+        "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
+       },
+       {
+        "label": "Droit en vigueur (campagne 2026-2027)",
+        "value": "50 € par personne ; enfants de 6 à 17 ans d'un foyer dont le quotient familial est d'au plus 699 € ; 39,2 M€ en loi de finances pour 2026 ; financé par les caisses d'allocations familiales à partir de 2027, enveloppe non précisée",
+        "source": "Sénat, commission des finances, rapport spécial « Sport, jeunesse et vie associative », projet de loi de finances pour 2027",
+        "url": "https://www.senat.fr/rap/l26-156-331/l26-156-331_mono.html"
+       },
+       {
+        "label": "Jeunes de 3 à 18 ans",
+        "value": "12,84 millions au 1er janvier 2026 (France, données provisoires)",
+        "source": "Insee, pyramide des âges (estimations de population)",
+        "url": "https://www.insee.fr/fr/outil-interactif/5014911/pyramide.htm"
+       }
+      ],
+      "note": "Fourchette indicative, hors adultes : de −0,1 Md€ (aide portée de 50 à 200 € pour le seul public de 2026 : 39,2 M€ × 4, moins les 39,2 M€ déjà financés) à −2,5 Md€ (200 € versés aux 12,84 millions de jeunes de 3 à 18 ans, sans condition de ressources : 2,57 Md€, moins 39,2 M€). Le chiffre de 2 Md€ et la lecture « sans condition de ressources » parus dans la presse le 22/12/2026 ne figurent pas dans le plan. Recettes annoncées pour le sport (droits de retransmission, vente d'équipements, paris sportifs, transferts) : taux non publiés, non comptées.",
+      "nc": true
+     },
+     "quiz_text": "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus."
     }
    ],
    "total": {
@@ -6932,7 +6992,7 @@
     "p10": -287.2,
     "p90": -213.2,
     "realsum": -256.8,
-    "missing": "pension minimale au niveau du SMIC, minimum vieillesse au seuil de pauvreté, recettes annoncées sans paramètre publié (chiffres du camp) : CVAE des grandes entreprises 3, taxe sur les multinationales 5, taxe Gafam 3,9, superprofits 5, rachats d'actions 2,5, crypto-actifs 1, bac professionnel en quatre ans (coût non publié), suppression de Parcoursup, livret A relevé à 30 000 € et rémunéré au moins à l'inflation, « Livret B » défiscalisé (coûts non publiés), plan d'urgence du groupe LFI pour l'éducation (1/09/2026) : AESH fonctionnaires de catégorie B (coût non publié), régularisation des travailleurs, étudiants et parents d'enfants scolarisés sans papiers (nombre non publié ; effet sur les cotisations non chiffré), programme du 6/11/2026, coût non publié : suppression de la décote des pensions, arrêts maladie payés à 100 % et fin des jours de carence dans le secteur privé (indemnités journalières à 100 % et fin des trois jours de carence de la Sécurité sociale ; la partie agents publics est comptée dans la fiche « Arrêts maladie des agents publics payés à 100 % ») et auto-déclaration des arrêts de courte durée (durée non publiée), 35 heures et sixième semaine de congés payés (effet sur la fonction publique), cannabis légalisé sous monopole d'État (recette sans taux publié), crédit d'impôt par enfant et fin du quotient conjugal (paramètres non publiés), garantie d'autonomie pour chaque personne (plan « pauvreté » du 16/11/2026 : complément jusqu'au seuil de pauvreté selon la composition du foyer, 1 337 € pour une personne seule, RSA remplacé, versement automatique ; extension au-delà des jeunes sans calendrier publié ; aucun calcul officiel du même champ, déficit de revenu des ménages pauvres de 26 Md€ en 2023 selon l'OFCE, « plancher théorique », indicatif), exonération de droits de succession des héritages inférieurs à 150 000 €, 10 000 places d'EHPAD publics par an pendant cinq ans (coût public de fonctionnement par place : pas de source officielle ouverte), garantie d'emploi au SMIC revalorisé pour les chômeurs de longue durée volontaires (nombre de bénéficiaires et employeur non publiés), nationalisations et retours sur privatisations (autoroutes « en revenant sur les hausses de prix passées », aéroports, Française des jeux, ArcelorMittal France, Engie… : rachats = opérations financières ; baisse des péages et indemnités de fin de concession sans paramètre publié), dotation globale de fonctionnement des communes indexée sur l'inflation (transfert entre administrations, sans effet sur le solde public, même règle que la fraction de TVA aux communes de Retailleau), contrats d'études au SMIC dans toutes les formations paramédicales et garantie d'autonomie de 1 337 € pour les étudiants en médecine (plan santé : effectifs concernés et rémunérations déjà versées sans source officielle ouverte), niches nommées par le programme sans coût officiel isolé à ce jour (avantages fiscaux de l'épargne retraite par capitalisation, du mécénat culturel, des LBO, des meublés touristiques et du kérosène : à chiffrer sur les dépenses fiscales officielles), assurance chômage dès le premier jour de travail et indemnisation dès la fin du contrat, abrogation de la loi « France Travail » (coût non publié), permis de conduire gratuit dans le service citoyen (coût moyen officiel d'un permis non ouvert), Sécurité sociale funéraire, statut d'aidant familial rémunéré, maintien à domicile pris en charge par la Sécurité sociale, allocation de soutien familial déconjugalisée et revalorisée, pensions alimentaires défiscalisées, emploi jeune de cinq ans, titularisation des contractuels (montants non publiés), taxe d'habitation progressive (80 % des ménages exonérés), taxe foncière progressive, contribution audiovisuelle progressive et cotisation sociale universelle (barèmes non publiés), rémunération au-dessus du seuil de pauvreté pour tous les élèves de l'enseignement professionnel dès 16 ans (franceinfo, 12/11/2026 ; garantie d'autonomie accessible dès 16 ans dans l'enseignement professionnel selon le plan « pauvreté » du 16/11/2026 : effectifs et articulation avec les aides existantes non publiés), plan « pauvreté » du 16/11/2026, paramètres et coûts non publiés : blocage des loyers, y compris commerciaux, et gel temporaire des remboursements de crédit dans l'« état d'urgence sociale », échelle mobile des salaires temporaire, coupures d'énergie interdites toute l'année (puissance minimale fixée par décret) et coupures d'accès aux réseaux vitaux interdites pour impayés, frais bancaires d'incident plafonnés (niveau non publié), stocks tampons alimentaires, expérimentation d'une Sécurité sociale de l'alimentation, guichets physiques à moins de 15 minutes et versement automatique des prestations, abrogation des dispositions de la loi pour le plein emploi qui conditionnent le RSA à une durée minimale d'activité et renforcent les sanctions, impôt sur le revenu à 14 tranches, de 0 à 70 %, avec garantie jusqu'à 4 000 € net par mois (barème publié dans l'amendement du groupe LFI au budget 2027, 7/10/2026, appliqué au simulateur ; recette annoncée de « plusieurs milliards d'euros », sans montant ni chiffrage indépendant de ce barème, réforme prévue « au cours du mandat »), plan « enfance » (19/11/2026) : 10 000 personnels de la protection judiciaire de la jeunesse recrutés en cinq ans (règle des recrutements publics : 10 000 × 58,7 k€ × 70 % ≈ 0,41 Md€, sous 1 Md€), 235 juges des enfants et 235 greffiers (≈ 0,02 Md€), recentralisation de l'aide sociale à l'enfance et prolongation de l'accompagnement des jeunes majeurs jusqu'à 25 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; coûts de l'extension et des moyens supplémentaires non établis), ratio moyen de 5 enfants par adulte en crèche (coût non publié), plan « féminisme » (site de campagne, lu le 26/11/2026), coûts non publiés : aide financière d'urgence aux victimes de violences conjugales portée à 1 337 € par mois au moins, IVG, contraception et protections périodiques gratuites, arrêt menstruel avec maintien du salaire, majoration des allocations familiales rétablie à 14 ans, aide médicale d'État intégrée au régime général de la Sécurité sociale (allocation de soutien familial et pensions alimentaires redites, déjà listées) ; prime compensatoire d'au moins 10 % du salaire brut quand l'employeur ne prouve pas l'égalité salariale : à la charge de l'employeur, sans dépense publique publiée ; plan « mer » (25/11/2026), coûts non publiés : électrification de tous les quais des ports d'ici 2030, flotte stratégique d'environ 1 million de tonnes (contrats garantis de 15 ans, aides remboursables), fonds national « érosion côtière », au moins 150 M€ de recettes du marché carbone européen réaffectés à la décarbonation du transport maritime dès 2027 (recette réaffectée, sous 1 Md€) ; nationalisations de l'atelier de réparation navale de Brest et, « si nécessaire », d'activités de GE Vernova : opérations financières, gratuité des premières quantités d'énergie « indispensables à une vie digne » (programme du 6/11/2026, redite le 26/11 : quantités non publiées), service public de la rénovation énergétique (26/11/2026 : moyens non publiés), plan Outre-mer : plafonner à 25 % les parts de marché des groupes de distribution, contrôler les tarifs aériens et réserver 50 % des recrutements publics à des recrutements locaux (effet budgétaire non établi) ; accord LFI–Les Écologistes : abandon du canal Seine-Nord et du Lyon–Turin, arrêt des petits réacteurs modulaires, moratoire sur Cigéo (aucune économie nette chiffrée), parc social d'un million de véhicules électriques (financement non publié)",
+    "missing": "pension minimale au niveau du SMIC, minimum vieillesse au seuil de pauvreté, recettes annoncées sans paramètre publié (chiffres du camp) : CVAE des grandes entreprises 3, taxe sur les multinationales 5, taxe Gafam 3,9, superprofits 5, rachats d'actions 2,5, crypto-actifs 1, bac professionnel en quatre ans (coût non publié), suppression de Parcoursup, livret A relevé à 30 000 € et rémunéré au moins à l'inflation, « Livret B » défiscalisé (coûts non publiés), plan d'urgence du groupe LFI pour l'éducation (1/09/2026) et plan « handicap » (1/12/2026) : AESH dans un nouveau corps de fonctionnaires de catégorie B, avec un service de 24 heures pour un temps plein et la titularisation des AESH en poste (effectifs et grille non publiés), régularisation des travailleurs, étudiants et parents d'enfants scolarisés sans papiers (nombre non publié ; effet sur les cotisations non chiffré), programme du 6/11/2026, coût non publié : suppression de la décote des pensions, arrêts maladie payés à 100 % et fin des jours de carence dans le secteur privé (indemnités journalières à 100 % et fin des trois jours de carence de la Sécurité sociale ; la partie agents publics est comptée dans la fiche « Arrêts maladie des agents publics payés à 100 % ») et auto-déclaration des arrêts de courte durée (durée non publiée), 35 heures et sixième semaine de congés payés (effet sur la fonction publique), cannabis légalisé sous monopole d'État (recette sans taux publié), crédit d'impôt par enfant et fin du quotient conjugal (paramètres non publiés), garantie d'autonomie pour chaque personne (plan « pauvreté » du 16/11/2026 : complément jusqu'au seuil de pauvreté selon la composition du foyer, 1 337 € pour une personne seule, RSA remplacé, versement automatique ; extension au-delà des jeunes sans calendrier publié ; aucun calcul officiel du même champ, déficit de revenu des ménages pauvres de 26 Md€ en 2023 selon l'OFCE, « plancher théorique », indicatif), exonération de droits de succession des héritages inférieurs à 150 000 €, 10 000 places d'EHPAD publics par an pendant cinq ans (coût public de fonctionnement par place : pas de source officielle ouverte), garantie d'emploi au SMIC revalorisé pour les chômeurs de longue durée volontaires (nombre de bénéficiaires et employeur non publiés), nationalisations et retours sur privatisations (autoroutes « en revenant sur les hausses de prix passées », aéroports, Française des jeux, ArcelorMittal France, Engie… : rachats = opérations financières ; baisse des péages et indemnités de fin de concession sans paramètre publié), dotation globale de fonctionnement des communes indexée sur l'inflation (transfert entre administrations, sans effet sur le solde public, même règle que la fraction de TVA aux communes de Retailleau), contrats d'études au SMIC dans toutes les formations paramédicales et garantie d'autonomie de 1 337 € pour les étudiants en médecine (plan santé : effectifs concernés et rémunérations déjà versées sans source officielle ouverte), niches nommées par le programme sans coût officiel isolé à ce jour (avantages fiscaux de l'épargne retraite par capitalisation, du mécénat culturel, des LBO, des meublés touristiques et du kérosène : à chiffrer sur les dépenses fiscales officielles), assurance chômage dès le premier jour de travail et indemnisation dès la fin du contrat, abrogation de la loi « France Travail » (coût non publié), permis de conduire gratuit dans le service citoyen (coût moyen officiel d'un permis non ouvert), Sécurité sociale funéraire, statut d'aidant familial rémunéré, maintien à domicile pris en charge par la Sécurité sociale, allocation de soutien familial déconjugalisée et revalorisée, pensions alimentaires défiscalisées, emploi jeune de cinq ans, titularisation des contractuels (montants non publiés), taxe d'habitation progressive (80 % des ménages exonérés), taxe foncière progressive, contribution audiovisuelle progressive et cotisation sociale universelle (barèmes non publiés), rémunération au-dessus du seuil de pauvreté pour tous les élèves de l'enseignement professionnel dès 16 ans (franceinfo, 12/11/2026 ; garantie d'autonomie accessible dès 16 ans dans l'enseignement professionnel selon le plan « pauvreté » du 16/11/2026 : effectifs et articulation avec les aides existantes non publiés), plan « pauvreté » du 16/11/2026, paramètres et coûts non publiés : blocage des loyers, y compris commerciaux, et gel temporaire des remboursements de crédit dans l'« état d'urgence sociale », échelle mobile des salaires temporaire, coupures d'énergie interdites toute l'année (puissance minimale fixée par décret) et coupures d'accès aux réseaux vitaux interdites pour impayés, frais bancaires d'incident plafonnés (niveau non publié), stocks tampons alimentaires, expérimentation d'une Sécurité sociale de l'alimentation, guichets physiques à moins de 15 minutes et versement automatique des prestations, abrogation des dispositions de la loi pour le plein emploi qui conditionnent le RSA à une durée minimale d'activité et renforcent les sanctions, impôt sur le revenu à 14 tranches, de 0 à 70 %, avec garantie jusqu'à 4 000 € net par mois (barème publié dans l'amendement du groupe LFI au budget 2027, 7/10/2026, appliqué au simulateur ; recette annoncée de « plusieurs milliards d'euros », sans montant ni chiffrage indépendant de ce barème, réforme prévue « au cours du mandat »), plan « enfance » (19/11/2026) : 10 000 personnels de la protection judiciaire de la jeunesse recrutés en cinq ans (règle des recrutements publics : 10 000 × 58,7 k€ × 70 % ≈ 0,41 Md€, sous 1 Md€), 235 juges des enfants et 235 greffiers (≈ 0,02 Md€), recentralisation de l'aide sociale à l'enfance et prolongation de l'accompagnement des jeunes majeurs jusqu'à 25 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; coûts de l'extension et des moyens supplémentaires non établis), ratio moyen de 5 enfants par adulte en crèche (coût non publié), plan « féminisme » (site de campagne, lu le 26/11/2026), coûts non publiés : aide financière d'urgence aux victimes de violences conjugales portée à 1 337 € par mois au moins, IVG, contraception et protections périodiques gratuites, arrêt menstruel avec maintien du salaire, majoration des allocations familiales rétablie à 14 ans, aide médicale d'État intégrée au régime général de la Sécurité sociale (allocation de soutien familial et pensions alimentaires redites, déjà listées) ; prime compensatoire d'au moins 10 % du salaire brut quand l'employeur ne prouve pas l'égalité salariale : à la charge de l'employeur, sans dépense publique publiée ; plan « mer » (25/11/2026), coûts non publiés : électrification de tous les quais des ports d'ici 2030, flotte stratégique d'environ 1 million de tonnes (contrats garantis de 15 ans, aides remboursables), fonds national « érosion côtière », au moins 150 M€ de recettes du marché carbone européen réaffectés à la décarbonation du transport maritime dès 2027 (recette réaffectée, sous 1 Md€) ; nationalisations de l'atelier de réparation navale de Brest et, « si nécessaire », d'activités de GE Vernova : opérations financières, gratuité des premières quantités d'énergie « indispensables à une vie digne » (programme du 6/11/2026, redite le 26/11 : quantités non publiées), service public de la rénovation énergétique (26/11/2026 : moyens non publiés), plan Outre-mer : plafonner à 25 % les parts de marché des groupes de distribution, contrôler les tarifs aériens et réserver 50 % des recrutements publics à des recrutements locaux (effet budgétaire non établi) ; accord LFI–Les Écologistes : abandon du canal Seine-Nord et du Lyon–Turin, arrêt des petits réacteurs modulaires, moratoire sur Cigéo (aucune économie nette chiffrée), parc social d'un million de véhicules électriques (financement non publié), plan « sport » (11/12/2026) : suppression de l'Agence nationale du sport, missions et personnels repris par l'État (agence nommée, missions reprises : 0, règle commune des agences), plan de rénovation et de construction d'équipements sportifs et soutien au fonctionnement des piscines (montants non publiés), recrutement de conseillers d'animation sportive et de conseillers techniques sportifs (nombre non publié), recettes annoncées sans taux publié (taxe sur les droits de retransmission élargie et rendue progressive, taxe sur la vente d'équipements sportifs, prélèvements relevés sur les paris sportifs, taxe sur les hauts transferts) ; plan « handicap » (1/12/2026) : pensions d'invalidité portées au niveau du SMIC (répartition des pensions concernées non publiée), prestation de compensation du handicap ouverte après 60 ans et besoins financés intégralement, statut de salarié pour les travailleurs des ESAT (coûts non publiés) ; plan « eau » (1/12/2026) : gratuité des premiers mètres cubes et suppression de l'abonnement (volumes et compensation aux services d'eau non publiés, même lecture que la gratuité des premières quantités d'énergie), fin des délégations au privé pour une gestion publique à 100 % (indemnités de fin de contrat non publiées), effectifs de la police de l'eau et des inspecteurs de l'environnement au moins triplés (effectif de départ non publié), fin du plafond des recettes des agences de l'eau et affectation de toutes les redevances (montant aujourd'hui reversé au budget général non publié par le plan), fonds de dépollution et taxe sur l'eau embouteillée exportée (taux non publiés) ; plan « laïcité » (8/12/2026) : abrogation du concordat d'Alsace-Moselle pour les cultes (« plus de 55 millions d'euros d'argent public par an » selon le plan : chiffre du camp, sous 1 Md€), abrogation de la loi Carle et fin des subventions facultatives des collectivités à l'investissement de l'enseignement privé (montant visé non publié ; les « plus de 12 milliards d'euros d'argent public par an » cités par le plan décrivent le financement de l'enseignement privé, non une économie annoncée), avantages fiscaux des cultes abrogés (liste et rendement non publiés), service public gratuit des obsèques (périmètre de la gratuité non publié) ; plan « condition animale » (8/12/2026) : TVA à 20 % pour les établissements à but lucratif qui reposent sur la captivité animale (assiette non publiée), fermeture des fermes-usines et sortie de l'élevage en cages (accompagnement non publié)",
     "n": 31,
     "cost": -282.9,
     "gain": 26.1,
@@ -7127,7 +7187,7 @@
    "name": "David Lisnard",
    "party": "Nouvelle Énergie",
    "poll": "18,1 %",
-   "summary": "Promet 80 Md€ d'économies la première année puis 200 Md€ par an, dont 60 % rendus en baisses de cotisations. Notre chiffrage : −77,8 Md€ par an en 2030, soit −2 517 € par ménage. Principal obstacle : la révision de la Constitution, pour le référendum élargi, les aides réservées après dix ans de résidence et les demandes d'asile dans les consulats.",
+   "summary": "Promet 80 Md€ d'économies la première année puis 200 Md€ par an, dont 60 % rendus en baisses de cotisations. Notre chiffrage : −78,5 Md€ par an en 2030, soit −2 540 € par ménage. Principal obstacle : la révision de la Constitution, pour le référendum élargi, les aides réservées après dix ans de résidence et les demandes d'asile dans les consulats.",
    "measures": [
     {
      "id": "depense",
@@ -8150,6 +8210,14 @@
        "low_md": -3.3,
        "high_md": -3.3,
        "url": "https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/ensemble/revaloriser-les-salaires-des-enseignants-de-10"
+      },
+      {
+       "source": "Nouvelle Énergie, entretien de David Lisnard à Valeurs actuelles (repris le 18/12/2026)",
+       "year": 2026,
+       "value": "« Je propose d’en affecter environ un milliard au handicap et au moins deux milliards au reste de la réforme, notamment aux rémunérations. »",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
       }
      ],
      "consensus": "isolé",
@@ -8182,7 +8250,7 @@
         "url": "https://www.senat.fr/rap/l25-139-313/l25-139-3137.html"
        }
       ],
-      "note": "Hausse liée par le candidat à une réorganisation et aux économies de son plan : financement non compté (même règle pour toutes les hausses des enseignants)."
+      "note": "Hausse liée par le candidat à une réorganisation et aux économies de son plan : financement non compté (même règle pour toutes les hausses des enseignants). Le 18/12/2026, le candidat dit affecter « au moins deux milliards » des économies liées à la baisse du nombre d'élèves « au reste de la réforme, notamment aux rémunérations » : une affectation de moyens, pas un chiffrage de la hausse de 20 % ; calcul inchangé."
      },
      "quiz_text": "Augmenter fortement le salaire des enseignants en cinq ans, contre une réorganisation de leur travail",
      "quiz_concret": "Les profs gagnent plus, avec des obligations revues.",
@@ -9361,6 +9429,51 @@
       "note": "L'annonce ne précise pas si le taux inclut les pensions. Le calcul ne suppose pas de recettes nouvelles pour financer cette hausse."
      },
      "quiz_text": "Porter l'effort de défense à 3 % du PIB en trois ans."
+    },
+    {
+     "id": "places_handicap",
+     "theme": "social",
+     "title": "20 000 places pour les enfants handicapés",
+     "proposal": "Prendre en charge 20 000 enfants handicapés de plus en structures spécialisées sur le quinquennat.",
+     "claimed": "Environ 1 Md€ par an, pris sur les économies liées à la baisse du nombre d'élèves",
+     "claimed_md": -1,
+     "estimates": [
+      {
+       "source": "Nouvelle Énergie, entretien de David Lisnard à Valeurs actuelles (repris le 18/12/2026)",
+       "year": 2026,
+       "value": "« Je veux un plan permettant de prendre en charge 20 000 enfants supplémentaires sur le quinquennat. Lorsque les économies liées à la démographie scolaire seront arrivées à plein régime, je propose d’y consacrer environ un milliard d’euros. »",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
+      }
+     ],
+     "consensus": "isolé",
+     "verdict": "sous_conditions",
+     "obstacle": "Par les lois de financement de la Sécurité sociale ; places à ouvrir avec les agences régionales de santé et les gestionnaires d'établissements ; professionnels à former et recruter.",
+     "claude": {
+      "id": "places_handicap",
+      "central": -0.72,
+      "low": -1.03,
+      "high": -0.51,
+      "method": "ascendant",
+      "formula": "Règle des places, comme pour les prisons et les crèches : coût public annuel d'une place × nombre de places × 70 % en 2030 pour un plan étalé sur le mandat. Coût moyen annuel d'une place d'institut médico-éducatif, financé par l'Assurance maladie : 51 314 € en 2023 ; 20 000 × 51 314 € = 1,03 Md€ ; × 70 % ≈ −0,72 Md€. Borne basse : plan entier en 2030 (−1,03) ; borne haute : la moitié des places ouvertes (−0,51).",
+      "inputs": [
+       {
+        "label": "Plan sur le quinquennat",
+        "value": "« Je veux un plan permettant de prendre en charge 20 000 enfants supplémentaires sur le quinquennat. Lorsque les économies liées à la démographie scolaire seront arrivées à plein régime, je propose d’y consacrer environ un milliard d’euros. »",
+        "source": "Nouvelle Énergie, entretien de David Lisnard à Valeurs actuelles (repris le 18/12/2026)",
+        "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
+       },
+       {
+        "label": "Coût annuel d'une place et financement",
+        "value": "« Le financement des IME est inscrit au sein de l’objectif national de dépenses d’assurance maladie (Ondam) » ; « Le coût moyen annuel par place d’IME s’élève à 51 314 € en 2023 »",
+        "source": "IGAS, « Les instituts médico-éducatifs au défi de la transformation de l’offre » (février 2026), § 41-42",
+        "url": "https://igas.gouv.fr/sites/igas/files/2026-02/Rapport%20Igas%20%28IME%29.pdf"
+       }
+      ],
+      "note": "« Structures spécialisées » lues comme des places d'institut médico-éducatif : la question posée au candidat porte sur ces instituts, dont il cite les 75 700 places et le délai d'attente de 21 mois ; il veut aussi développer les classes Ulis, sans nombre. Coût de 2023 non revalorisé ; pas de coût de construction publié. Le financement annoncé, les économies liées à la baisse du nombre d'élèves, n'est pas compté, comme les redéploiements du même type de Retailleau et d'Attal."
+     },
+     "quiz_text": "Prendre en charge 20 000 enfants handicapés de plus en structures spécialisées sur le quinquennat."
     }
    ],
    "total": {
@@ -9370,13 +9483,13 @@
     "high_md": null
    },
    "claude_total": {
-    "sum": -77.8,
-    "p10": -92.6,
-    "p90": -71.8,
-    "realsum": -79.0,
-    "missing": "reste du plan de 200 Md€ non ventilé, transition vers la capitalisation, décentralisation, « flat tax universelle » sur tous les revenus du capital, revenus fonciers compris (taux de 25 % rapporté par Le Figaro le 7/11/2026, sans citation du candidat ni document du parti qui le donne ; niches supprimées en contrepartie non publiées), plan de remise à niveau de la police sur dix ans et budget de la justice porté à la moyenne européenne (montants non publiés), nouveaux centres de rétention (places non publiées), impôt résidentiel universel payé par tous les habitants (taux, assiette et baisses en contrepartie non publiés), réforme de l'assurance chômage pour réduire les dépenses (non détaillée), budgets revus « à partir de zéro » (montant non publié), simplification des taux de TVA (tribune du 16/04/2026 : taux non publiés), fin des quotas de logements sociaux (article 55 de la loi SRU) : économie qui dépend d'une baisse supposée de la construction, non comptée, à confirmer en 2026 : charges supprimées pour les employeurs à domicile au niveau du SMIC et charges patronales négatives pour l'embauche d'allocataires du RSA depuis plus de deux ans (page de programme sans date de rédaction), privatisation de France 2 et réorganisation de l'audiovisuel public (cession : opération financière ; effet annuel non publié, même lecture que l'audiovisuel de Retailleau et de Zemmour), projets d'énergies renouvelables ramenés au droit commun (effet sur les charges de service public de l'énergie non publié), fin des régimes spéciaux et convergence des règles de retraite du public et du privé (tribune du 17/11/2026 : paramètres non publiés), socle de pension autour de 1 200 € par mois (page du parti, 16/10/2026 : financement non publié), libre choix entre Assurance maladie et assureur à but non lucratif, avec couverture obligatoire sans sélection (18 Md€ de surcoût attribués à la double gestion selon le candidat, pas d'économie nette vérifiée) ; cotisations supprimées douze mois pour les jeunes entrepreneurs (public et assiette non publiés)",
-    "n": 15,
-    "cost": -92.9,
+    "sum": -78.5,
+    "p10": -93.1,
+    "p90": -72.5,
+    "realsum": -79.7,
+    "missing": "reste du plan de 200 Md€ non ventilé, transition vers la capitalisation, décentralisation, « flat tax universelle » sur tous les revenus du capital, revenus fonciers compris (taux de 25 % rapporté par Le Figaro le 7/11/2026, sans citation du candidat ni document du parti qui le donne ; niches supprimées en contrepartie non publiées), plan de remise à niveau de la police sur dix ans et budget de la justice porté à la moyenne européenne (montants non publiés), nouveaux centres de rétention (places non publiées), impôt résidentiel universel payé par tous les habitants (taux, assiette et baisses en contrepartie non publiés), réforme de l'assurance chômage pour réduire les dépenses (non détaillée), budgets revus « à partir de zéro » (montant non publié), simplification des taux de TVA (tribune du 16/04/2026 : taux non publiés), fin des quotas de logements sociaux (article 55 de la loi SRU) : économie qui dépend d'une baisse supposée de la construction, non comptée, à confirmer en 2026 : charges supprimées pour les employeurs à domicile au niveau du SMIC et charges patronales négatives pour l'embauche d'allocataires du RSA depuis plus de deux ans (page de programme sans date de rédaction), privatisation de France 2 et réorganisation de l'audiovisuel public (cession : opération financière ; effet annuel non publié, même lecture que l'audiovisuel de Retailleau et de Zemmour), projets d'énergies renouvelables ramenés au droit commun (effet sur les charges de service public de l'énergie non publié), fin des régimes spéciaux et convergence des règles de retraite du public et du privé (tribune du 17/11/2026 : paramètres non publiés), socle de pension autour de 1 200 € par mois (page du parti, 16/10/2026 : financement non publié), libre choix entre Assurance maladie et assureur à but non lucratif, avec couverture obligatoire sans sélection (18 Md€ de surcoût attribués à la double gestion selon le candidat, pas d'économie nette vérifiée) ; cotisations supprimées douze mois pour les jeunes entrepreneurs (public et assiette non publiés), économies liées à la baisse du nombre d'élèves, « environ six milliards d'euros » à l'horizon 2032 à encadrement constant selon le candidat (entretien à Valeurs actuelles repris par son parti le 18/12/2026 : chiffre du camp, sans nombre de postes ni chiffrage indépendant ; environ 1 Md€ en serait affecté au handicap et au moins 2 Md€ aux rémunérations et au reste de la réforme de l'école), automatisation de France Travail, « plus d'un milliard en dix-huit mois » selon le candidat (postes non publiés ; s'il s'agit de postes publics, ils sont déjà compris dans les 450 000 postes en moins)",
+    "n": 16,
+    "cost": -93.6,
     "gain": 15.1,
     "confirm": []
    },
@@ -10912,11 +11025,19 @@
        "low_md": null,
        "high_md": null,
        "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+      },
+      {
+       "source": "Campagne de Raphaël Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre 2026), p. 11",
+       "year": 2026,
+       "value": "« Un pass mobilité à 1 € par jour pour les moins de 25 ans : trains et transports urbains. »",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf"
       }
      ],
      "consensus": "isolé",
      "verdict": "sous_conditions",
-     "obstacle": "Par les lois de finances et une loi de programmation écologique ; une partie engagée par les collectivités (contrat avec les régions, plan « droit à la fraîcheur ») : mise en œuvre avec elles ; ventilation par poste et par année non publiée.",
+     "obstacle": "Par les lois de finances et une loi de programmation écologique ; une partie engagée par les collectivités (contrat avec les régions, plan « droit à la fraîcheur ») : mise en œuvre avec elles ; pass mobilité des moins de 25 ans : accord des régions, pour les trains régionaux, et des autorités organisatrices des transports urbains, trains concernés non publiés ; ventilation par poste et par année non publiée.",
      "claude": {
       "id": "plan_ecologique",
       "central": -42.9,
@@ -10950,7 +11071,7 @@
         "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
        }
       ],
-      "note": "Le livret présente les 200 Md€ comme l'investissement public du programme (« Nous investirons ») sans en séparer une part déjà prévue ni publier de ventilation par poste ou par année : comptés comme dépense du programme (une enveloppe vaut son montant) ; une part déjà prévue, si elle était publiée, serait retirée (même règle que le plan IA de Retailleau, compté pour sa seule part nouvelle). Pompes à chaleur, Pass Mobilité Durable Jeunes, 5 000 lignes de covoiturage, rénovation des écoles, droit à la fraîcheur : compris dans le plan, sans coût à part. Financement annoncé : contribution exceptionnelle de 5 % des patrimoines de plus de 100 M€ (taux et seuil rapportés par Public Sénat et l'AFP ; 50 Md€ selon le camp), levée une seule année : recette ponctuelle, aucun effet sur le solde de 2030, non comptée ; taxe sur les superprofits et grand emprunt au niveau européen : non comptés. Objectif de stabilisation de la dette à l'horizon 2032 : sans ratio publié, non compté. D'autres mesures « pour la durée du quinquennat » et une seconde partie (biodiversité, eau, agriculture, santé) sont annoncées."
+      "note": "Le livret présente les 200 Md€ comme l'investissement public du programme (« Nous investirons ») sans en séparer une part déjà prévue ni publier de ventilation par poste ou par année : comptés comme dépense du programme (une enveloppe vaut son montant) ; une part déjà prévue, si elle était publiée, serait retirée (même règle que le plan IA de Retailleau, compté pour sa seule part nouvelle). Pompes à chaleur, Pass Mobilité Durable Jeunes, 5 000 lignes de covoiturage, rénovation des écoles, droit à la fraîcheur : compris dans le plan, sans coût à part. Financement annoncé : contribution exceptionnelle de 5 % des patrimoines de plus de 100 M€ (taux et seuil rapportés par Public Sénat et l'AFP ; 50 Md€ selon le camp), levée une seule année : recette ponctuelle, aucun effet sur le solde de 2030, non comptée ; taxe sur les superprofits et grand emprunt au niveau européen : non comptés. Objectif de stabilisation de la dette à l'horizon 2032 : sans ratio publié, non compté. D'autres mesures « pour la durée du quinquennat » et une seconde partie (biodiversité, eau, agriculture, santé) sont annoncées. Le cahier de campagne de décembre 2026 donne le périmètre du pass mobilité à 1 € par jour : « trains et transports urbains » ; les trains concernés ne sont pas publiés."
      },
      "quiz_text": "Investir 200 Md€ d'argent public sur le quinquennat pour sortir des énergies fossiles : chèque énergie, leasing social, un million de pompes à chaleur à 1 € par jour, transports du quotidien, rénovation de 4 000 écoles primaires par an, plan « droit à la fraîcheur », sécurité civile ; loi de programmation écologique."
     }
@@ -10966,7 +11087,7 @@
     "p10": -114.8,
     "p90": -64.8,
     "realsum": -86.0,
-    "missing": "hôpital, baisse des effectifs par classe, stages payés au moins 1 000 €/mois (coût public sous 1 Md€, surtout à la charge des employeurs), séjour collectif garanti à chaque enfant (paramètres non publiés), annulation des 1 588 suppressions nettes de postes d'enseignants du projet de budget 2027 (règle des recrutements publics : 1 588 × 58,7 k€ ≈ 0,1 Md€, sous 1 Md€), régularisation d'environ 300 000 travailleurs sans papiers (28/10/2026 : effet sur les cotisations non chiffré, paramètres non publiés), livret « Révolution écologique » (9/11/2026) : contribution exceptionnelle pour l'investissement climatique (5 % des patrimoines de plus de 100 M€ selon Public Sénat et l'AFP, puis le candidat : « contribution exceptionnelle », « plus de 100 millions d'euros », « pour l'investissement climatique à hauteur de 5% », franceinfo, 19/11/2026, cité par Capital ; 50 Md€ selon le camp, une seule année : recette ponctuelle levée avant 2030, sans effet sur le solde de 2030), fin des exonérations sur le carburant des vols intérieurs et hausse de la taxe sur les billets d'avion (taux non publiés), Livret A au plafond doublé, fusionné avec le LDDS et rémunéré à 2,5 % (effet sur les finances publiques : aucune base officielle ouverte), moratoire sur les hausses de taxes sur l'électricité et prix garanti sous l'inflation (mécanisme non publié), taxe sur les superprofits pétroliers et gaziers et grand emprunt au niveau européen (accord d'autres États), petites retraites revalorisées au-dessus de l'inflation (débat TF1-LCI, 16/11/2026 : seuil et niveau non publiés ; même lecture que les « toutes petites retraites » d'Attal), 3 000 enfants à la rue logés en trois semaines (débat TF1-LCI, 16/11/2026 : moyens et coût non publiés), cadre budgétaire pluriannuel de cinq ans pour les associations et statut des bénévoles (16/11/2026 : montant non publié)",
+    "missing": "hôpital, baisse des effectifs par classe, stages payés au moins 1 000 €/mois (coût public sous 1 Md€, surtout à la charge des employeurs), « Colo pour tous », un séjour collectif garanti à chaque enfant (cahier de campagne de décembre 2026 : âge, durée et prise en charge non publiés), annulation des 1 588 suppressions nettes de postes d'enseignants du projet de budget 2027 (règle des recrutements publics : 1 588 × 58,7 k€ ≈ 0,1 Md€, sous 1 Md€), régularisation d'environ 300 000 travailleurs sans papiers (28/10/2026 : effet sur les cotisations non chiffré, paramètres non publiés), livret « Révolution écologique » (9/11/2026) : contribution exceptionnelle pour l'investissement climatique (5 % des patrimoines de plus de 100 M€ selon Public Sénat et l'AFP, puis le candidat : « contribution exceptionnelle », « plus de 100 millions d'euros », « pour l'investissement climatique à hauteur de 5% », franceinfo, 19/11/2026, cité par Capital ; 50 Md€ selon le camp, une seule année : recette ponctuelle levée avant 2030, sans effet sur le solde de 2030), fin des exonérations sur le carburant des vols intérieurs et hausse de la taxe sur les billets d'avion (taux non publiés), Livret A au plafond doublé, fusionné avec le LDDS et rémunéré à 2,5 % (effet sur les finances publiques : aucune base officielle ouverte), moratoire sur les hausses de taxes sur l'électricité et prix garanti sous l'inflation (mécanisme non publié), taxe sur les superprofits pétroliers et gaziers et grand emprunt au niveau européen (accord d'autres États), petites retraites revalorisées au-dessus de l'inflation (débat TF1-LCI, 16/11/2026 : seuil et niveau non publiés ; même lecture que les « toutes petites retraites » d'Attal), 3 000 enfants à la rue logés en trois semaines (débat TF1-LCI, 16/11/2026 : moyens et coût non publiés), cadre budgétaire pluriannuel de cinq ans pour les associations et statut des bénévoles (16/11/2026 : montant non publié), fonds souverain pour l'IA et marchés publics réservés aux IA européennes (cahier de campagne de décembre 2026 : montant non publié)",
     "n": 9,
     "cost": -86.0,
     "gain": 0,
@@ -14841,7 +14962,7 @@
    "name": "Éric Zemmour",
    "party": "Reconquête",
    "poll": "3,4 %",
-   "summary": "Promet 280 Md€ d'économies par an dès 2032, la suppression de la CSG sur les revenus d'activité et des impôts de production, la fin des droits de succession en ligne directe, une assurance chômage limitée à un an, des aides réservées aux Français et l'expulsion des étrangers au chômage depuis plus de six mois. Notre chiffrage : −103,1 Md€ par an en 2030, soit −3 336 € par ménage. Principal obstacle : la révision de la Constitution, pour les aides réservées aux Français et la fin du regroupement familial.",
+   "summary": "Promet 280 Md€ d'économies par an dès 2032, la suppression de la CSG sur les revenus d'activité et des impôts de production, la fin des droits de succession en ligne directe, une assurance chômage limitée à un an, des aides réservées aux Français et l'expulsion des étrangers au chômage depuis plus de six mois. Notre chiffrage : −97,2 Md€ par an en 2030, soit −3 145 € par ménage. Principal obstacle : la révision de la Constitution, pour les aides réservées aux Français et la fin du regroupement familial.",
    "measures": [
     {
      "id": "remigration",
@@ -15962,10 +16083,10 @@
     {
      "id": "accise",
      "theme": "fiscalite",
-     "title": "Taxes sur les carburants −40 c/l",
-     "proposal": "Baisser de 40 centimes par litre les taxes sur les carburants (site du candidat ; « 40 centimes par litre », JDD, 15/11/2026 ; lu TVA comprise), financé selon le candidat par des économies ; en mai 2026, baisse d'un tiers de l'accise.",
-     "claimed": "Non chiffré pour 40 centimes ; 12 Md€/an pour la baisse d'un tiers (combienjegagne.fr, mai 2026)",
-     "claimed_md": null,
+     "title": "Taxe sur les carburants baissée d'un tiers",
+     "proposal": "Baisser d'un tiers l'accise sur les carburants, financé selon le candidat par des économies ; il annonce 40 centimes de moins par litre.",
+     "claimed": "12 Md€ par an (« Ça coûtera 12 milliards », É. Zemmour, CNews et Europe 1, 26/11/2026)",
+     "claimed_md": -12,
      "estimates": [
       {
        "source": "Europe 1 (direct du 19/05/2026) ; combienjegagne.fr (lié depuis parti-reconquete.fr)",
@@ -15990,6 +16111,22 @@
        "low_md": null,
        "high_md": null,
        "url": "https://www.capital.fr/economie-politique/carburant-a-40-centimes-de-moins-le-litre-eric-zemmour-promet-aussi-10-de-revenus-en-plus-pour-tous-1531862"
+      },
+      {
+       "source": "Europe 1, « Objectif Élysée 2027 » avec É. Zemmour (CNews et Europe 1, 26/11/2026)",
+       "year": 2026,
+       "value": "« Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre. Ça coûtera 12 milliards »",
+       "low_md": -12,
+       "high_md": -12,
+       "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655"
+      },
+      {
+       "source": "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)",
+       "year": 2026,
+       "value": "Baisse comptée par litre : 0,40 € pour l'essence, 0,39 € pour le gazole.",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://www.ericzemmour.fr/simulateur"
       }
      ],
      "consensus": "isolé",
@@ -15997,12 +16134,24 @@
      "obstacle": "Par la loi de finances ; financement non précisé dans la mesure.",
      "claude": {
       "id": "accise",
-      "central": -14.5,
-      "low": -15.4,
-      "high": -12.7,
+      "central": -8.6,
+      "low": -11.2,
+      "high": -7.6,
       "method": "ascendant",
-      "formula": "Paramètre le plus récent publié par le candidat (site de campagne, 2026) : 40 c€ par litre de « taxes », lus TVA comprise, soit 33,3 c€ d'accise hors TVA (40 / 1,2), sous le tarif 2026 du gazole (60,75 €/hl) et des essences (67,02 à 69,02) : pas de plafonnement. Même base que la fiche précédente et que la TICPE de Le Pen : volumes 2025 (gazole 32 Mm³, dont 7,6 Mm³ remboursés aux poids lourds et 0,8 Mm³ aux autocars ; essences 15,6 Mm³). Gazole non remboursé 23,6 Mm³ × 33,33 €/hl = 7,87 ; poids lourds : le tarif national (27,42) passe sous leur tarif net (45,19), perte 17,77 €/hl × 7,57 Mm³ = 1,35 ; autocars : tarif net 39,19, perte 11,77 €/hl × 0,8 Mm³ = 0,09 ; essences 15,6 Mm³ × 33,33 €/hl = 5,20 ; total 14,51 aux tarifs normaux. Calage sur les recettes 2025 publiées (CPO 27,2 / 28,7 aux tarifs normaux = 0,948 ; tarifs réduits E85, B100, Corse, taxis) : 13,75 ; + TVA sur la part qui n'est pas payée par les entreprises (63 %), à 20 % : 1,73 ; moins l'impôt sur les sociétés récupéré sur la part payée par les entreprises (37 %, SDES ; 20 %, règle commune) : 1,02 → ≈ −14,5. Borne haute : accise seule, nette de l'impôt sur les sociétés (−12,7) ; borne basse : sans calage, impôt sur les sociétés au taux de 17,5 % (−15,4)",
+      "formula": "Mécanisme donné par le candidat le 26/11/2026 : un tiers de l'accise. Même base que la TICPE de Le Pen : volumes 2025 (gazole 32 Mm³, dont 7,6 Mm³ remboursés aux poids lourds et 0,8 Mm³ aux autocars ; essences 15,6 Mm³) × tarifs 2026 (gazole 60,75 €/hl ; SP95-E5 69,02 et E10 67,02, moyenne 68,02). Un tiers : gazole non remboursé 23,6 Mm³ × 20,25 €/hl = 4,78 ; poids lourds : le tarif national (40,50) passe sous leur tarif net (45,19), perte 4,69 €/hl × 7,57 Mm³ = 0,36 ; autocars : tarif net (39,19) inchangé, 0 ; essences 15,6 Mm³ × 22,67 €/hl = 3,54 ; total 8,67 aux tarifs normaux. Calage sur les recettes 2025 publiées (CPO 27,2 / 28,7 aux tarifs normaux = 0,948 ; tarifs réduits E85, B100, Corse, taxis) : 8,22 ; + TVA sur la part qui n'est pas payée par les entreprises (63 %), à 20 % : 1,04 ; moins l'impôt sur les sociétés récupéré sur la part payée par les entreprises (37 %, SDES ; 20 %, règle commune) : 0,61 → ≈ −8,6. Borne haute : accise seule, nette de l'impôt sur les sociétés (−7,6) ; borne basse : chiffre du candidat (−12), net au taux de 17,5 % sur 37 % (−11,2)",
       "inputs": [
+       {
+        "label": "Mécanisme et coût donnés par le candidat (26/11/2026)",
+        "value": "« Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre. Ça coûtera 12 milliards »",
+        "source": "Europe 1, « Objectif Élysée 2027 » avec É. Zemmour (CNews et Europe 1, 26/11/2026)",
+        "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655"
+       },
+       {
+        "label": "Baisse par litre comptée par le simulateur du candidat",
+        "value": "0,40 € par litre d'essence, 0,39 € par litre de gazole",
+        "source": "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)",
+        "url": "https://www.ericzemmour.fr/simulateur"
+       },
        {
         "label": "Priorité n° 4 du site de campagne (« Dépenser moins pour taxer moins »), page sans date lue le 11/11/2026, après la déclaration de candidature du 10/11",
         "value": "« 10 % de hausse de revenus pour tous les actifs avec la suppression de la CSG, 40 centimes de baisse de taxes sur les carburants, la fin des droits de succession et de l’impôt sur la fortune. »",
@@ -16040,10 +16189,10 @@
         "url": "https://www.douane.gouv.fr/sites/default/files/ba_files/da/2026-02/BOD%20DetT%20mars%202026.pdf"
        },
        {
-        "label": "Coût annoncé (baisse d'un tiers, mai 2026)",
-        "value": "12 Md€ de manque à gagner",
-        "source": "combienjegagne.fr (camp)",
-        "url": "https://combienjegagne.fr/"
+        "label": "Ancienne décomposition (site signé Sarah Knafo, novembre 2026, copie archivée)",
+        "value": "« Baisser l’accise d’un tiers : 27 centimes de moins par litre d’essence, 24 centimes par litre de gazole. Supprimer les certificats d’économie d’énergie (CEE) : 15 centimes de moins par litre. » « Total : de 39 à 42 centimes d’économie par litre de carburant. » « La baisse de l’accise : 12 milliards d’euros de manque à gagner pour l’État. »",
+        "source": "combienjegagne.fr (camp) (copie archivée)",
+        "url": "https://web.archive.org/web/20261111200040/https://combienjegagne.fr/"
        },
        {
         "label": "Suppression de la C3S (Conseil des prélèvements obligatoires)",
@@ -16058,10 +16207,10 @@
         "url": "https://www.statistiques.developpement-durable.gouv.fr/la-fiscalite-environnementale-en-france-etat-des-connaissances-en-2025"
        }
       ],
-      "note": "Le site du candidat (2026) écrit « 40 centimes de baisse de taxes sur les carburants », à la place de la baisse d'un tiers de l'accise (Europe 1, 19/05/2026 : −27 c€ par litre d'essence, −24 c€ de gazole, TVA comprise) : l'unité, d'abord non écrite, est confirmée par le candidat (« 40 centimes par litre », JDD, 15/11/2026, cité par Capital) ; lue TVA comprise (« taxes », liste non publiée) ; le chiffre du camp (12 Md€) portait sur la baisse d'un tiers et n'est plus repris. Aucun chiffrage indépendant ; base 2025 non projetée en 2030 ; le chiffre de 24,8 Md€ (attribué à la Cour des comptes sans référence) est retiré (baisse de la consommation de carburants non comptée). Fin des certificats d'économies d'énergie, proposée en même temps (pétition de Reconquête) : fiche à part (−0,9). Les taux restent au-dessus des minima de la directive 2003/96 : une loi de finances suffit. Impôt sur les sociétés récupéré et TVA (règle commune des prélèvements déductibles) : l'accise payée par les entreprises est déductible de leur bénéfice, et la TVA qui s'y ajoute est récupérée par elles ; leur part est prise à 37 %, part des taxes sur l'énergie payée par les branches d'activité en 2023 (SDES, répartition stable depuis 2018), aucune part propre aux carburants n'étant publiée ; la même chez Le Pen et Zemmour, pour la TVA comme pour l'impôt sur les sociétés."
+      "note": "Le candidat annonce 40 centimes de moins par litre (site de campagne ; JDD, 15/11/2026) et dit les obtenir en supprimant un tiers de l'accise (« Je supprime un tiers de l'assise sur l'essence et ça fait une baisse de 40 centimes par litre », CNews et Europe 1, 26/11/2026). La fiche compte donc le tiers de l'accise : c'est la condition écrite au registre de suivi le 16/11/2026 (si le candidat reprend le tiers de l'accise, la fiche y revient) ; la fin des certificats d'économies d'énergie garde sa propre fiche. Lecture, non retenue comme preuve : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 (gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (site signé Sarah Knafo, novembre 2026) donnait 27 + 15 = 42 c€ pour l'essence et 24 + 15 = 39 pour le gazole. Du 11/11 au 22/12/2026, la fiche comptait 40 c€ d'accise et de TVA (−14,5 Md€), lecture faite avant que le candidat ne donne le mécanisme. Aucun chiffrage indépendant ; base 2025 non projetée en 2030 ; le chiffre de 24,8 Md€ (attribué à la Cour des comptes sans référence) est retiré (baisse de la consommation de carburants non comptée). Fin des certificats d'économies d'énergie, proposée en même temps (pétition de Reconquête) : fiche à part (−0,9). Les taux restent au-dessus des minima de la directive 2003/96 : une loi de finances suffit. Impôt sur les sociétés récupéré et TVA (règle commune des prélèvements déductibles) : l'accise payée par les entreprises est déductible de leur bénéfice, et la TVA qui s'y ajoute est récupérée par elles ; leur part est prise à 37 %, part des taxes sur l'énergie payée par les branches d'activité en 2023 (SDES, répartition stable depuis 2018), aucune part propre aux carburants n'étant publiée ; la même chez Le Pen et Zemmour, pour la TVA comme pour l'impôt sur les sociétés."
      },
-     "quiz_text": "Baisser fortement les taxes sur les carburants",
-     "quiz_concret": "Le litre d'essence ou de gazole coûte environ 40 centimes de moins.",
+     "quiz_text": "Baisser d'un tiers la taxe sur les carburants",
+     "quiz_concret": "Le litre d'essence ou de gazole coûte environ 25 centimes de moins.",
      "quiz_plus": "Les ruraux dépensent près de deux fois plus en carburant que les citadins : 1 855 € contre 981 € en 2022.",
      "quiz_moins": "Les plus aisés y gagnent le plus en euros : 64 à 115 €, contre 29 à 48 € pour les plus modestes en 2022.",
      "quiz_preuve_pour": "solide",
@@ -16912,12 +17061,12 @@
      "claimed_md": 0,
      "estimates": [
       {
-       "source": "combienjegagne.fr (camp, lié depuis parti-reconquete.fr)",
+       "source": "combienjegagne.fr (camp, lié depuis parti-reconquete.fr) (copie archivée)",
        "year": 2026,
        "value": "« La suppression des CEE : sans impact sur les comptes publics. »",
        "low_md": null,
        "high_md": null,
-       "url": "https://combienjegagne.fr/"
+       "url": "https://web.archive.org/web/20261111200040/https://combienjegagne.fr/"
       }
      ],
      "consensus": "isolé",
@@ -16968,7 +17117,7 @@
         "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14453.pdf"
        }
       ],
-      "note": "Proposée avec la baisse de l'accise sur les carburants (fiche à part). Coût moyen officiel sur 2022-2025 : 7 c€ TTC par litre de carburant (réponse du Gouvernement publiée au JO le 30/06/2026) ; plus élevé en 2026 (obligation relevée), sans chiffre officiel par litre (15 à 17 c€ selon l'Ufip, chiffre professionnel). Simulateur : −7 c€ par litre, la même hypothèse chez Retailleau et Zemmour."
+      "note": "Proposée avec la baisse de l'accise sur les carburants (fiche à part). Coût moyen officiel sur 2022-2025 : 7 c€ TTC par litre de carburant (réponse du Gouvernement publiée au JO le 30/06/2026) ; plus élevé en 2026 (obligation relevée), sans chiffre officiel par litre (15 à 17 c€ selon l'Ufip, chiffre professionnel). Simulateur : −7 c€ par litre, la même hypothèse chez Retailleau et Zemmour. Le camp du candidat compte 15 c€ par litre de carburant et environ 1 centime par kWh d'électricité (site signé Sarah Knafo, 2026) : chiffres du camp, non repris."
      },
      "quiz_text": "Supprimer les certificats d'économies d'énergie, dont le coût est ajouté aux factures d'énergie",
      "quiz_concret": "Les fournisseurs d'énergie n'ont plus à financer des travaux d'isolation ou de chauffage ; ce coût sort des factures.",
@@ -17386,6 +17535,60 @@
       ]
      },
      "quiz_fam": "philippe.chomage"
+    },
+    {
+     "id": "taxes_electricite",
+     "theme": "energie",
+     "title": "Baisse des taxes sur l'électricité",
+     "proposal": "Baisser les taxes sur l'électricité : 4,8 centimes de moins par kilowattheure selon le simulateur du site de campagne.",
+     "claimed": "Non chiffré par le camp",
+     "claimed_md": null,
+     "estimates": [
+      {
+       "source": "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)",
+       "year": 2026,
+       "value": "« La CSG qui disparaît de votre fiche de paye, la baisse des taxes sur le carburant et la baisse des taxes sur l’électricité. » Baisse comptée : 0,048 € par kWh, pour la facture du logement comme pour la recharge d'une voiture électrique.",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://www.ericzemmour.fr/simulateur"
+      },
+      {
+       "source": "Direction du budget, PLF 2027, Voies et moyens I, p. 37 (ligne 1503)",
+       "year": 2026,
+       "value": "Accise nette sur l’électricité, part État : 5,4 Md€ en 2025, 4,4 en prévision révisée 2026 et 5,1 en 2027.",
+       "low_md": null,
+       "high_md": null,
+       "url": "https://www.budget.gouv.fr/documentation/file-download/34339"
+      }
+     ],
+     "consensus": "isolé",
+     "verdict": "faisable",
+     "obstacle": "Par la loi de finances ; financement non précisé dans la mesure ; taxes visées et consommateurs concernés non publiés.",
+     "claude": {
+      "id": "taxes_electricite",
+      "central": 0,
+      "low": 0,
+      "high": 0,
+      "method": "ascendant",
+      "formula": "Paramètre non publié : le site donne une baisse par kilowattheure, sans dire quelles taxes baissent (accise, autres contributions, TVA) ni pour quels consommateurs (ménages seuls ou entreprises aussi). La perte de recettes ne peut pas être calculée.",
+      "inputs": [
+       {
+        "label": "Baisse comptée par le simulateur du candidat",
+        "value": "0,048 € de moins par kWh (calcul relevé le 22/12/2026)",
+        "source": "Site de campagne d'Éric Zemmour, « Simulateur de pouvoir d'achat », signé « Éric Zemmour et Sarah Knafo » (calcul relevé le 22/12/2026)",
+        "url": "https://www.ericzemmour.fr/simulateur"
+       },
+       {
+        "label": "Accise sur l'électricité, prévision 2027",
+        "value": "Accise brute 10,3 Md€ ; transferts aux collectivités territoriales −2,5 ; autres transferts −2,5 ; remboursements et dégrèvements −0,2 ; part de l'État nette 5,1 Md€",
+        "source": "Direction du budget, PLF 2027, Voies et moyens I, p. 37 (ligne 1503)",
+        "url": "https://www.budget.gouv.fr/documentation/file-download/34339"
+       }
+      ],
+      "note": "Fourchette indicative, même calcul que la part de l'État supprimée par Lisnard (part des entreprises 37 %, impôt sur les sociétés récupéré à 20 %, TVA perdue sur les 63 % restants : × 1,052) : de −5,4 Md€ (part de l'État de l'accise, 5,1 Md€) à −10,8 Md€ (accise entière, 10,3 Md€, parts des collectivités comprises). La baisse des taxes est distincte de la fin des certificats d'économies d'énergie (fiche à part). Simulateur : gain non calculé, le profil ne distingue pas l'électricité du gaz.",
+      "nc": true
+     },
+     "quiz_text": "Baisser les taxes sur l'électricité : 4,8 centimes de moins par kilowattheure selon le simulateur du site de campagne."
     }
    ],
    "total": {
@@ -17437,16 +17640,17 @@
      "apl": "fr"
     },
     "tous": [
-     "Fin de MaPrimeRénov' : plus d'aide de l'État pour isoler un logement ou changer de chauffage."
+     "Fin de MaPrimeRénov' : plus d'aide de l'État pour isoler un logement ou changer de chauffage.",
+     "Baisse des taxes sur l'électricité : gain non calculé ici, le profil ne distingue pas l'électricité du gaz."
     ],
     "accise_carburant": {
-     "essence": 0.3333,
-     "gazole": 0.3333,
-     "note": "Taxe sur les carburants baissée de 40 c€ par litre (« 40 centimes par litre », JDD, 15/11/2026 ; lue TVA comprise) : −33,3 c€ par litre hors TVA"
+     "essence": 0.2301,
+     "gazole": 0.2025,
+     "note": "Taxe sur les carburants baissée d'un tiers (CNews et Europe 1, 26/11/2026) : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA (tarifs 2026 des douanes). Lecture : le simulateur du candidat compte 0,40 € par litre (essence) et 0,39 (gazole), sans nommer les taxes ni les certificats ; l'ancienne décomposition (combienjegagne, novembre) donnait 27 + 15 = 42 c€ pour l'essence et 24 + 15 = 39 pour le gazole"
     },
     "cee_carburant": {
      "litre": 0.07,
-     "note": "Fin des certificats d'économies d'énergie : −7 c€ par litre de carburant, TTC (coût moyen 2022-2025 selon le Gouvernement ; plus élevé en 2026, sans chiffre officiel) ; gaz et électricité non chiffrés"
+     "note": "Fin des certificats d'économies d'énergie : −7 c€ par litre de carburant, TTC (coût moyen 2022-2025 selon le Gouvernement ; plus élevé en 2026, sans chiffre officiel) ; gaz et électricité non chiffrés ; le camp du candidat compte 15 c€ par litre (site signé Sarah Knafo, 2026)"
     },
     "droits_inscription": {
      "cond": "nonfr",
@@ -17461,13 +17665,13 @@
     }
    },
    "claude_total": {
-    "sum": -103.1,
-    "p10": -120.1,
-    "p90": -72.8,
-    "realsum": -110.4,
+    "sum": -97.2,
+    "p10": -115.0,
+    "p90": -67.6,
+    "realsum": -104.5,
     "missing": "objectif de « deux millions d'immigrés en moins à la fin du quinquennat » (10/11/2026, redit le 26/11/2026 : « 2 millions d'étrangers en moins » ; non chiffré ; remigration confiée au ministère de l'Intérieur), capitalisation, renforcement des armées (sans montant), plan annoncé à Toulon (21/11/2026) : 280 Md€ d'économies nettes en 2032 ; le plan signé Sarah Knafo ventile désormais 312 Md€ d'économies et 32 Md€ de dépenses nouvelles, sans reprise publique ligne à ligne retrouvée chez le candidat, reste du plan de 140 Md€ (budget2027.fr, économies sans chiffrage indépendant : intelligence artificielle 5, politique de la ville 8, France Travail 4, audiovisuel 4, associations 1 à 2, presse 0,2, syndicats 0,1, CESE et Ceser 0,07, le CESE étant inscrit dans la Constitution : exige une révision), ARS 1 et autres agences nommées 1 du même plan (Arcom, Conseil national du bruit, Haut Conseil à l'égalité, Observatoire de la laïcité, Haut Comité pour le logement…) : agences nommées, hors valeur commune des agences, qui vise la suppression ou la fusion de la plupart d'entre elles ; missions reprises, valeur propre 0, comme les ARS, DREAL et DDTM de Lisnard et l'Office français de la biodiversité de Retailleau (ARS : missions de santé que le plan ne supprime pas ; Arcom : missions imposées par le droit de l'UE ; autres instances : budgets non isolés, liste ouverte), lignes immigration de moins de 1 Md€ : visas plus chers 0,7, hébergement d'urgence fermé aux étrangers en situation irrégulière 0,7, aide juridictionnelle réservée aux Français 0,1, fin des quotas de logements sociaux (article 55 de la loi SRU) : économie qui dépend d'une baisse supposée de la construction, non comptée (reconfirmée le 26/11/2026, CNews et Europe 1), 1 000 médecins salariés par l'État dans les déserts médicaux (programme de 2022, non reconfirmé ; règle des recrutements publics : 1 000 × 58,7 k€ ≈ 0,06 Md€), revenu des médecins retraités qui reprennent une activité dispensé d'impôt sur le revenu (franceinfo, 12/11/2026 : revenu visé, plafond et durée non publiés), privatisation de la totalité de l'audiovisuel public et suppression de l'Arcom (7/12/2026 : prix de cession et missions reprises non publiés ; effet annuel sur le budget public non établi)",
     "n": 19,
-    "cost": -143.9,
+    "cost": -138.0,
     "gain": 40.8,
     "confirm": [
      "Quotient familial doublé"
@@ -20364,13 +20568,13 @@
   }
  ],
  "method": [
-  "<b>Notre chiffrage.</b> 190 mesures analysées, dont 149 chiffrées avec la même règle pour tous : effet sur le solde public en Md€ par an, en année pleine à l'horizon 2030, en euros de 2026. Quand plusieurs chiffrages publiés existent, on retient leur médiane ajustée aux paramètres de 2027 ; sinon, un calcul ascendant à partir de données publiques. Chaque calcul et chaque donnée d'entrée sont affichés dans la fiche.",
+  "<b>Notre chiffrage.</b> 193 mesures analysées, dont 150 chiffrées avec la même règle pour tous : effet sur le solde public en Md€ par an, en année pleine à l'horizon 2030, en euros de 2026. Quand plusieurs chiffrages publiés existent, on retient leur médiane ajustée aux paramètres de 2027 ; sinon, un calcul ascendant à partir de données publiques. Chaque calcul et chaque donnée d'entrée sont affichés dans la fiche.",
   "<b>Règles communes.</b> Une même mesure vaut le même montant chez tous les candidats : retour à 62 ans 11,8 Md€ en 2030 (rendement de la réforme 2023, moins la part déjà perdue par la suspension, 1,8 Md€ par an selon le Conseil d'orientation des retraites ; fourchette commune de 10,0 à 12,3 Md€, tirée des mêmes chiffrages) ; salaires des enseignants 3,9 Md€ par tranche de +10 % (chiffrage de l'Institut Montaigne remis aux salaires de 2024 ; une hausse publiée en euros par mois a pour bornes le montant le plus bas et le montant le plus haut publiés, appliqués à tous les enseignants au même barème, 70 % en 2030) ; AME remplacée par une aide d'urgence +0,9 Md€ (même méthode, appliquée à la dépense réelle de 2025) ; jours de carence de la fonction publique, sur ses trois versants (État et opérateurs, collectivités, hôpitaux : tous dans les administrations publiques) : passage de un à deux jours +0,17 Md€, à trois jours +0,29 Md€, suppression du jour actuel −0,25 Md€ (revue de dépenses de l'IGF et de l'IGAS de juillet 2024, tableau 12 : estimations de la Direction du budget sur les données de 2022, sans effet de comportement) ; retour au plein traitement des agents publics en congé de maladie ordinaire, payés à 90 % pendant les trois premiers mois depuis le 1er mars 2025 (loi de finances pour 2025), −0,9 Md€ (même revue, tableau 1 : 300 M€ par versant, à absentéisme constant) ; une mesure générale sur les arrêts maladie qui n'exclut pas le public s'applique aux agents, hypothèse écrite dans la fiche ; un recul de l'âge de départ au-delà de 64 ans, au rythme prévu par la réforme de 2023, n'a pas d'effet avant 2032 : seule compte en 2030 la fin de la suspension de cette réforme (+1,8 Md€) ; taxe Zucman +5,25 Md€ (médiane des chiffrages cités) ; poste public 58,7 k€ par emploi en équivalent temps plein, coût complet employeur, cotisations comprises (rémunération des salariés des administrations publiques rapportée à leur emploi en équivalent temps plein, même champ pour les deux : 363,0 Md€ pour 6,19 millions d'emplois en 2024, comptes nationaux de l'Insee publiés en mai 2026 ; recoupements : salaire brut moyen de la fonction publique en 2024, 3 382 € par mois selon l'Insee, avec 47,8 % de cotisations employeurs, ≈ 60,0 k€ ; 75,7 k€ pour l'État dans les comptes nationaux, cohérent avec le coût moyen d'un fonctionnaire de l'État de 75 000 € d'un rapport de l'Assemblée nationale de juillet 2026) ; poste supprimé : 58,7 k€, dont la moitié rendue aux agents, avec 70 % du plan réalisé en 2030 (mêmes bornes pour tous les plans de postes : un départ à la retraite sur trois non remplacé sur 3,5 ans dans les secteurs visés, sans dépasser la valeur centrale, et le plan entièrement réalisé en 2030 ; leur faisabilité se juge sur toutes les sorties de la fonction publique, hors secteurs épargnés) ; poste public créé (plan de recrutement) 58,7 k€ en coût complet, sans la moitié rendue aux agents, qui ne vaut que pour les suppressions, avec 70 % du plan en 2030 quand il est étalé sur le mandat ou sans date (bornes : le plan entièrement réalisé en 2030 et, s'il existe, le chiffre du camp) ; pour les emplois du médico-social et des EHPAD, seule la part publique de leur financement est comptée (79,2 % : part des administrations publiques dans le financement des soins de longue durée en 2025, DREES) ; chaque mesure est comptée à son état prévu en 2030 (montée en charge comprise) ; un montant cumulé sur le quinquennat est converti en flux de 2030 (3,5/15 du cumul, soit 70 % du rythme final) ; la CVAE, déjà supprimée par la loi d'ici 2030, n'est comptée chez personne ; l'argent public (budget de l'État ou prélèvements obligatoires) versé sur des comptes de retraite individuels est une dépense (comptes à la naissance, au premier emploi, capitalisation obligatoire financée par des prélèvements réaffectés), et une capitalisation sans argent public publié ne compte pas en 2030 ; un prélèvement payé par les entreprises et déductible de leur bénéfice imposable (impôts de production comme la C3S ou la CFE, cotisations patronales, forfait social, part d'une accise payée par les entreprises) est compté net de l'impôt sur les sociétés qu'il fait varier, dans les deux sens (une baisse fait remonter cet impôt, une hausse le fait baisser) : 20 % de l'écart (taux retenu par le Gouvernement, l'Institut Montaigne et le Conseil d'analyse économique ; 17,5 %, taux de la Cour des comptes, en borne), en entier en 2030, sauf si le chiffrage retenu est déjà net ; quand le programme du candidat change le taux normal de l'impôt sur les sociétés et que ce changement est compté, ces taux sont ajustés dans la même proportion (20 % × 20/25 = 16 % pour un taux normal ramené de 25 % à 20 %) ; la part d'une taxe sur l'énergie payée par les entreprises est celle publiée par le service statistique du ministère de la Transition écologique (37 % des taxes sur l'énergie en 2023, répartition stable depuis 2018 ; aucune part propre aux carburants n'est publiée), pour l'impôt sur les sociétés comme pour la TVA, que les entreprises récupèrent ; pas pour l'impôt sur les sociétés lui-même ni pour un impôt que les entreprises ne déduisent pas (la TVA, qu'elles récupèrent) ; de même, un prélèvement payé par les ménages et déductible de leur revenu imposable (CSG déductible sur les revenus d'activité, de remplacement ou du capital, cotisations salariales et des indépendants) est compté net de l'impôt sur le revenu qu'il fait varier, dans les deux sens : 11,0 % de la part déductible (médiane des chiffrages publiés du même mécanisme : iFRAP 2023, 11,0 % ; Institut Montaigne 2022, 11 % ; évaluation préalable du projet de loi de finances pour 2018, 17,1 % pour les salariés du privé avec le barème de 2018, retenu pour la borne où l'impôt récupéré est le plus fort), appliqué à la base officielle la plus récente (CSG sur les revenus d'activité de 2025 : 12,0 Md€ par point), en entier en 2030, sauf si le chiffrage retenu est déjà net ; quand la mesure ne dit pas quelle part de la CSG baisse, la part déductible est celle du taux actuel (6,8 points sur 9,2) ; rien pour la part non déductible de la CSG ni pour la CRDS ; la suppression ou la fusion de la plupart des agences et opérateurs de l'État, missions reprises, vaut 0,26 Md€ chez tous les candidats qui la proposent (part hors personnel de l'économie chiffrée par la commission d'enquête du Sénat en 2025 sur les fonctions support des opérateurs, 0,54 Md€ : la part de personnel est déjà dans les postes supprimés), le montant annoncé par un camp n'étant pas compté au-delà ; un plan qui ne vise que des agences nommées n'entre pas dans cette valeur, et chaque fiche dit si elle y entre ; une agence nommée dont les missions sont reprises (par l'État, par une autre structure, ou parce que le droit les impose) ne vaut rien en propre ; une agence dont la mission disparaît vaut la part publique de son budget officiel, sans la part payée hors budget, sans les dispositifs que la mesure exclut elle-même ou déjà comptés dans une autre fiche, et sans les aides déjà accordées, qui restent à payer ; la ligne d'au moins 1 Md€ d'un budget publié qui la supprime donne une fiche, comptée sur ce budget officiel et non sur le montant annoncé ; le prix de référence des carburants et du fioul est la moyenne des 52 dernières semaines publiées par le ministère (gazole 1,98 €/l, SP95 1,94 €/l au 23/10/2026), et non le dernier relevé hebdomadaire, dans les fiches comme dans le simulateur ; de même, le prix de référence de l'électricité et du gaz est la moyenne des 12 derniers mois des séries officielles de la Commission de régulation de l'énergie (tarif réglementé option Base 6 kVA : 0,196 €/kWh TTC ; prix repère de vente du gaz : 151,7 €/MWh TTC, de novembre 2025 à octobre 2026), deux repères officiels, le tarif réglementé ne valant que pour les clients qui l'ont gardé et le prix repère du gaz étant indicatif ; le SMIC de référence est celui du 1er décembre 2026 (décret du 25/11/2026) ; une seule prévision d'inflation vaut pour toutes les mesures qui en dépendent (gels, années blanches, indexations, dans les fiches comme dans le simulateur) : la plus récente publiée par la Banque de France ou le Gouvernement, aujourd'hui celle du projet de loi de finances pour 2027 (prix à la consommation hors tabac : +1,7 % en 2027, +1,75 % par an de 2028 à 2030). Une mesure se juge reconfirmée mesure par mesure, quel que soit le document d'origine. Quand un candidat publie un budget ligne à ligne (RN, LFI, Retailleau, Zemmour), toute ligne d'au moins 1 Md€ qu'aucune fiche ne couvre est ajoutée : une dépense ou une baisse d'impôt vaut la médiane des chiffrages indépendants, à défaut le chiffre du camp (signalé, fourchette de ±50 %), une enveloppe vaut son montant ; une recette ou une économie n'est comptée qu'avec un chiffrage indépendant ou un paramètre publié (taux, assiette), sinon elle est listée « non comptée ». La lutte contre la fraude est comptée avec les leviers chiffrés par le Conseil d'analyse économique qui correspondent au champ de chaque mesure, dans la limite du chiffre du camp. Une baisse d'impôt annoncée sans calendrier est comptée en entier en 2030 ; une suppression d'aide compte pour sa seule part publique (pas la part payée hors budget, comme les certificats d'économies d'énergie ; la TVA perçue sur cette part des factures est en revanche une recette publique, perdue si elle est supprimée) ; un transfert entre administrations (de l'État vers les communes, par exemple) sans dépense définie par la mesure est neutre pour le solde public : compté 0, avec en borne basse le montant si le bénéficiaire le dépense en entier ; des aides réservées selon la nationalité ou la durée de séjour sont chiffrées avec l'étude qui correspond à la condition de chaque candidat. Une mesure de moins de 1 Md€ garde sa fiche, chez chaque candidat qui la propose, avec la même méthode (droits d'inscription des étudiants étrangers : +0,07 Md€ chez Philippe, droits en vigueur appliqués sans exonération ; non chiffrables chez Le Pen et Zemmour, dont le montant des droits n'est pas publié, et chez Retailleau, dont les nouveaux tarifs sont publiés mais pas les effectifs payants) ; seule la règle des budgets ligne à ligne fixe un seuil, pour les lignes à ajouter. Un plan de places d'accueil est compté pour son coût public de fonctionnement par place (crèches et assistantes maternelles : coût public annuel moyen d'une place d'accueil formel, Cour des comptes, 13 000 €), 70 % du plan en 2030 s'il est sans date, la construction en borne, comme les places de prison. Une place de prison est comptée pour le coût annuel d'un détenu publié par le ministère de la Justice (129,33 € par jour en 2024, soit 47,2 k€ par an, fonctionnement seul), avec 70 % des places ouvertes en 2030 si le plan est sans date et selon son calendrier s'il est daté, la construction (370 k€ la place, sur cinq ans) en borne basse et la moitié des places ouvertes en borne haute ; le rétablissement de peines minimales générales vaut 4 000 années de détention de plus par an (effet de la loi de 2007, Infostat Justice), soit 0,19 Md€, chez chaque candidat qui le propose.",
   "<b>Objectifs en niveau.</b> Un objectif de dépense publié sous la forme d'un niveau à une date (en part du PIB ou en euros) est compté pour l'écart, en 2030, entre ce niveau et la trajectoire du droit en vigueur (loi de programmation militaire ou de la recherche ; à défaut, part du PIB constante) ; un objectif sans date ou fixé à la fin du mandat compte pour 70 % de cet écart. Le PIB de 2030 est celui du scénario du Gouvernement (projet de loi de finances 2027), ramené en euros de 2026. Quand la définition est ambiguë (dépense exécutée ou financée, périmètre), le milieu de la fourchette est retenu. La même règle vaut dans les deux sens : un niveau publié à la baisse (suppression comprise) compte comme une économie. Une prise de position au Parlement sur un texte déjà voté ne vaut pas programme, sauf si le candidat la reprend dans sa campagne.",
   "<b>Ce qui n'est pas compté.</b> Les mesures non reconfirmées en 2026, ou connues par une seule reprise de presse qui ne cite pas le candidat (marquées « À confirmer »), et les mesures dont un paramètre clé n'est pas publié (ampleur, taux, plafond) : elles sont « non chiffrables », avec une fourchette indicative dans la fiche. Une mesure qui exige une révision est comptée « si elle passe », chez tous les candidats. Pas d'effets macroéconomiques de bouclage ; effets de comportement seulement quand ils sont documentés. Un chiffrage qu'un candidat reprend comme le sien (d'un institut, d'une association ou d'un parti) compte comme chiffre de son camp, quel que soit son auteur. Le reprendre comme le sien, c'est publier ce chiffre comme son propre chiffre ; citer une étude comme une base parmi d'autres n'en fait pas un chiffre du camp. Une économie qui repose sur une baisse de flux ou un comportement supposés par une seule note n'est pas comptée, sauf si une évaluation ou une donnée officielle les établit. Un document d'un parti publié avant la désignation de son candidat (un projet de parti, par exemple) ne vaut programme que si le candidat le reprend ; un document officiel publié depuis (le contre-budget d'un groupe parlementaire, par exemple) compte. Une demande adressée au Gouvernement en place d'utiliser un outil qui existe déjà (état d'urgence, couvre-feux, drones, militaires en garde statique) n'est pas une proposition de programme. Le tableau « Qu'est-ce qui peut passer ? » et la répartition des verdicts d'un candidat portent sur les mêmes mesures que les totaux et le quiz : hors mesures non confirmées et doublons (les mesures non chiffrables y sont).",
   "<b>Fourchette probable.</b> Chaque mesure a une valeur basse et une valeur haute ; le total en tire une fourchette à 80 % par simulation (20 000 tirages, propres à chaque candidat).",
   "<b>Verdicts.</b> Le verdict porte sur la voie juridique et pratique de la mesure, ni sur son coût ni sur l'écart entre le chiffre annoncé par le camp et notre chiffrage, que le chiffrage montre déjà, pour tous. Faisable : par décret ou par une loi ordinaire (lois de finances et de financement de la Sécurité sociale comprises), sans autre condition hors de cette décision, avec la majorité à l'Assemblée que suppose tout programme ; « faisable » ne dit rien du coût (c'est le chiffrage) ni de l'effet de la mesure ; une dépense ou une baisse d'impôt ou de cotisations non financée reste faisable, et l'obstacle le dit (« financement non précisé dans la mesure »). Sous conditions : la mesure dépend d'une condition identifiée hors de cette décision (accord de tiers : collectivités, partenaires sociaux, autre État ou institution ; contrats en cours ; obligation européenne à remplir par d'autres moyens ; capacités à bâtir : recrutements, places, constructions, moyens de contrôle ; rendement ou contenu d'une autre mesure ; risque de censure sur un point précis). Un paramètre, un contenu ou une échéance non publiés ne changent pas le verdict : l'obstacle les dit (« … non publié »), et la mesure est non chiffrable ou comptée selon la règle des objectifs. Assurance chômage : ses règles sont fixées par une convention des partenaires sociaux agréée par le Gouvernement, par décret faute d'accord, ou par la loi : la décision reste publique, la mesure est faisable. Très difficile : accord extérieur nécessaire, à l'unanimité des États de l'UE ou d'autres États, ou censure probable au vu de décisions ou d'avis sur des dispositifs proches. Exige une révision : impossible en l'état du droit sans réviser la Constitution ou les traités ; la fiche indique le chemin et qui doit dire oui. Une même situation juridique reçoit le même verdict chez tous les candidats ; une fiche qui réunit plusieurs mesures prend le verdict de la plus contraignante.",
-  "<b>Sources.</b> 509 sources distinctes pour les chiffrages des fiches, sans compter celles du quiz, des repères et du volet « Vie quotidienne ». L'année des chiffrages publiés est affichée ; « base 2022 » signale une estimation antérieure au programme 2027, « agrégateur » un site de synthèse à confirmer par une source primaire (repéré par son nom de domaine exact, et signalé partout où il est cité : estimations, données d'entrée, Vie quotidienne). Une source a une seule année, celle de sa publication, et un seul titre (son auteur et sa date), partout où elle est citée ; dans les repères « où en est la France », l'année indiquée est celle du chiffre (« données 2025 »).",
+  "<b>Sources.</b> 517 sources distinctes pour les chiffrages des fiches, sans compter celles du quiz, des repères et du volet « Vie quotidienne ». L'année des chiffrages publiés est affichée ; « base 2022 » signale une estimation antérieure au programme 2027, « agrégateur » un site de synthèse à confirmer par une source primaire (repéré par son nom de domaine exact, et signalé partout où il est cité : estimations, données d'entrée, Vie quotidienne). Une source a une seule année, celle de sa publication, et un seul titre (son auteur et sa date), partout où elle est citée ; dans les repères « où en est la France », l'année indiquée est celle du chiffre (« données 2025 »).",
   "<b>Résumés.</b> Même gabarit pour tous : ce que le candidat promet, notre chiffrage, le principal obstacle. Celui-ci est la condition juridique ou pratique des mesures retenues qui ont le verdict le plus contraignant (« exige une révision » d'abord, puis « très difficile »), jamais un coût, un rendement ou un paramètre non publié.",
   "<b>Vie quotidienne.</b> Pour neuf thèmes (sécurité, santé, école, environnement, logement, libertés, économie, solidarités, rayonnement), on liste 1 à 5 propositions publiées par candidat. Une proposition est « vérifiable » (précise) si elle donne un chiffre, une échéance ou un moyen juridique précis, c'est-à-dire un changement de droit nommé (sortie du commandement intégré de l'OTAN, fin du droit de veto, mandat de l'ONU obligatoire, instrument ou accord nommé et ce qui y change) ; sinon c'est une « intention » (un objectif, une orientation, ou une création sans paramètre : plan, pôle, fonds). La même règle s'applique à tous. Chaque proposition affichée est attribuée au candidat par au moins une source qui parle pour lui : le candidat lui-même (discours, entretien, tribune, réseau officiel) ou son site de campagne ; un document officiel de son parti ou de son groupe publié après sa désignation, ou repris par lui ; une personne au rôle officiel dans sa campagne ; un média reconnu qui le cite ou rapporte précisément ses propos, datés, ou deux médias reconnus indépendants qui rapportent la même proposition ; pour une proposition de 2022, une analyse d'une institution reconnue ou d'un média reconnu qui décrit son programme officiel. Un agrégateur, un site non officiel, une seule reprise de presse sans citation ou une étude ne suffisent pas : sans autre source, la proposition n'est pas affichée (le contrôle est automatique, proposition par proposition), et une source qui parle pour le candidat remplace l'agrégateur ou le site non officiel qui portait la même proposition. Une proposition est de 2026 si une telle source la porte en 2026 (site de campagne, document du parti publié depuis la désignation, entretien) ; sinon elle est signalée « non reconfirmée », chez tous ; une page sans date ne reconfirme pas, sauf sur le site de campagne du candidat, ouvert pour cette élection, et quand une partie seulement d'une proposition est redite en 2026, les deux parties sont affichées séparément. Quand un thème compte plus de cinq propositions, on affiche, dans le même ordre pour tous : d'abord celles de 2026 (les non reconfirmées passent après), parmi elles les précises avant les intentions, puis les plus récentes ; à égalité ou à date inconnue, l'ordre déjà affiché est gardé (une page de programme mise à jour n'est pas une nouvelle annonce) ; une proposition remplacée par sa version précise n'est pas gardée en double, et une même proposition n'est affichée que dans un thème, le plus précis (l'énergie et le nucléaire dans « environnement » ; la famille et la petite enfance, la protection de l'enfance, le handicap, les proches aidants, les minima sociaux et les conditions d'accès aux prestations dans « solidarités » ; les retraites dans « économie » ; une mesure qui vise d'abord le logement, l'école, la santé ou une sanction pénale reste dans ce thème). Les propositions hors affichage restent notées dans le registre de suivi du projet (dépôt public). Le site n'affiche pas d'avis d'études sur ces propositions : seules les sources qui les attribuent au candidat sont données. Les repères « où en est la France » sont les mêmes pour tous les candidats : pour chaque thème, 7 à 14 chiffres officiels (SSMSI, Insee, DREES, DEPP, Dares, COR, Ofpra, Ancols, Eurostat, OCDE, OTAN, RTE, SDES, Citepa, Banque de France, Cour des comptes, Sénat, etc. ; seul le classement de la liberté de la presse vient d'une ONG, RSF, et il est signalé comme tel), choisis parmi ceux que les bilans officiels mettent en avant, problèmes comme progrès, y compris les faits sensibles (violences sexuelles, part des étrangers parmi les mis en cause) avec leur définition exacte. Chacun donne le dernier chiffre publié, de préférence son évolution sur au moins cinq ans (jamais depuis une année choisie pour son creux ou son pic), et la précaution de lecture donnée par la source (par exemple : délinquance enregistrée, pas commise ; « mis en cause » n'est pas « condamné »). Quatre sont affichés, les autres se déplient. Le site de campagne d'un candidat n'est jamais utilisé comme source sur un autre.",
   "<b>Simulateur.</b> Il applique à votre situation tout gain ou toute perte que le candidat a publiés et confirmés en 2026, qu'ils soient comptés ou non dans notre total, à terme, sans les mesures de financement ; aucun gain n'est compté pour une mesure non confirmée ou sans montant publié (si un paramètre clé manque, une note le dit, sans montant). Droit actuel : retraite comparée au droit actuel après la suspension de la réforme 2023 ; SMIC 1 501,94 € net (au 1er décembre 2026) ; AAH 1 041,59 € par mois au maximum ; barème 2026 de l'impôt sur le revenu avec décote, sur le net imposable, pour une personne seule (parent isolé si elle a des enfants) ou un couple marié ou pacsé (deux parts, revenu du conjoint de même nature que le vôtre, décote des couples, plafond du quotient au-delà de deux parts ; impôt calculé pour les actifs et les retraités), le même pour les actifs et les retraités (pour une pension : abattement de 10 %, au moins 454 € par pensionné et au plus 4 439 € par foyer, et CSG au taux normal) ; allocations familiales 2026 avant modulation ; minimum vieillesse (ASPA) 1 043,59 € par mois au plus pour une personne seule, 1 620,18 € pour un couple, moins les autres ressources. Les pertes sont comptées comme les gains : aides réservées selon la nationalité ou la durée de séjour (même calcul pour les quatre candidats qui en proposent, chacun avec sa condition, « si la révision de la Constitution passe », et pour un ressortissant de l'UE « si le droit de l'UE change » ; l'AAH et le minimum vieillesse suivent la condition des minima sociaux chez ces quatre candidats, leur mesure visant toutes les prestations non contributives ou les nommant ; hors Union européenne, le minimum vieillesse exige déjà dix ans de titre de séjour permettant de travailler), gel des prestations, baisse des minima ; le logement compte aussi (APL réservées selon la nationalité, relevées de 10 % ou gelées, à partir du montant que vous indiquez ; les mesures sans paramètre publié, comme les prêts à taux zéro, sont signalées en note ; une réduction d'impôt sur les intérêts d'emprunt dont le plafond est publié est affichée « jusqu'à » ce plafond, dans la limite de votre impôt, sans être ajoutée, car elle dépend de vos intérêts)  ; le bas d’une fourchette de gain annoncée par famille est compté une seule fois par foyer ; les jours de carence et la durée du chômage sont affichés à part, dans les deux sens (une durée allongée comme une durée raccourcie), car ils ne jouent qu'en cas d'arrêt ou de chômage long ; un service obligatoire des jeunes est affiché à part pour les 17-25 ans, avec la rémunération publiée ou retenue dans la fiche, ou une note si elle n'est pas publiée. Le SMIC est un plancher : pour un agent public, le nouveau traitement est le plus élevé des deux, salaire relevé par le point d'indice ou nouveau SMIC, jamais leur somme. Une AAH ou un minimum vieillesse relevés augmentent d'autant l'allocation de tout allocataire (elle complète ses autres ressources jusqu'au montant maximal). Les réformes du quotient familial ou conjugal de chaque candidat s'appliquent au couple (part fiscale, plafond, impôt des jeunes parents ; fin du quotient conjugal : chacun imposé sur son revenu, au même barème, calculée pour un couple sans enfant, une note avec enfants tant que leur répartition n'est pas publiée). Un barème de l'impôt sur le revenu publié en entier (seuils et taux de chaque tranche) remplace le barème actuel, avec la décote et le quotient familial actuels et la garantie publiée avec lui, pour les actifs comme pour les retraités, seul ou en couple (après la fin du quotient conjugal quand le candidat la propose) ; une hausse d'impôt est comptée comme une baisse ; sans seuils ni taux publiés (un nombre de tranches seul, par exemple), une note sans montant. Une cantine gratuite rapporte les frais de cantine que vous indiquez. Des droits d'inscription relevés pour les étudiants étrangers sont affichés « jusqu'à » l'écart publié pour un étudiant aujourd'hui exonéré, sans être ajoutés, ou en note si le montant n'est pas publié. Le report de l'âge de la retraite est exprimé en années, avec la durée de cotisation pour le taux plein quand elle est publiée. Un avantage déjà acquis aujourd'hui n'est pas compté comme un gain (heures sup : impôt et cotisations du salarié déjà exonérés). La fin des certificats d'économies d'énergie compte −7 c€ par litre de carburant, TTC (coût moyen officiel de 2022 à 2025), la même hypothèse pour tous les candidats qui la proposent. Une hausse publiée en fourchette (« jusqu'à ») compte pour son montant minimal, l'autre borne étant donnée en note (salaires des enseignants, la même règle pour tous les candidats qui en proposent) ; un gel ne s'applique qu'aux prestations que le programme nomme. Un gain publié pour quelques niveaux de salaire seulement (au SMIC et au salaire médian, par exemple) est appliqué entre ces niveaux par interpolation (notre calcul), au prorata du salaire en dessous du premier, et rien n'est calculé au-dessus du dernier tant que le barème n'est pas publié (une note le dit), sauf quand le mécanisme publié vaut pour tous les salaires (par exemple des cotisations en moins « dès le premier euro ») : le gain est alors au prorata du salaire au-dessus du dernier niveau aussi. Un barème publié par écrit (taux par tranche de salaire) prime sur des montants donnés à l'oral pour quelques niveaux : il est appliqué à chaque salaire, y compris au-delà du dernier seuil, où le gain reste plafonné. Un gain publié qui comprend ou remplace une baisse déjà calculée (une baisse de la CSG, par exemple) ne s'y ajoute jamais : le plus grand des deux est retenu jusqu'au dernier niveau publié, la baisse déjà calculée seule au-delà ; de même, un SMIC visé « baisse de la CSG comprise » ne s'ajoute pas à cette baisse (le plus grand des deux). Un minimum social remplacé par un barème publié (montant sans activité, avec activité, puis dégressif avec le salaire) est calculé sur ce barème. Une baisse de cotisations annoncée pour les « salariés », sans exclure le public, est appliquée aussi aux agents publics (hypothèse écrite dans la note, la même pour tous). Les gains de salaire (hausse du SMIC, du point d'indice ou des salaires des enseignants, baisse de la CSG ou des cotisations) sont comptés après l'impôt sur le revenu qu'ils font payer, avec le même barème pour tous, après la réforme de l'impôt du candidat s'il en propose une : le revenu imposable augmente de la hausse de salaire (rapportée au net imposable) ou de la part déductible du prélèvement baissé (entière pour des cotisations, 6,8 points sur 9,2 pour une baisse de CSG dont la part n'est pas précisée) ; l'impôt dû apparaît sur une ligne à part, et il est nul pour qui reste sous le seuil d'imposition. Pour un retraité, la même règle vaut pour une variation de la pension (un gel fait baisser un peu l'impôt), et la réforme de l'impôt du candidat qui vaut pour tous les contribuables est appliquée (part fiscale, quotient familial, fin de l'abattement de 10 % sur les pensions). Ce sont des ordres de grandeur.",
@@ -20495,6 +20699,22 @@
   "2027-05-02"
  ],
  "changelog": [
+  {
+   "date": "22/12/2026",
+   "text": "Mélenchon, cinq plans thématiques (eau, handicap, laïcité, condition animale, sport) : nouvelle fiche sur le pass Sport à 200 €, non chiffrable tant que les conditions de ressources ne sont pas publiées ; les autres mesures, sans montant, sont listées non comptées. Vie quotidienne et quiz : statut de salarié en ESAT, pass Sport, logements neufs tous accessibles, abonnement d'eau supprimé et abrogation du concordat d'Alsace-Moselle remplacent des propositions plus anciennes. Total inchangé."
+  },
+  {
+   "date": "22/12/2026",
+   "text": "Glucksmann, cahier de campagne de décembre : 100 produits du quotidien à prix coûtant et pass mobilité à 1 € par jour pour les moins de 25 ans entrent en Vie quotidienne ; l'accord des régions et des autorités de transport est ajouté aux conditions de son plan écologique. Même test pour Le Pen : les places invendues des trains ouvertes aux 18-25 ans entrent aussi en Vie quotidienne. Totaux inchangés."
+  },
+  {
+   "date": "22/12/2026",
+   "text": "Lisnard : le plan de 20 000 places pour les enfants handicapés est chiffré à −0,7 Md€ par an en 2030, avec la même règle que les places de prison et de crèche ; son total passe de −77,8 à −78,5 Md€. Les économies qu'il attend de la baisse du nombre d'élèves et de l'automatisation de France Travail ne sont pas comptées, faute de paramètre publié."
+  },
+  {
+   "date": "22/12/2026",
+   "text": "Zemmour, carburants : le candidat dit obtenir ses 40 centimes de moins par litre en baissant l'accise d'un tiers (CNews et Europe 1, 26 novembre). La fiche revient donc au tiers de l'accise (−8,6 Md€ au lieu de −14,5) et son total passe de −103,1 à −97,2 Md€ ; simulateur mis à jour. Nouvelle fiche, non chiffrable : la baisse des taxes sur l'électricité (4,8 centimes par kWh selon le simulateur de son site ; taxes visées non publiées)."
+  },
   {
    "date": "22/12/2026",
    "text": "Budget : les sources du plan de 140 Md€ renvoient à sa copie archivée. La nouvelle ventilation, signée de Sarah Knafo, reste distincte des engagements repris par Éric Zemmour. Les totaux ne changent pas."
@@ -21411,6 +21631,11 @@
       "old": false
      },
      {
+      "text": "Permettre aux 18-25 ans de voyager en train sur les places invendues de la SNCF",
+      "verifiable": true,
+      "old": false
+     },
+     {
       "text": "Climatiser toutes les écoles, les Ehpad et les hôpitaux",
       "verifiable": false,
       "old": false
@@ -21419,20 +21644,10 @@
       "text": "S'opposer à la PPE 2026, dont elle estime le coût à 300 Md€",
       "verifiable": false,
       "old": false
-     },
-     {
-      "text": "Stopper l'éolien, démanteler progressivement les parcs existants",
-      "verifiable": true,
-      "old": true
      }
     ],
     "indicator": "5 Md€ de subventions rendues aux ménages (programme 2022)",
     "sources": [
-     {
-      "label": "Rassemblement national, « 22 mesures pour 2022 » (programme présidentiel de 2022)",
-      "year": 2022,
-      "url": "https://rassemblementnational.fr/22-mesures"
-     },
      {
       "label": "Les Echos, RN et PPE (11/02), copie du Syndicat des énergies renouvelables",
       "year": 2026,
@@ -21452,6 +21667,11 @@
       "label": "Le Monde avec AFP, Grand oral de France Industrie (2/12/2026)",
       "year": 2026,
       "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/02/environnement-marine-le-pen-veut-un-referendum-pour-retirer-le-principe-de-precaution-dans-l-objectif-de-modifier-la-constitution_6817558_6205049.html"
+     },
+     {
+      "label": "CNews, Le Pen et la jeunesse (15/10)",
+      "year": 2026,
+      "url": "https://www.cnews.fr/france/2026-10-15/parcoursup-aides-pour-les-transports-que-propose-concretement-marine-le-pen-en"
      }
     ]
    },
@@ -21962,22 +22182,22 @@
       "old": false
      },
      {
-      "text": "200 000 logements publics par an pendant cinq ans",
-      "verifiable": true,
-      "old": false
-     },
-     {
-      "text": "Plafonner les meublés touristiques à 60 jours par an",
-      "verifiable": true,
-      "old": false
-     },
-     {
       "text": "Abroger la loi « Kasbarian » de 2023 (squats, loyers impayés et procédures d'expulsion)",
       "verifiable": true,
       "old": false
      },
      {
       "text": "Interdire les coupures d'énergie toute l'année, avec une puissance minimale garantie fixée par décret",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018",
+      "verifiable": true,
+      "old": false
+     },
+     {
+      "text": "Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes",
       "verifiable": true,
       "old": false
      }
@@ -21998,6 +22218,16 @@
       "label": "Mélenchon 2027, plan « Comment nous allons abolir la pauvreté » (16/11)",
       "year": 2026,
       "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons faire de l'eau un bien commun » (1/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/eau/"
      }
     ]
    },
@@ -22025,7 +22255,7 @@
       "old": false
      },
      {
-      "text": "Droit du sol intégral pour tous les enfants nés en France, rétabli sur tout le territoire",
+      "text": "Abroger le concordat d'Alsace-Moselle pour les cultes et le statut scolaire particulier",
       "verifiable": true,
       "old": false
      }
@@ -22048,9 +22278,9 @@
       "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"
      },
      {
-      "label": "La France insoumise, « L'Avenir en commun » (6/11/2026), « Mettre en sécurité sociale », chapitre 4",
+      "label": "Mélenchon 2027, plan « Comment nous allons remettre la laïcité au service de l'émancipation » (8/12)",
       "year": 2026,
-      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/laicite/"
      }
     ]
    },
@@ -22116,12 +22346,12 @@
       "old": false
      },
      {
-      "text": "Majoration des allocations familiales de nouveau dès 14 ans, au lieu de 18",
+      "text": "Donner le statut de salarié aux travailleurs handicapés des ESAT",
       "verifiable": true,
       "old": false
      },
      {
-      "text": "Allocation de soutien familial déconjugalisée et revalorisée",
+      "text": "Porter le pass Sport à 200 € et l'ouvrir aux enfants de 3 à 18 ans et aux adultes à faibles revenus",
       "verifiable": true,
       "old": false
      }
@@ -22131,6 +22361,16 @@
       "label": "La France insoumise, plan thématique « Comment nous allons construire une société féministe et émancipatrice » (site de campagne, lu le 26/11/2026)",
       "year": 2026,
       "url": "https://melenchon2027.fr/programme/plans-thematiques/feminisme"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons lever les obstacles à l'accès aux droits et en finir avec le validisme » (1/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/handicap/"
+     },
+     {
+      "label": "Mélenchon 2027, plan « Comment nous allons défendre un sport populaire » (11/12)",
+      "year": 2026,
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/"
      }
     ]
    },
@@ -22830,14 +23070,14 @@
       "old": false
      },
      {
-      "text": "Garder le nucléaire, construire de nouvelles unités",
-      "verifiable": false,
+      "text": "Pass mobilité à 1 € par jour pour les moins de 25 ans : trains et transports urbains",
+      "verifiable": true,
       "old": false
      },
      {
-      "text": "Loi climat : −90 % d'émissions en 2040",
-      "verifiable": true,
-      "old": true
+      "text": "Garder le nucléaire, construire de nouvelles unités",
+      "verifiable": false,
+      "old": false
      }
     ],
     "indicator": "1 million de voitures électriques en leasing social sur cinq ans, coût annoncé de 6 Md€",
@@ -22853,11 +23093,6 @@
       "url": "https://bsky.app/profile/placepublique.bsky.social/post/3myhxt47cic2k"
      },
      {
-      "label": "Place publique, « Acte I : notre vision pour la France » (juin 2025)",
-      "year": 2025,
-      "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
-     },
-     {
       "label": "LCP, « les 100 jours de la révolution écologique » (25/08)",
       "year": 2026,
       "url": "https://lcp.fr/actualites/presidentielle-2027-s-il-gagne-raphael-glucksmann-engagera-les-100-jours-de-la"
@@ -22871,6 +23106,11 @@
       "label": "R. Glucksmann et Y. Jadot, livret « Révolution écologique, les premiers 100 jours » (9/11)",
       "year": 2026,
       "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+     },
+     {
+      "label": "Campagne de R. Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre)",
+      "year": 2026,
+      "url": "https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf"
      }
     ]
    },
@@ -23004,8 +23244,8 @@
       "old": false
      },
      {
-      "text": "« Buy European Act » : préférence européenne dans les marchés publics",
-      "verifiable": false,
+      "text": "100 produits du quotidien vendus à prix coûtant",
+      "verifiable": true,
       "old": false
      }
     ],
@@ -23042,14 +23282,14 @@
       "url": "https://lcp.fr/actualites/il-faut-sortir-de-l-hypocrisie-les-deputes-ps-defendent-un-texte-pour-regulariser-300000"
      },
      {
-      "label": "franceinfo, direct du salon du Made in France : « Buy European Act » (14/11)",
-      "year": 2026,
-      "url": "https://www.franceinfo.fr/elections/presidentielle-2027-raphael-glucksmann-et-teddy-riner-attendus-au-salon-du-made-in-france_8282213.html"
-     },
-     {
       "label": "6Médias avec L'Express (Orange Actu), entretien de R. Glucksmann au groupe EBRA (17/11)",
       "year": 2026,
       "url": "https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html"
+     },
+     {
+      "label": "Campagne de R. Glucksmann, « Cahier de Noël » (glucks2027.fr, décembre)",
+      "year": 2026,
+      "url": "https://cahierdenoel.glucks2027.fr/wp-content/plugins/cahierdenoel-contenu/fichiers/cahier-de-noel-glucks-2027.pdf"
      }
     ]
    },
@@ -26690,7 +26930,7 @@
      2
     ]
    },
-   "quiz_fam": "melenchon.planification"
+   "quiz_fam": "retailleau.logement.1"
   },
   {
    "c": "philippe",
@@ -26793,7 +27033,7 @@
      "retailleau.logement.2"
     ]
    },
-   "quiz_fam": "melenchon.planification"
+   "quiz_fam": "retailleau.logement.1"
   },
   {
    "c": "retailleau",
@@ -29237,91 +29477,6 @@
    "quiz_fam": "melenchon.ecole.1"
   },
   {
-   "c": "melenchon",
-   "id": "logement.2",
-   "life": true,
-   "theme": "logement",
-   "title": "Construire 200 000 logements publics par an pendant cinq ans",
-   "quiz_text": "Construire 200 000 logements publics par an pendant cinq ans",
-   "quiz_concret": "Les organismes publics bâtiraient un million de logements sur le quinquennat.",
-   "quiz_plus": "Construire davantage de logements augmente l'offre et freine la hausse des loyers.",
-   "quiz_moins": "Des logements publics en plus remplacent en partie des logements privés qui se seraient construits.",
-   "quiz_preuve_pour": "faible",
-   "quiz_preuve_contre": "faible",
-   "quiz_cas_pour": [],
-   "quiz_cas_contre": [],
-   "quiz_etudes": "Pas d'évaluation française ; des évaluations à l'étranger, dans des contextes différents, trouvent que plus de logements neufs modèrent les loyers, mais que des logements publics en plus remplacent en partie des constructions privées.",
-   "quiz_src": [
-    {
-     "l": "SDES, Construction de logements : résultats à fin octobre 2026 (France entière)",
-     "a": 2026,
-     "u": "https://www.statistiques.developpement-durable.gouv.fr/construction-de-logements-resultats-fin-octobre-2026-france-entiere"
-    },
-    {
-     "l": "SDES, DiDo, « Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées) », millésime 2026-11",
-     "a": 2026,
-     "u": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=dataset&datasetId=6513eed03b05e5cd969c2710"
-    }
-   ],
-   "quiz_constat": {
-    "t": "Logements mis en chantier : 262 000 en 2025, −29 % depuis 2016 ; +25 % sur un an à fin octobre 2026 (SDES).",
-    "s": [
-     0,
-     1
-    ]
-   },
-   "quiz_fam": "melenchon.planification"
-  },
-  {
-   "c": "melenchon",
-   "id": "logement.3",
-   "life": true,
-   "theme": "logement",
-   "title": "Limiter à 60 jours par an la location d'un logement aux touristes",
-   "quiz_text": "Limiter à 60 jours par an la location d'un logement aux touristes",
-   "quiz_concret": "Au-delà de 60 jours dans l'année, un logement ne pourrait plus être loué en meublé de tourisme.",
-   "quiz_plus": "Plus de meublés touristiques fait monter les loyers dans certaines grandes villes, dont Paris et Lyon.",
-   "quiz_moins": "Hors de quelques grandes villes, les meublés touristiques n'ont pas d'effet mesuré sur les loyers.",
-   "quiz_preuve_pour": "mitigé",
-   "quiz_preuve_contre": "mitigé",
-   "quiz_cas_pour": [
-    {
-     "t": "Plus il y a de logements loués aux touristes, plus les loyers sont élevés à Paris, Lyon et Montpellier (Ayouba et al., France, 2020).",
-     "s": [
-      0
-     ]
-    },
-    {
-     "t": "À Bordeaux, l'enregistrement obligatoire et la limite de 120 jours par an pour une résidence principale ont réduit de 43 % les jours loués aux touristes (Robertson, Dejean et Suire, France, 2024).",
-     "s": [
-      1
-     ]
-    }
-   ],
-   "quiz_cas_contre": [
-    {
-     "t": "Pas d'effet significatif des locations touristiques sur les loyers dans cinq des huit grandes villes étudiées (Ayouba et al., France, 2020).",
-     "s": [
-      0
-     ]
-    }
-   ],
-   "quiz_etudes": "Des études françaises trouvent que plus de meublés touristiques fait monter les loyers à Paris, Lyon et Montpellier, sans effet net dans cinq autres grandes villes ; à Bordeaux, l'encadrement a fait reculer de 43 % les jours loués aux touristes. Pas d'évaluation de l'effet d'une limite de jours sur les loyers.",
-   "quiz_src": [
-    {
-     "l": "Ayouba, Breuillé, Grivault et Le Gallo, Does Airbnb Disrupt the Private Rental Market? An Empirical Analysis for French Cities (International Regional Science Review)",
-     "a": 2020,
-     "u": "https://ideas.repec.org/a/sae/inrsre/v43y2020i1-2p76-104.html"
-    },
-    {
-     "l": "Robertson, Dejean et Suire, « Airbnb in the City » : assessing short-term rental regulation in Bordeaux (The Annals of Regional Science)",
-     "a": 2024,
-     "u": "https://nudd.univ-larochelle.fr/app/uploads/sites/10/2024/07/Airbnb20in20the20City20published.pdf"
-    }
-   ],
-   "quiz_fam": "melenchon.logement.3"
-  },
-  {
    "c": "attal",
    "id": "ecole.4",
    "life": true,
@@ -29640,7 +29795,7 @@
   },
   {
    "c": "melenchon",
-   "id": "logement.4",
+   "id": "logement.2",
    "life": true,
    "theme": "logement",
    "title": "Abroger la loi de 2023 qui a durci les peines contre les squats et raccourci les délais en cas de loyers impayés",
@@ -29671,11 +29826,11 @@
      1
     ]
    },
-   "quiz_fam": "melenchon.logement.4"
+   "quiz_fam": "melenchon.logement.2"
   },
   {
    "c": "melenchon",
-   "id": "logement.5",
+   "id": "logement.3",
    "life": true,
    "theme": "logement",
    "title": "Interdire toute l'année les coupures d'électricité et de gaz pour factures impayées",
@@ -29702,6 +29857,65 @@
    ],
    "quiz_constat": {
     "t": "Interventions pour impayés d'énergie chez les particuliers : 1,2 million en 2025, −3,7 % en un an (médiateur de l'énergie).",
+    "s": [
+     0
+    ]
+   },
+   "quiz_fam": "melenchon.logement.3"
+  },
+  {
+   "c": "melenchon",
+   "id": "logement.4",
+   "life": true,
+   "theme": "logement",
+   "title": "Rendre tous les logements neufs accessibles aux personnes handicapées",
+   "quiz_text": "Rendre tous les logements neufs accessibles aux personnes handicapées",
+   "quiz_concret": "Dans les immeubles neufs, tous les logements devraient être accessibles dès la construction, et non plus un sur cinq.",
+   "quiz_plus": "Aujourd'hui, 20 % des logements neufs en rez-de-chaussée ou avec ascenseur doivent être accessibles.",
+   "quiz_moins": "Les autres logements neufs sont déjà « évolutifs » : des travaux simples suffisent à les rendre accessibles.",
+   "quiz_preuve_pour": "pas d'étude",
+   "quiz_preuve_contre": "pas d'étude",
+   "quiz_cas_pour": [],
+   "quiz_cas_contre": [],
+   "quiz_etudes": "Pas d'évaluation trouvée de l'effet de la règle de 2018 sur le nombre de logements accessibles ni sur le coût de la construction ; les règles décrites sont celles que publie le ministère chargé du logement.",
+   "quiz_src": [
+    {
+     "l": "Ministère chargé du logement, « L'accessibilité du logement » (page mise à jour le 21/05/2026)",
+     "a": 2026,
+     "u": "https://www.ecologie.gouv.fr/politiques-publiques/laccessibilite-du-logement"
+    }
+   ],
+   "quiz_fam": "melenchon.logement.4"
+  },
+  {
+   "c": "melenchon",
+   "id": "logement.5",
+   "life": true,
+   "theme": "logement",
+   "title": "Supprimer l'abonnement d'eau et rendre gratuits les premiers mètres cubes",
+   "quiz_text": "Supprimer l'abonnement d'eau et rendre gratuits les premiers mètres cubes",
+   "quiz_concret": "La facture d'eau n'aurait plus de part fixe : les premiers mètres cubes seraient gratuits, les suivants payés selon la consommation.",
+   "quiz_plus": "L'abonnement pèse 16 % de la facture d'eau potable, quel que soit le volume consommé par le foyer.",
+   "quiz_moins": "L'abonnement finance une partie des charges fixes du service ; il est déjà plafonné à 30 % de son coût.",
+   "quiz_preuve_pour": "pas d'étude",
+   "quiz_preuve_contre": "pas d'étude",
+   "quiz_cas_pour": [],
+   "quiz_cas_contre": [],
+   "quiz_etudes": "Pas d'évaluation trouvée de l'effet d'une suppression de l'abonnement ou de premiers mètres cubes gratuits sur les factures et la consommation ; chiffres de l'observatoire des services publics d'eau et d'assainissement (Sispea).",
+   "quiz_src": [
+    {
+     "l": "Eaufrance, « Prix moyen global de l'eau au 1er janvier 2025 » (chiffre clé mis à jour le 31/07/2026 ; 4,69 € par m³ un an plus tôt)",
+     "a": 2026,
+     "u": "https://www.eaufrance.fr/chiffres-cles/prix-moyen-global-de-leau-au-1er-janvier-2025"
+    },
+    {
+     "l": "Office français de la biodiversité, observatoire Sispea, « Panorama des services et de leur performance en 2024 » (rapport national)",
+     "a": 2026,
+     "u": "https://www.eaufrance.fr/sites/default/files/documents/rapport_sispea_2024_vf_13-10-2026.pdf"
+    }
+   ],
+   "quiz_constat": {
+    "t": "Prix moyen de l'eau : 4,89 € par m³ au 1er janvier 2025, +4,3 % en un an (observatoire Sispea).",
     "s": [
      0
     ]
@@ -29754,7 +29968,7 @@
      2
     ]
    },
-   "quiz_fam": "melenchon.planification"
+   "quiz_fam": "retailleau.logement.1"
   },
   {
    "c": "le-pen",

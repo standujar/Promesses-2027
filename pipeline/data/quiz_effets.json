@@ -8464,73 +8464,6 @@
 }
 ]
 },
-"melenchon.logement.2": {
-"constat": "Logements mis en chantier : 262 000 en 2025, −29 % depuis 2016 ; +25 % sur un an à fin octobre 2026 (SDES).",
-"constat_s": [
-0,
-1
-],
-"pour": "Construire davantage de logements augmente l'offre et freine la hausse des loyers.",
-"preuve_pour": "faible",
-"contre": "Des logements publics en plus remplacent en partie des logements privés qui se seraient construits.",
-"preuve_contre": "faible",
-"cas_pour": [],
-"cas_contre": [],
-"etudes": "Pas d'évaluation française ; des évaluations à l'étranger, dans des contextes différents, trouvent que plus de logements neufs modèrent les loyers, mais que des logements publics en plus remplacent en partie des constructions privées.",
-"src": [
-{
-"l": "SDES, Construction de logements : résultats à fin octobre 2026 (France entière)",
-"a": 2026,
-"u": "https://www.statistiques.developpement-durable.gouv.fr/construction-de-logements-resultats-fin-octobre-2026-france-entiere"
-},
-{
-"l": "SDES, DiDo, « Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées) », millésime 2026-11",
-"a": 2026,
-"u": "https://www.statistiques.developpement-durable.gouv.fr/catalogue?page=dataset&datasetId=6513eed03b05e5cd969c2710"
-}
-]
-},
-"melenchon.logement.3": {
-"pour": "Plus de meublés touristiques fait monter les loyers dans certaines grandes villes, dont Paris et Lyon.",
-"preuve_pour": "mitigé",
-"contre": "Hors de quelques grandes villes, les meublés touristiques n'ont pas d'effet mesuré sur les loyers.",
-"preuve_contre": "mitigé",
-"cas_pour": [
-{
-"t": "Plus il y a de logements loués aux touristes, plus les loyers sont élevés à Paris, Lyon et Montpellier (Ayouba et al., France, 2020).",
-"s": [
-0
-]
-},
-{
-"t": "À Bordeaux, l'enregistrement obligatoire et la limite de 120 jours par an pour une résidence principale ont réduit de 43 % les jours loués aux touristes (Robertson, Dejean et Suire, France, 2024).",
-"s": [
-1
-]
-}
-],
-"cas_contre": [
-{
-"t": "Pas d'effet significatif des locations touristiques sur les loyers dans cinq des huit grandes villes étudiées (Ayouba et al., France, 2020).",
-"s": [
-0
-]
-}
-],
-"etudes": "Des études françaises trouvent que plus de meublés touristiques fait monter les loyers à Paris, Lyon et Montpellier, sans effet net dans cinq autres grandes villes ; à Bordeaux, l'encadrement a fait reculer de 43 % les jours loués aux touristes. Pas d'évaluation de l'effet d'une limite de jours sur les loyers.",
-"src": [
-{
-"l": "Ayouba, Breuillé, Grivault et Le Gallo, Does Airbnb Disrupt the Private Rental Market? An Empirical Analysis for French Cities (International Regional Science Review)",
-"a": 2020,
-"u": "https://ideas.repec.org/a/sae/inrsre/v43y2020i1-2p76-104.html"
-},
-{
-"l": "Robertson, Dejean et Suire, « Airbnb in the City » : assessing short-term rental regulation in Bordeaux (The Annals of Regional Science)",
-"a": 2024,
-"u": "https://nudd.univ-larochelle.fr/app/uploads/sites/10/2024/07/Airbnb20in20the20City20published.pdf"
-}
-]
-},
 "melenchon.aah": {
 "constat": "Allocataires de l'AAH : 1,37 million en 2024, +4,9 % en un an, près de trois quarts de plus depuis 2002 (Sécurité sociale).",
 "constat_s": [
@@ -8976,7 +8909,7 @@
 }
 ]
 },
-"melenchon.logement.4": {
+"melenchon.logement.2": {
 "constat": "Expulsions locatives exécutées avec le concours de la force publique : 24 556 en 2024 (DIHAL).",
 "constat_s": [
 1
@@ -9001,7 +8934,7 @@
 }
 ]
 },
-"melenchon.logement.5": {
+"melenchon.logement.3": {
 "constat": "Interventions pour impayés d'énergie chez les particuliers : 1,2 million en 2025, −3,7 % en un an (médiateur de l'énergie).",
 "constat_s": [
 0
@@ -9023,6 +8956,47 @@
 "l": "Énergie-info (médiateur national de l'énergie), la trêve hivernale des coupures d'énergie",
 "a": 2026,
 "u": "https://www.energie-info.fr/fiche_pratique/la-treve-hivernale/"
+}
+]
+},
+"melenchon.logement.4": {
+"pour": "Aujourd'hui, 20 % des logements neufs en rez-de-chaussée ou avec ascenseur doivent être accessibles.",
+"preuve_pour": "pas d'étude",
+"contre": "Les autres logements neufs sont déjà « évolutifs » : des travaux simples suffisent à les rendre accessibles.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet de la règle de 2018 sur le nombre de logements accessibles ni sur le coût de la construction ; les règles décrites sont celles que publie le ministère chargé du logement.",
+"src": [
+{
+"l": "Ministère chargé du logement, « L'accessibilité du logement » (page mise à jour le 21/05/2026)",
+"a": 2026,
+"u": "https://www.ecologie.gouv.fr/politiques-publiques/laccessibilite-du-logement"
+}
+]
+},
+"melenchon.logement.5": {
+"constat": "Prix moyen de l'eau : 4,89 € par m³ au 1er janvier 2025, +4,3 % en un an (observatoire Sispea).",
+"constat_s": [
+0
+],
+"pour": "L'abonnement pèse 16 % de la facture d'eau potable, quel que soit le volume consommé par le foyer.",
+"preuve_pour": "pas d'étude",
+"contre": "L'abonnement finance une partie des charges fixes du service ; il est déjà plafonné à 30 % de son coût.",
+"preuve_contre": "pas d'étude",
+"cas_pour": [],
+"cas_contre": [],
+"etudes": "Pas d'évaluation trouvée de l'effet d'une suppression de l'abonnement ou de premiers mètres cubes gratuits sur les factures et la consommation ; chiffres de l'observatoire des services publics d'eau et d'assainissement (Sispea).",
+"src": [
+{
+"l": "Eaufrance, « Prix moyen global de l'eau au 1er janvier 2025 » (chiffre clé mis à jour le 31/07/2026 ; 4,69 € par m³ un an plus tôt)",
+"a": 2026,
+"u": "https://www.eaufrance.fr/chiffres-cles/prix-moyen-global-de-leau-au-1er-janvier-2025"
+},
+{
+"l": "Office français de la biodiversité, observatoire Sispea, « Panorama des services et de leur performance en 2024 » (rapport national)",
+"a": 2026,
+"u": "https://www.eaufrance.fr/sites/default/files/documents/rapport_sispea_2024_vf_13-10-2026.pdf"
 }
 ]
 },

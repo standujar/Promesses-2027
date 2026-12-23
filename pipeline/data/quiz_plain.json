@@ -431,8 +431,8 @@
 "Le litre d'essence, de gazole et de fioul coûte quelques centimes de moins."
 ],
 "zemmour.accise": [
-"Baisser fortement les taxes sur les carburants",
-"Le litre d'essence ou de gazole coûte environ 40 centimes de moins."
+"Baisser d'un tiers la taxe sur les carburants",
+"Le litre d'essence ou de gazole coûte environ 25 centimes de moins."
 ],
 "le-pen.successions": [
 "Ne plus taxer l'héritage d'un logement jusqu'à 300 000 €",
@@ -786,16 +786,6 @@
 "Plus de dossier sur Parcoursup : le résultat au bac, avancé à la fin mai, déciderait de l'entrée dans les formations du supérieur.",
 "Supprimer Parcoursup : entrée dans le supérieur sur le seul baccalauréat, avancé à la seconde quinzaine de mai ; plus de contrôle continu en première et en terminale"
 ],
-"melenchon.logement.2": [
-"Construire 200 000 logements publics par an pendant cinq ans",
-"Les organismes publics bâtiraient un million de logements sur le quinquennat.",
-"200 000 logements publics par an pendant cinq ans"
-],
-"melenchon.logement.3": [
-"Limiter à 60 jours par an la location d'un logement aux touristes",
-"Au-delà de 60 jours dans l'année, un logement ne pourrait plus être loué en meublé de tourisme.",
-"Plafonner les meublés touristiques à 60 jours par an"
-],
 "melenchon.secu100": [
 "Rembourser entièrement les soins prescrits par la Sécurité sociale, qui reprendrait le rôle des mutuelles",
 "Plus de complémentaire santé à payer pour les soins prescrits ; fin des franchises et des dépassements d'honoraires en secteur conventionné."
@@ -848,15 +838,25 @@
 "Avoir un emploi deviendrait un critère de priorité dans l'attribution des logements sociaux.",
 "Logement social : priorité aux personnes qui travaillent dans les critères d'attribution"
 ],
-"melenchon.logement.4": [
+"melenchon.logement.2": [
 "Abroger la loi de 2023 qui a durci les peines contre les squats et raccourci les délais en cas de loyers impayés",
 "Les règles d'avant 2023 reviendraient pour les squats, les loyers impayés et les expulsions.",
 "Abroger la loi « Kasbarian » de 2023 (squats, loyers impayés et procédures d'expulsion)"
 ],
-"melenchon.logement.5": [
+"melenchon.logement.3": [
 "Interdire toute l'année les coupures d'électricité et de gaz pour factures impayées",
 "Un foyer en impayé garderait toujours assez de courant pour se chauffer et avoir de l'eau chaude.",
 "Interdire les coupures d'énergie toute l'année, avec une puissance minimale garantie fixée par décret"
+],
+"melenchon.logement.4": [
+"Rendre tous les logements neufs accessibles aux personnes handicapées",
+"Dans les immeubles neufs, tous les logements devraient être accessibles dès la construction, et non plus un sur cinq.",
+"Imposer 100 % de logements accessibles dans les constructions neuves, en revenant sur la loi ELAN de 2018"
+],
+"melenchon.logement.5": [
+"Supprimer l'abonnement d'eau et rendre gratuits les premiers mètres cubes",
+"La facture d'eau n'aurait plus de part fixe : les premiers mètres cubes seraient gratuits, les suivants payés selon la consommation.",
+"Eau : supprimer l'abonnement et rendre gratuits les premiers mètres cubes"
 ],
 "glucksmann.logement.3": [
 "Construire 420 000 logements par an, avec une loi qui fixe pour cinq ans la politique du logement",
