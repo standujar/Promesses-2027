@@ -65,4 +65,4 @@ curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://p2027.org/api/reports
 
 ## Rappel légal
 
-La loi interdit la publication de sondages la veille et le jour de chaque tour : l'app les masque automatiquement les 17-18 avril et 1er-2 mai 2027 (heure de Paris).
+La loi interdit la publication de sondages la veille et le jour de chaque tour : l'app les masque automatiquement les 10-11 et 24-25 avril 2027 (heure de Paris).

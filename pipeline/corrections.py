@@ -750,13 +750,15 @@ for cid,txt in (('glucksmann',"Leasing social : une voiture électrique à envir
 from decimal import Decimal, ROUND_HALF_UP
 from statistics import mean
 SG=json.load(open('data/sondages.json'))
-MOY={cid:mean(sum(i['scores'][cid])/2 for i in SG['instituts'] if cid in i['scores']) for cid in ORD}
+MOY = {cid: mean(sum(i['scores'][cid]) / 2 for i in SG['instituts'] if cid in i['scores'])
+       for cid in ORD if any(cid in i['scores'] for i in SG['instituts'])}
 for c0 in D['candidates']:
-    c0['poll']=str(Decimal(str(MOY[c0['id']])).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)).replace('.',',')+' %'
-ORD=sorted(ORD,key=lambda i:-MOY[i])
+    score = MOY.get(c0['id'])
+    c0['poll'] = '' if score is None else str(Decimal(str(score)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)).replace('.', ',') + ' %'
+ORD = sorted(ORD, key=lambda i: -MOY.get(i, -1))
 D['candidates'].sort(key=lambda c:ORD.index(c['id']))
 D['sondages']={'regle':SG['_regle'],'date':SG['date'],'exclus':SG['exclus'],
-               'couverture_partielle':any(len(i['scores']) != len(MOY) for i in SG['instituts']),
+               'couverture_partielle':any(len(i['scores']) != len(ORD) for i in SG['instituts']),
                'instituts':[{k:i[k] for k in ('institut','pour','terrain','url')} for i in SG['instituts']]}
 
 # --- review 20 : lignes immigration reprises de l'Observatoire de l'immigration et de la démographie, recalculées avec les données officielles (29/10/2026) ; registre S087
@@ -5453,7 +5455,7 @@ D['asof'] = '27 novembre 2026'
 #     annexe 7 : ligne directe 53 % des droits) : 16,0 × 53 % ≈ −8,5 ; borne basse −16,0 (suppression de tous les droits de succession, version
 #     du site et du discours de Toulon) ; borne haute −8,5 ; donations en ligne directe : part non publiée, non comptées, comme chez Lisnard.
 # 1
-ORD = sorted(ORD, key=lambda i: (-round(MOY[i], 9), SG['ordre_precedent'].index(i)))
+ORD = sorted(ORD, key=lambda i: (-round(MOY.get(i, -1), 9), SG['ordre_precedent'].index(i)))
 assert sorted(SG['ordre_precedent']) == sorted(ORD)
 D['candidates'].sort(key=lambda c: ORD.index(c['id']))
 # 2
@@ -6246,6 +6248,96 @@ MISS_ADD('melenchon', "plan « sport » (11/12/2026) : suppression de l'Agence n
     "plan « eau » (1/12/2026) : gratuité des premiers mètres cubes et suppression de l'abonnement (volumes et compensation aux services d'eau non publiés, même lecture que la gratuité des premières quantités d'énergie), fin des délégations au privé pour une gestion publique à 100 % (indemnités de fin de contrat non publiées), effectifs de la police de l'eau et des inspecteurs de l'environnement au moins triplés (effectif de départ non publié), fin du plafond des recettes des agences de l'eau et affectation de toutes les redevances (montant aujourd'hui reversé au budget général non publié par le plan), fonds de dépollution et taxe sur l'eau embouteillée exportée (taux non publiés) ; "
     "plan « laïcité » (8/12/2026) : abrogation du concordat d'Alsace-Moselle pour les cultes (« plus de 55 millions d'euros d'argent public par an » selon le plan : chiffre du camp, sous 1 Md€), abrogation de la loi Carle et fin des subventions facultatives des collectivités à l'investissement de l'enseignement privé (montant visé non publié ; les « plus de 12 milliards d'euros d'argent public par an » cités par le plan décrivent le financement de l'enseignement privé, non une économie annoncée), avantages fiscaux des cultes abrogés (liste et rendement non publiés), service public gratuit des obsèques (périmètre de la gratuité non publié) ; "
     "plan « condition animale » (8/12/2026) : TVA à 20 % pour les établissements à but lucratif qui reposent sur la captivité animale (assiette non publiée), fermeture des fermes-usines et sortie de l'élevage en cages (accompagnement non publié)")
+
+# --- review 86 : annonces, précisions des programmes et dates du scrutin (28/12/2026)
+assert D['asof'] == '22 décembre 2026'
+D['asof'] = '28 décembre 2026'
+# Élysée, 23/12 : scrutin les 11 et 25 avril. Masquage la veille et le jour, heure de Paris.
+assert D['blackout'] == ['2027-04-17', '2027-04-18', '2027-05-01', '2027-05-02']
+D['blackout'] = ['2027-04-10', '2027-04-11', '2027-04-24', '2027-04-25']
+
+# Le Pen : deux taux ne suffisent pas à reconstituer le barème. Le chiffrage du suramortissement reste celui du camp.
+bfm15 = "BFM Business avec l'AFP, déplacement à La Réunion (15/12/2026)"
+bfm15_url = 'https://www.bfmtv.com/economie/il-est-aujourd-hui-de-25-marine-le-pen-veut-instaurer-un-impot-sur-les-societes-progressif-avec-5-tranches-allant-de-5-a-32_AD-202612150220.html'
+m = M('le-pen', 'is_progressif')
+assert m['claude']['nc'] and m['proposal'].endswith('les autres taux et les seuils ne sont pas publiés.')
+m['proposal'] = ("Impôt sur les sociétés progressif à cinq tranches, taux de 5 à 32 % ; seuils et taux intermédiaires non publiés. "
+                 "La tranche supérieure remplacerait la surtaxe des grands groupes.")
+_r61('le-pen', 'is_progressif', 'formula', [("un taux de 32 % est évoqué pour les grands groupes ; sans les autres taux, les seuils",
+                                           "sans les taux intermédiaires, les seuils")])
+m['estimates'].append(annonce20(bfm15, 'Cinq tranches de 5 à 32 %, sans précision des seuils.', bfm15_url))
+_r61('le-pen', 'suramortissement', 'note', [("Le chiffre du RN suppose un dispositif bien plus large ; taux et champ non publiés.",
+    "La candidate précise le 15 décembre : suramortissement de 150 % pour les investissements dans la robotique, le numérique et les logiciels.")])
+M('le-pen', 'suramortissement')['estimates'].append(annonce20(bfm15, 'Suramortissement de 150 % : robotique, numérique et logiciels.', bfm15_url))
+
+# Mélenchon : compléments sans montant isolable, pas de cumul avec les 2 Md€ annuels du plan Outre-mer.
+URLFIX = {'https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_version-web.pdf':
+          'https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf'}
+USED = set()
+fix_urls(D)
+assert USED == set(URLFIX), f"URLFIX sans effet : {set(URLFIX) - USED}"
+MISS('melenchon', 'échelle mobile des salaires temporaire',
+     "échelle mobile des salaires temporaire (au Havre : salaires exprimés en multiples du SMIC dans les contrats et indexés sur lui, selon L'Insoumission, média du mouvement, 9/12/2026)")
+MISS_ADD('melenchon', "taux maximaux de sel, de sucre et d'acides gras saturés dans les aliments transformés (communiqué du 30/11/2026 : normes, pas une taxe ; seuils non publiés)")
+MISS('melenchon', 'accord LFI–Les Écologistes : abandon du canal Seine-Nord',
+     "alignement immédiat des prestations et du droit du travail à Mayotte sur l'Hexagone, aide médicale d'État à Mayotte, prime de vie chère étendue aux bénéficiaires des minima sociaux et aux personnes sous le seuil de pauvreté, annulation de la dette de la Nouvelle-Calédonie (montants supplémentaires non isolés) ; "
+     "accord de coalition LFI–Les Écologistes approuvé le 13/12/2026 : garantie universelle des loyers (coût non publié), budget européen à 2 % du PIB en 2035 (part française non publiée), abandon du canal Seine-Nord")
+
+# Lisnard : même règle que pour l'audiovisuel de Retailleau et de Zemmour, sans périmètre ni évaluation indépendante.
+MISS('lisnard', "privatisation de France 2 et réorganisation de l'audiovisuel public (cession : opération financière ; effet annuel non publié, même lecture que l'audiovisuel de Retailleau et de Zemmour)",
+     "réduction du nombre de chaînes et stations publiques ; au moins 1 Md€ par an d'économies sur France Télévisions selon le candidat (Capital, 25 et 27/12/2026 : chaînes non précisées, pas de chiffrage indépendant)")
+MISS('lisnard', 'charges supprimées pour les employeurs à domicile au niveau du SMIC et charges patronales négatives', 'charges patronales négatives')
+sl = C['lisnard']['sim']
+assert all(sl['etr'][a] == 'lt10' for a in ('af', 'apl', 'minima')) and 'depuis au moins 5 ans' in sl['etrangers']
+sl['etrangers'] = sl['etrangers'].replace('depuis au moins 5 ans', 'depuis au moins dix ans (Lyon, 13/12/2026)')
+m = M('lisnard', 'retraites')
+assert '65 ans et 43,5 ans de cotisation' in m['proposal'] and 'Calendrier du candidat non publié' in m['claude']['note']
+m['claude']['note'] += (" Le 27 décembre, le candidat présente les 65 ans et 43,5 années de cotisation comme une « dernière réforme paramétrique ». "
+                       "Ensuite, l'âge de départ serait libre à condition d'avoir acquis une pension garantie en pourcentage du SMIC (taux non publié).")
+m['estimates'].append(annonce20('Capital, vidéo du candidat (27/12/2026)', '65 ans et 43,5 années de cotisation pendant la transition, puis départ libre sous condition de pension minimale.',
+                                'https://www.capital.fr/votre-retraite/43-ans-et-demi-de-cotisation-depart-a-65-ans-la-derniere-reforme-des-retraites-que-prevoit-david-lisnard-1532918'))
+
+# Glucksmann : le seuil est confirmé par écrit, sans indication d'une perte du gain au-delà.
+MISS_ADD('glucksmann', "« loi Florange 2 » : remboursement des aides de l'État et des collectivités par les groupes privés qui ne tiennent pas leurs engagements (montant non publié) ; industrie à 12 % du PIB (financement non précisé ; Tout-Metz, média local, 18/12/2026)")
+m = M('glucksmann', 'heritages')
+m['estimates'].append(annonce20('Simulateur de Raphaël Glucksmann, méthodologie (décembre 2026)',
+    '« CSG progressive jusqu’à 4 000 € net par mois avant impôt sur le revenu »', 'https://monsalaire.glucks2027.fr/methodologie'))
+_r61('glucksmann', 'heritages', 'note', [("(oral) ; le barème écrit du simulateur de la campagne prime (règle commune) : gardé, avec son gain plafonné pour tous les salaires au-delà de 44 808 € bruts par an, y compris au-delà de 4 000 € nets, jusqu'à un texte écrit qui dise autre chose.",
+    "(seuil confirmé par écrit dans la méthode du simulateur de la campagne). Elle ne précise pas ce que devient le gain au-delà. Le barème publié le 4 novembre reste appliqué, avec un gain plafonné au-delà de 44 808 € bruts par an.")])
+_r61('glucksmann', 'heritages', 'note', [("à l'oral (17/11/2026) : le barème écrit, qui garde le gain au-delà, prime",
+    "(entretien du 17/11/2026 et méthode du simulateur de la campagne) : le barème écrit garde le gain au-delà")], k=C['glucksmann']['sim']['salaire_net'])
+
+MISS_ADD('philippe', "« Super-Dutreil » pour la transmission des exploitations agricoles (déplacement en Alsace, 21 et 22/12/2026 : paramètres non publiés)")
+MISS('attal', "banque nationale d'investissement dans le logement qui financerait jusqu'à la moitié du prix d'une première résidence des jeunes et des classes moyennes",
+     "Banque nationale pour le logement qui financerait jusqu'à 50 % du prix d'une première résidence des jeunes et des classes moyennes (mensualité réduite de 30 % en moyenne selon le site du candidat, 27/12/2026)")
+
+# Électricité : la seule part État et la baisse sans liste de taxes ne sont pas des suppressions de toute l'accise.
+for cid, mid in [('lisnard', 'accise_electricite'), ('zemmour', 'taxes_electricite')]:
+    m = M(cid, mid)
+    assert m['verdict'] == 'faisable' and m['obstacle'].startswith('Par la loi de finances')
+    m['claude']['inputs'].extend([
+        {'label': 'Accise des ménages au 1er août 2026', 'value': "30,62 €/MWh jusqu'à 36 kVA, soit 3,7 c€/kWh TVA comprise (30,62 × 1,20 ÷ 10)",
+         'source': 'CRE, tarifs réglementés au 1er août (16/07/2026)', 'url': 'https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2026/260716_CP_TRVE_Aout_2026.pdf'},
+        {'label': "Minimum européen sur l'électricité", 'value': '1,0 €/MWh hors entreprises ; 0,5 €/MWh pour les entreprises',
+         'source': 'Directive 2003/96/CE, annexe I, tableau C (27/10/2003)', 'url': 'https://www.legislation.gov.uk/eudr/2003/96/annexes'}])
+_r61('lisnard', 'accise_electricite', 'note', [('Transferts aux collectivités et péréquation exclus.',
+    "Transferts aux collectivités et péréquation exclus. Supprimer la seule part de l'État laisse l'accise au-dessus du minimum européen.")])
+m = M('zemmour', 'taxes_electricite')
+assert m['claude']['central'] == 0 and m['obstacle'].endswith('consommateurs concernés non publiés.')
+m['obstacle'] += " L'accise doit rester au moins au minimum européen."
+_r61('zemmour', 'taxes_electricite', 'note', [("La baisse des taxes est distincte de la fin des certificats d'économies d'énergie (fiche à part).",
+    "La suppression complète de l'accise n'est qu'un repère : elle serait contraire au minimum européen. Les 4,8 c€/kWh du simulateur dépassent les 3,7 c€/kWh de l'accise TVA comprise. L'écart peut venir des certificats d'économies d'énergie, déjà traités à part. Sans liste des taxes visées, la baisse reste non chiffrable.")])
+
+# Retailleau : même emplacement que les points d'Attal ; missions reprises par les universités, aucune économie imputée.
+m = M('retailleau', 'immigration')
+_r61('retailleau', 'immigration', 'proposal', [('quotas de visas et de titres de séjour fixés par la loi,',
+    "quotas de visas et de titres de séjour fixés par la loi, système à points pour l'immigration de travail (âge, diplômes, français, expérience professionnelle, capacité d'intégration et casier judiciaire vierge),")], k=m)
+m['estimates'].append(annonce20('Bruno Retailleau, mesure n° 125 (30/11/2026)', "Système à points pour l'immigration de travail.",
+                                'https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins'))
+sr = C['retailleau']['sim']
+assert 'après 5 ans de séjour régulier et de travail' in sr['etrangers']
+sr['etrangers'] += " Système à points pour l'immigration de travail."
+MISS_ADD('retailleau', "enseignement supérieur (programme du 15/12/2026) : bourses relevées jusqu'au niveau du RSA pour les plus modestes, indexées sur l'inflation et soumises à assiduité (barème et redéploiement non détaillés), une Université des métiers par région et 40 000 ingénieurs spécialisés en IA d'ici 2030 (coût non publié), Écoles du professorat à la place des INSPE avec deux ans de formation rémunérée et dix ans d'engagement (missions reprises, rémunération non publiée), année de réflexion avant la licence pour les bacheliers en difficulté (coût non publié), institut des sciences humaines et sociales du CNRS supprimé et chercheurs transférés aux universités (missions reprises : aucune économie comptée)")
 
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:

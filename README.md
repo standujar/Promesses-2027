@@ -1,17 +1,17 @@
 # Promesses 2027
 
-Les programmes des candidats à la présidentielle française de 2027 (1er tour le 18 avril 2027), chiffrés mesure par mesure avec une méthode unique, confrontés aux estimations indépendantes publiées et aux obstacles juridiques. Simulateur personnel, quiz à l'aveugle, faisabilité, et un volet « vie quotidienne » (sécurité, santé, école, environnement, logement, libertés, économie, rayonnement).
+Les programmes des candidats à la présidentielle française de 2027 (1er tour le 11 avril 2027, second tour le 25 avril), chiffrés mesure par mesure avec une méthode unique, confrontés aux estimations indépendantes publiées et aux obstacles juridiques. Simulateur personnel, quiz à l'aveugle, faisabilité, et un volet « vie quotidienne » (sécurité, santé, école, environnement, logement, libertés, économie, rayonnement).
 
 **Site : [p2027.org](https://p2027.org)**
 
 <!-- totaux:debut (généré par pipeline/run.py, ne pas modifier à la main) -->
-Données à jour au 22 décembre 2026 : 8 candidats, 193 mesures.
+Données à jour au 28 décembre 2026 : 8 candidats, 193 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
 | Marine Le Pen | RN | 30 | −90,5 | −118,2 à −71,4 |
-| Jean-Luc Mélenchon | LFI | 31 | −256,8 | −287,2 à −213,2 |
 | David Lisnard | Nouvelle Énergie | 16 | −78,5 | −93,1 à −72,5 |
+| Jean-Luc Mélenchon | LFI | 31 | −256,8 | −287,2 à −213,2 |
 | Raphaël Glucksmann | PS-Place publique | 9 | −86,0 | −114,8 à −64,8 |
 | Édouard Philippe | Horizons | 12 | −2,0 | −28,2 à +1,4 |
 | Gabriel Attal | Renaissance | 10 | −76,1 | −87,0 à −71,1 |
