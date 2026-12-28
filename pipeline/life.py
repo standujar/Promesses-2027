@@ -2236,6 +2236,15 @@ _so('lisnard', 'ecole', add=[_s('Capital, entretien à Valeurs actuelles (27/12/
 assert _cur('attal', 'economie')[1]['text'].startswith('Loi de stabilité fiscale et normative de cinq ans')
 _so('attal', 'economie', add=[_s('Gabriel Attal, loi de paix fiscale et normative sur cinq ans (27/08/2026)', 'https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale')])
 
+# --- review 86 : nucléaire, même test pour les huit (28/12/2026 ; S106, S479)
+# Une proposition précise passe devant les intentions. La PPE (11/02) est antérieure à la climatisation (15/11).
+MEDIAS += ('lejdd.fr',)
+_ps = _cur('le-pen', 'environnement')
+assert [p['verifiable'] for p in _ps] == [True, True, True, False, False]
+assert _ps[3]['text'].startswith('Climatiser toutes les écoles') and _ps[4]['text'] == "S'opposer à la PPE 2026, dont elle estime le coût à 300 Md€"
+_put('le-pen', 'environnement', _ps[:3] + [_p('Prolonger les réacteurs existants à 60 ans et plus et lancer 14 à 20 nouveaux EPR2'), _ps[3]])
+_so('le-pen', 'environnement', add=[_s('Le JDD, Aliénor Trouvé, les programmes des candidats sur le nucléaire (9/12/2026)',
+    'https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899')])
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

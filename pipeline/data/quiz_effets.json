@@ -839,6 +839,13 @@
 ]
 },
 "le-pen.enr": {
+"complement": "Le même programme prévoit aussi de prolonger les réacteurs existants et de lancer de nouveaux EPR2.",
+"complement_ref": [
+"le-pen.environnement.4"
+],
+"complement_text": {
+"le-pen.environnement.4": "Prolonger les réacteurs existants à 60 ans et plus et lancer 14 à 20 nouveaux EPR2"
+},
 "constat": "Électricité consommée : 451 TWh en 2025, environ 6 % sous 2014-2019 ; exportations record de 92,3 TWh (RTE).",
 "constat_s": [
 4
