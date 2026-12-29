@@ -70,15 +70,14 @@
    {
     "theme": "social",
     "proposals": [
-     {"text": "Prestations non contributives réservées aux étrangers résidant régulièrement en France depuis au moins cinq ans", "verifiable": true},
+     {"text": "Prestations non contributives réservées aux étrangers résidant régulièrement en France depuis au moins dix ans", "verifiable": true},
      {"text": "Plus faible salaire à temps plein supérieur d'au moins 500 € au revenu d'assistance", "verifiable": true},
      {"text": "Fin du versement des prestations non contributives à l'étranger", "verifiable": true},
-     {"text": "Quotient familial entièrement déplafonné", "verifiable": true},
-     {"text": "Minimum vieillesse de 1 000 € par mois, en complément d'un socle de pension dès 65 ans", "verifiable": true}
+     {"text": "Quotient familial entièrement déplafonné", "verifiable": true}
     ],
     "evidence": "",
     "sources": [
-     {"label": "Nouvelle Énergie, programme « Immigration »", "year": 2026, "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"},
+     {"label": "Nouvelle Énergie, meeting de Lyon du 13 décembre (compte rendu du 18/12/2026)", "year": 2026, "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/"},
      {"label": "Nouvelle Énergie, compte rendu d'« Objectif Élysée 2027 » (28/10/2026)", "year": 2026, "url": "https://www.unenouvelleenergie.fr/david-lisnard-sur-cnews-et-europe-1-je-ne-suis-pas-candidat-pour-un-poste-je-viens-pour-redresser-le-pays/"},
      {"label": "Nouvelle Énergie, « Quel candidat veut que le travail paie plus que l'assistanat ? » (meeting de Benfeld, 25/09)", "year": 2026, "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-que-le-travail-paie-plus-que-l-assistanat/"},
      {"label": "Nouvelle Énergie, « Quel candidat veut regrouper les aides sociales en une allocation unique ? » (meeting de Saint-Raphaël, 3/07)", "year": 2026, "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique"},

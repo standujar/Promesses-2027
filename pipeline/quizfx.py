@@ -23,7 +23,7 @@ def sans_etranger(v, k):
 
 def quiz_fx(v, k):
     """Ancien format : [plus, moins, sources]. Nouveau : {constat, constat_s, pour, preuve_pour, contre, preuve_contre,
-    complement, complement_ref, cas_pour, cas_contre, etudes, src} :
+    complement, complement_ref, complement_text (texte visé par chaque référence positionnelle), cas_pour, cas_contre, etudes, src} :
     le constat (la réalité française que la proposition veut traiter : dernier chiffre officiel et évolution en %, même forme pour toutes),
     le meilleur argument réel de chaque côté avec la force de ses preuves (un fait que la mesure ne dit pas d'elle-même :
     effet mesuré, ordre de grandeur ; jamais la mesure redite à l'envers, même test des deux côtés), le complément (une autre mesure du même programme qui répond

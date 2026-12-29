@@ -1,7 +1,7 @@
 {
 "_regles": "Par proposition : « Pour » et « Contre », le meilleur argument réel de chaque côté (100 caractères environ, en mots simples, sans pays ni étude) : un fait que la mesure ne dit pas d'elle-même (ce qui s'est passé quand elle a été appliquée : effet mesuré, ordre de grandeur, effet de bord), jamais la mesure redite à l'envers, même test pour les deux côtés, la force des preuves de chacun (solide, mitigé, faible, pas d'étude), 0 à 3 cas réels sourcés par côté (le fait observé, puis source, lieu et année entre parenthèses), l'état des études et les sources (format dans pipeline/quizfx.py ; l'ancien format [plus, moins, sources] reste lu). Même méthode et même exigence pour toutes les mesures, sans fausse symétrie : rien d'inventé pour équilibrer. Mêmes cas pour les mesures du même type. Pas de nom, pas de coût de la mesure, pas de faisabilité juridique, pas de jugement moral. Les sources dont le titre ou l'adresse nomme un candidat ne sont pas affichées (quiz à l'aveugle). Pas ou peu d'exemple étranger (décision du porteur du projet, 11/11/2026) : les cas sont observés en France, outre-mer compris (une institution ou une décision de l'Union compte quand la France y participe ; un fait qui ne concerne qu'un autre pays est retiré) ; l'état des études ne nomme aucun pays étranger et ne donne aucun chiffre étranger : quand des évaluations n'existent qu'à l'étranger, une seule phrase, « Pas d'évaluation française ; des évaluations à l'étranger, dans des contextes différents, trouvent … » ; les niveaux de preuve sont jugés sur les preuves françaises (au plus « faible » si seules des évaluations étrangères existent, « pas d'étude » s'il n'y en a aucune), les mêmes pour les mesures du même type ; « Pour » et « Contre » reposent sur un fait français ou, à défaut, sur le mécanisme, sans pays (contrôle dans pipeline/quizfx.py, liste fermée de noms de pays, régions et villes étrangers). Une proposition précise et reconfirmée entre au quiz même sans évaluation : le Pour et le Contre disent alors ce que la mesure change concrètement, sans affirmer d'effet, avec le niveau « pas d'étude » (décision du porteur du projet, 11/11/2026).",
 "attal.annee_blanche": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee).",
 "constat_s": [
 1
 ],
@@ -33,9 +33,9 @@
 "u": "https://insee.fr/fr/statistiques/fichier/4797668/FPS2020-D2.pdf"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 }
 ]
 },
@@ -279,7 +279,7 @@
 ]
 },
 "attal.regle_or": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
 "constat_s": [
 0,
 1
@@ -305,9 +305,9 @@
 "u": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&time=2019&time=2024&time=2025"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 },
 {
 "l": "Haut Conseil des finances publiques, avis n° HCFP-2026-2 sur les comptes de l'année 2025 (16 avril 2026)",
@@ -839,10 +839,13 @@
 ]
 },
 "le-pen.enr": {
-"complement": "Le même programme prévoit aussi de relancer le nucléaire et l'hydroélectricité.",
+"complement": "Le même programme prévoit aussi de prolonger les réacteurs existants et de lancer de nouveaux EPR2.",
 "complement_ref": [
-"le-pen.environnement.2"
+"le-pen.environnement.4"
 ],
+"complement_text": {
+"le-pen.environnement.4": "Prolonger les réacteurs existants à 60 ans et plus et lancer 14 à 20 nouveaux EPR2"
+},
 "constat": "Électricité consommée : 451 TWh en 2025, environ 6 % sous 2014-2019 ; exportations record de 92,3 TWh (RTE).",
 "constat_s": [
 4
@@ -1770,7 +1773,7 @@
 ]
 },
 "melenchon.dette": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee) ; intérêts : 2,2 % du PIB en 2025, 1,5 % en 2019 (Eurostat).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee) ; intérêts : 2,2 % en 2025, 1,5 % en 2019 (Eurostat).",
 "constat_s": [
 3,
 4,
@@ -1825,9 +1828,9 @@
 "u": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&unit=PC_GDP&sector=S13&na_item=D41PAY&time=2015&time=2019&time=2025"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 }
 ]
 },
@@ -2796,6 +2799,9 @@
 "complement_ref": [
 "retailleau.environnement.3"
 ],
+"complement_text": {
+"retailleau.environnement.3": "Mobiliser jusqu'à 4 GW de nouvelles capacités hydroélectriques"
+},
 "constat": "Électricité consommée : 451 TWh en 2025, environ 6 % sous 2014-2019 ; exportations record de 92,3 TWh (RTE).",
 "constat_s": [
 3
@@ -3161,6 +3167,9 @@
 "retailleau.securite",
 "retailleau.securite.4"
 ],
+"complement_text": {
+"retailleau.securite.4": "Majorité pénale abaissée à 15 ans, courtes peines de 15 jours en centres dédiés"
+},
 "constat": "Violences physiques hors famille +32 %, viols et tentatives +239 % de 2016 à 2025 ; vols violents −46 % (SSMSI).",
 "constat_s": [
 5
@@ -3839,6 +3848,9 @@
 "complement_ref": [
 "retailleau.logement.2"
 ],
+"complement_text": {
+"retailleau.logement.2": "Intérêts d'emprunt déductibles à 50, 75 ou 100 % selon le nombre d'enfants"
+},
 "constat": "Logements mis en chantier : 262 000 en 2025, −29 % depuis 2016 ; +25 % sur un an à fin octobre 2026 (SDES).",
 "constat_s": [
 1,
@@ -3926,6 +3938,9 @@
 "complement_ref": [
 "retailleau.logement.1"
 ],
+"complement_text": {
+"retailleau.logement.1": "Un million de logements supplémentaires en cinq ans"
+},
 "constat": "Logements mis en chantier : 262 000 en 2025, −29 % depuis 2016 ; +25 % sur un an à fin octobre 2026 (SDES).",
 "constat_s": [
 2,
@@ -4538,8 +4553,7 @@
 "melenchon.sante.2": {
 "complement": "Le même programme prévoit aussi un plan pluriannuel de recrutement de soignants et de médecins à l'hôpital.",
 "complement_ref": [
-"melenchon.hopitaux",
-"melenchon.sante.1"
+"melenchon.hopitaux"
 ],
 "constat": "En 20 ans, plus de 40 % des maternités sans néonatologie ont fermé ; 6,4 % des mères à plus de 30 min (2021).",
 "constat_s": [
@@ -4591,10 +4605,13 @@
 ]
 },
 "retailleau.sante.1": {
-"complement": "Le même programme prévoit aussi un réexamen régulier des arrêts maladie, sans en préciser les modalités.",
+"complement": "Le même programme prévoit aussi de contrôler les prescriptions d'arrêts maladie.",
 "complement_ref": [
 "retailleau.sante.2"
 ],
+"complement_text": {
+"retailleau.sante.2": "4 Md€ d'économies sur les arrêts maladie via contrôle des prescriptions"
+},
 "constat": "Indemnités d'arrêt maladie : +66 % de 2014 à 2025, à 11,3 Md€ (Sécurité sociale, hors crise sanitaire).",
 "constat_s": [
 4
@@ -4721,6 +4738,9 @@
 "complement_ref": [
 "lisnard.sante.3"
 ],
+"complement_text": {
+"lisnard.sante.3": "Liberté d'installation, exonération de CFE pour les médecins libéraux en zone sous-dense"
+},
 "constat": "Sans médecin traitant en 2025 : 11,4 % des 16 ans et plus (11,5 % en 2022), 3,9 % des malades chroniques (6 %) (Sécurité sociale).",
 "constat_s": [
 3
@@ -4798,6 +4818,9 @@
 "complement_ref": [
 "lisnard.sante.1"
 ],
+"complement_text": {
+"lisnard.sante.1": "Doubler le nombre d'étudiants en médecine d'ici 2030"
+},
 "constat": "Sans médecin traitant en 2025 : 11,4 % des 16 ans et plus (11,5 % en 2022), 3,9 % des malades chroniques (6 %) (Sécurité sociale).",
 "constat_s": [
 4
@@ -5775,6 +5798,9 @@
 "complement_ref": [
 "zemmour.environnement.1"
 ],
+"complement_text": {
+"zemmour.environnement.1": "Six EPR d'ici 2035 et quatorze d'ici 2045"
+},
 "constat": "Électricité consommée : 451 TWh en 2025, environ 6 % sous 2014-2019 ; exportations record de 92,3 TWh (RTE).",
 "constat_s": [
 4
@@ -6862,7 +6888,7 @@
 ]
 },
 "lisnard.gel_pensions": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee).",
 "constat_s": [
 1
 ],
@@ -6900,9 +6926,9 @@
 "u": "https://www.ipp.eu/wp-content/uploads/2026/09/Note_contribution_retraites_129.pdf"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 }
 ]
 },
@@ -7692,7 +7718,7 @@
 ]
 },
 "le-pen.regle_or": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
 "constat_s": [
 0,
 1
@@ -7718,9 +7744,9 @@
 "u": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&time=2019&time=2024&time=2025"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 },
 {
 "l": "Haut Conseil des finances publiques, avis n° HCFP-2026-2 sur les comptes de l'année 2025 (16 avril 2026)",
@@ -7730,7 +7756,7 @@
 ]
 },
 "philippe.regle_or": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
 "constat_s": [
 0,
 1
@@ -7756,9 +7782,9 @@
 "u": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&time=2019&time=2024&time=2025"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 },
 {
 "l": "Haut Conseil des finances publiques, avis n° HCFP-2026-2 sur les comptes de l'année 2025 (16 avril 2026)",
@@ -7768,7 +7794,7 @@
 ]
 },
 "retailleau.regle_or": {
-"constat": "Dette publique : de 98 % du PIB fin 2019 à 119 % mi-2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
+"constat": "Dette publique : 98 % du PIB fin 2019, 119,6 % fin septembre 2026 (Insee) ; déficit : 5,1 % du PIB en 2025 (Eurostat).",
 "constat_s": [
 0,
 1
@@ -7794,9 +7820,9 @@
 "u": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&time=2019&time=2024&time=2025"
 },
 {
-"l": "Insee, dette trimestrielle des administrations publiques au sens de Maastricht, en points de PIB (série 010777608)",
+"l": "Insee, dette publique au troisième trimestre 2026 (18/12/2026)",
 "a": 2026,
-"u": "https://www.insee.fr/fr/statistiques/serie/010777608"
+"u": "https://www.insee.fr/fr/statistiques/9203481"
 },
 {
 "l": "Haut Conseil des finances publiques, avis n° HCFP-2026-2 sur les comptes de l'année 2025 (16 avril 2026)",
@@ -9274,6 +9300,9 @@
 "complement_ref": [
 "philippe.sante.3"
 ],
+"complement_text": {
+"philippe.sante.3": "Obligation de solidarité : chaque médecin, au moins une semaine par an dans les zones qui manquent de soignants ; faute d'accord en un an, installation en zone dense conditionnée au départ d'un confrère"
+},
 "constat": "Sans médecin traitant en 2025 : 11,4 % des 16 ans et plus (11,5 % en 2022), 3,9 % des malades chroniques (6 %) (Sécurité sociale).",
 "constat_s": [
 3

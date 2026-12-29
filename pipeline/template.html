@@ -683,7 +683,11 @@ function board(){
       <span class="top"><span class="nm">${esc(c.short)}</span><span class="val" style="color:${colorOf(t.sum)}">${md1(t.sum)}</span></span>
       <span class="track"><i class="zero" style="left:${x(0)}%"></i><i class="bar" style="left:${a}%;width:${Math.max(w,.8)}%;background:${colorOf(t.sum)};opacity:.75"></i><i class="rng" style="left:${x(t.p10)}%;width:${x(t.p90)-x(t.p10)}%"></i></span><span class="pt">${esc(c.party)}${pollTxt(c)?' · '+esc(c.poll):''} · ${eur(Math.abs(perHH(t.sum)),false)} de déficit ${t.sum<0?'en plus':'en moins'} par ménage et par an${t.confirm&&t.confirm.length?` · ${t.confirm.length} mesure${t.confirm.length>1?'s':''} non confirmée${t.confirm.length>1?'s':''} hors total`:''}</span></button>`; }).join('');
   document.querySelectorAll('#board .brow').forEach(b=>b.onclick=()=>{ cur=b.dataset.c; theme='all'; ftab='budget'; go('cand'); });
-  const pn=document.getElementById('poll-note'); pn.hidden=blackout||!pollDate; pn.textContent=pn.hidden?'':`· intentions de vote : moyenne au ${pollDate}${D.sondages?.couverture_partielle?' (instituts variables selon le candidat)':''}`;
+  const pn=document.getElementById('poll-note');
+  pn.hidden=blackout||!pollDate;
+  pn.textContent=pn.hidden?'':!D.sondages.instituts.length
+    ? `· intentions de vote : aucune enquête dans la fenêtre au ${pollDate}`
+    : `· intentions de vote : moyenne au ${pollDate}${D.sondages.couverture_partielle?' (instituts variables selon le candidat)':''}`;
   const ticks=[]; const step=niceStep((hi-lo)/4); for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step) ticks.push(t);
   document.getElementById('axis').innerHTML = `<span style="left:0">${md(Math.round(lo))} Md€</span><span style="left:calc(14px + (100% - 28px)*${x(0)/100})">0</span><span style="left:100%">${md(Math.round(hi))}</span>`;
 }

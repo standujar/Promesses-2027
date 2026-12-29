@@ -213,7 +213,7 @@ _upd('retailleau', 'ecole', [_p("Sélection à l'entrée de l'université et nou
           _s('avecretailleau.fr, internats disciplinaires', 'https://www.avecretailleau.fr/projet/mesure/retablir-l-evaluation-qui-dit-la-verite-et-la-selection-au')])
 _upd('lisnard', 'ecole', [_p("Chèque-éducation progressif (même financement public, école publique ou privée) ; nouveaux enseignants recrutés comme contractuels"),
                           _p("Certificat de fin de primaire conditionnant l'entrée au collège"), _p('Hausse de 20 % des salaires enseignants en cinq ans, contre réorganisation'),
-                          _p('Supprimer la carte scolaire')],
+                          _p('Supprimer la carte scolaire en ville')],
      add=[_s('Nouvelle Énergie, programme « Éducation »', 'https://www.unenouvelleenergie.fr/notre-programme/education/'),
           _s('Europe 1, Objectif Élysée 2027 (27/10)', 'https://www.europe1.fr/politique/en-direct-emeutes-parcoursup-primaire-a-droite-ce-quil-faut-retenir-de-linterview-de-david-lisnard-dans-objectif-elysee-2027-1186743')])
 _upd('zemmour', 'ecole', [_p("Retour à la dictée, au calcul mental et à la récitation ; autonomie des chefs d'établissement ; concurrence entre public et privé", False),
@@ -244,7 +244,7 @@ OVR[('attal', 'economie')] = {'evidence': IA, 'evidence_level': 'mitigee', 'add'
     _s('AFP via Orange, conférence économique (28/10)', 'https://actu.orange.fr/politique/attal-veut-une-economie-quot-liberale-quot-mais-quot-planifiee-quot-pour-financer-un-quot-capitalisme-de-l-innovation-quot-CNT000002tqRW2.html'),
     _s('attalpresident.fr, lettre aux Français (15/10)', 'https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques')],
   'proposals': [_p('Remplacer le Code du travail par une « Constitution du travail » de quelques principes, le reste négocié par branche et par entreprise'),
-                _p("Loi de stabilité fiscale et normative de dix ans votée dès l'été 2027 ; un quart de la charge administrative des entreprises supprimé"),
+                _p("Loi de stabilité fiscale et normative de cinq ans votée dès l'été 2027 ; un quart de la charge administrative des entreprises supprimé"),
                 _p("Former 20 millions de Français à l'IA d'ici 2030"),
                 _p("Plan de 200 Md€ pour la puissance de calcul et l'IA")]}
 _upd('retailleau', 'economie', [_p('Supprimer les impôts de production, dans 30 Md€ de baisses pour les entreprises'),
@@ -458,7 +458,7 @@ _upd('attal', 'logement', [_p('Loi de programmation sur cinq ans pour la rénova
      add=[_s('attalpresident.fr, Blois et Bourges (5/10)', ATT_BB)])
 _upd('attal', 'environnement', [_p('Sécuriser 14 EPR et viser un réacteur par an'), _p("Tripler le rythme de baisse des émissions : 5 % par an d'ici 2030"), _p("Leasing social étendu aux voitures électriques d'occasion"), _p("Garantir la stabilité des prix de l'électricité pendant dix ans", False)],
      add=[_s('attalpresident.fr, chez Mistral AI (28/10)', 'https://attalpresident.fr/actualites/gabriel-attal-recu-chez-mistral-ai-arthur-mensch-intelligence-artificielle')])
-_upd('attal', 'economie', [_p('Remplacer le Code du travail par une « Constitution du travail » de quelques principes, le reste négocié par branche et par entreprise'), _p("Loi de stabilité fiscale et normative de dix ans votée dès l'été 2027 ; un quart de la charge administrative des entreprises supprimé"), _p("Former 20 millions de Français à l'IA d'ici 2030"), _p("Plan de 200 Md€ pour la puissance de calcul et l'IA"), _p('Prix agricoles : coûts de production établis et indexés par filière, vente en dessous interdite')],
+_upd('attal', 'economie', [_p('Remplacer le Code du travail par une « Constitution du travail » de quelques principes, le reste négocié par branche et par entreprise'), _p("Loi de stabilité fiscale et normative de cinq ans votée dès l'été 2027 ; un quart de la charge administrative des entreprises supprimé"), _p("Former 20 millions de Français à l'IA d'ici 2030"), _p("Plan de 200 Md€ pour la puissance de calcul et l'IA"), _p('Prix agricoles : coûts de production établis et indexés par filière, vente en dessous interdite')],
      add=[_s('attalpresident.fr, Blois et Bourges (5/10)', ATT_BB)])
 _upd('attal', 'securite', [_p("Faire payer les dégâts aux casseurs (« Tu casses, tu répares ») : responsabilité automatique des deux parents d'un mineur"), _p("Comparution immédiate dès 16 ans et fin de l'excuse de minorité automatique pour les mineurs récidivistes"), _p('Reconnaissance faciale et IA pour identifier les casseurs'), _p('Bloquer temporairement et de façon ciblée certains réseaux sociaux pendant les émeutes', False), _p("Supprimer le juge d'application des peines", True, True)])
 # Retailleau : fin du collège unique (examen d'entrée et groupes de niveau, même mesure du programme), laïcité (programme constitutionnel
@@ -485,7 +485,7 @@ _ev('lisnard', 'securite', MIN + " " + CEF + " " + CASSE + " " + FICH + " " + PP
     _s('Nouvelle Énergie, entretien au Figaro Magazine (23/10)', 'https://www.unenouvelleenergie.fr/stop-a-lincompetence-et-a-la-pretention-dune-technocratie-depassee')])
 _upd('lisnard', 'libertes', [_p('Rétablir le septennat'), _p("Article 11 sans limite thématique et référendum d'initiative populaire à seuil atteignable"), _p("Interdire les Frères musulmans et le voile à l'université"), _p("Le préambule de la Constitution ne pourrait plus servir à censurer une loi ; s'il est invoqué, référendum")],
      add=[_s('Europe 1, loi « casseurs-payeurs » (27/10)', 'https://www.europe1.fr/politique/loi-casseurs-payeurs-la-societe-na-plus-a-subventionner-ceux-qui-la-detruisent-fustige-david-lisnard-1187322')])
-_upd('lisnard', 'ecole', [_p('Chèque-éducation progressif (même financement public, école publique ou privée) ; nouveaux enseignants recrutés comme contractuels'), _p("Certificat de fin de primaire conditionnant l'entrée au collège"), _p('Hausse de 20 % des salaires enseignants en cinq ans, contre réorganisation'), _p('Supprimer la carte scolaire'), _p("Revenir sur le collège unique et repenser l'orientation", False)])
+_upd('lisnard', 'ecole', [_p('Chèque-éducation progressif (même financement public, école publique ou privée) ; nouveaux enseignants recrutés comme contractuels'), _p("Certificat de fin de primaire conditionnant l'entrée au collège"), _p('Hausse de 20 % des salaires enseignants en cinq ans, contre réorganisation'), _p('Supprimer la carte scolaire en ville'), _p("Revenir sur le collège unique et repenser l'orientation", False)])
 _ev('lisnard', 'ecole', CHEQ + " " + EXAM + " " + SAL + " " + CARTE + " " + GN, add=[GN_S])
 _upd('lisnard', 'rayonnement', [_p("Réviser l'article 55 de la Constitution sur la primauté du droit européen"), _p('Hausser le budget des armées, combat aérien souverain autour du Rafale F5', False), _p("Revenir sur l'accord franco-algérien de 1968"), _p("Accord UE-Mercosur : en exclure l'élevage ou imposer des clauses miroirs", False)],
      add=[_s("Nouvelle Énergie, grand entretien de l'écologie (27/10)", 'https://www.unenouvelleenergie.fr/lenergie-doit-reconcilier-lindustrie-et-lecologie/')])
@@ -2135,7 +2135,7 @@ _so('attal', 'social', add=[_s("attalpresident.fr, former 200 000 professionnels
 # Lisnard : « Plus faible salaire à temps plein supérieur d'au moins 500 € au revenu d'assistance » était déjà affiché en « économie » (même
 #  proposition, S117 : un seul thème ; celui où elle était affichée est gardé) : retirée de « Solidarités » ; place libre : l'intention
 #  « allocation sociale unique » (meeting de Saint-Raphaël, 3/07 ; pourcentage non publié), la plus récente des deux intentions (S331).
-_ps = _cur('lisnard', 'social'); assert _ps[1]['text'].startswith('Plus faible salaire à temps plein') and len(_ps) == 5, [p['text'] for p in _ps]
+_ps = _cur('lisnard', 'social'); assert _ps[1]['text'].startswith('Plus faible salaire à temps plein') and len(_ps) == 4, [p['text'] for p in _ps]
 _put('lisnard', 'social', _ps[:1] + _ps[2:] + [_p("Allocation sociale unique regroupant les aides sociales, plafonnée à un pourcentage du SMIC", False)])
 
 # --- review 71 : livret universitaire de Retailleau (01/12/2026), registre S440
@@ -2227,6 +2227,24 @@ _ps = _cur('melenchon', 'libertes'); assert len(_ps) == 5 and _ps[4]['text'].sta
 _put('melenchon', 'libertes', _ps[:4] + [_p("Abroger le concordat d'Alsace-Moselle pour les cultes et le statut scolaire particulier")])
 _so('melenchon', 'libertes', add=[_PL])
 
+# --- review 86 : portée de la carte scolaire, aides de Lisnard et stabilité fiscale d'Attal (28/12/2026)
+# L'ASPA reste au montant actuel. Les quatre autres propositions attribuées à Lisnard sont conservées.
+_ps = _cur('lisnard', 'social')
+assert len(_ps) == 4 and _ps[0]['text'].endswith('au moins dix ans')
+assert _cur('lisnard', 'ecole')[3]['text'] == 'Supprimer la carte scolaire en ville'
+_so('lisnard', 'ecole', add=[_s('Capital, entretien à Valeurs actuelles (27/12/2026)', 'https://www.capital.fr/economie-politique/carte-scolaire-supprimee-en-ville-tirage-au-sort-pour-les-ecoles-trop-demandees-ce-que-prevoit-david-lisnard-1532911')])
+assert _cur('attal', 'economie')[1]['text'].startswith('Loi de stabilité fiscale et normative de cinq ans')
+_so('attal', 'economie', add=[_s('Gabriel Attal, loi de paix fiscale et normative sur cinq ans (27/08/2026)', 'https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale')])
+
+# --- review 86 : nucléaire, même test pour les huit (28/12/2026 ; S106, S479)
+# Une proposition précise passe devant les intentions. La PPE (11/02) est antérieure à la climatisation (15/11).
+MEDIAS += ('lejdd.fr',)
+_ps = _cur('le-pen', 'environnement')
+assert [p['verifiable'] for p in _ps] == [True, True, True, False, False]
+assert _ps[3]['text'].startswith('Climatiser toutes les écoles') and _ps[4]['text'] == "S'opposer à la PPE 2026, dont elle estime le coût à 300 Md€"
+_put('le-pen', 'environnement', _ps[:3] + [_p('Prolonger les réacteurs existants à 60 ans et plus et lancer 14 à 20 nouveaux EPR2'), _ps[3]])
+_so('le-pen', 'environnement', add=[_s('Le JDD, Aliénor Trouvé, les programmes des candidats sur le nucléaire (9/12/2026)',
+    'https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899')])
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):

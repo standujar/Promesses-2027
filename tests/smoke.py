@@ -593,7 +593,10 @@ with sync_playwright() as p:
     check(r == [True, True, True, True], f'« Qu\'est-ce qui peut passer ? » (verdict le plus contraignant et nombre de mesures par thème, répartition de tous les verdicts) sans les mesures hors total {r}')
     # sondages : date de la moyenne affichée à côté des intentions de vote (accueil et fiche), masquée avec les sondages
     r = pg.evaluate("""(()=>{ go('accueil'); const a=document.getElementById('poll-note'); go('cand'); const b=document.querySelector('#fhead .pdate'); go('accueil');
-      return blackout ? a.hidden && !b : (!a.hidden && a.textContent.includes(D.sondages.date) && !!b && b.textContent.includes(D.sondages.date)); })()""")
+      if (blackout) return a.hidden && !b;
+      if (a.hidden || !a.textContent.includes(D.sondages.date)) return false;
+      if (!D.sondages.instituts.length) return !b && a.textContent.includes('aucune enquête dans la fenêtre');
+      return !!b && b.textContent.includes(D.sondages.date); })()""")
     check(r, 'sondages : date de la moyenne affichée avec les intentions de vote')
     # Même base pour les deux objectifs de défense ; le calendrier change la part comptée en 2030.
     for cid, cout, calendrier in (('lisnard', '20,3', 'écart entier'), ('attal', '14,2', '70 %')):
@@ -638,11 +641,13 @@ with sync_playwright() as p:
     import json
     SG = json.load(open(os.path.join(ROOT, 'pipeline', 'data', 'sondages.json')))
     from statistics import mean
-    moy = {c: mean(sum(i['scores'][c]) / 2 for i in SG['instituts'] if c in i['scores']) for c in SG['ordre_precedent']}
+    moy = {c: mean(sum(i['scores'][c]) / 2 for i in SG['instituts'] if c in i['scores'])
+           for c in SG['ordre_precedent'] if any(c in i['scores'] for i in SG['instituts'])}
     r = pg.evaluate("D.candidates.map(c=>[c.id, c.poll])")
-    check([c for c, _ in r] == sorted(moy, key=lambda c: (-round(moy[c], 9), SG['ordre_precedent'].index(c))) and all(abs(float(v[:-2].replace(',', '.')) - moy[c]) <= 0.05 + 1e-9 for c, v in r),
+    ordre = sorted(SG['ordre_precedent'], key=lambda c: -round(moy.get(c, -1), 9))
+    check([c for c, _ in r] == ordre and all((abs(float(v[:-2].replace(',', '.')) - moy[c]) <= 0.05 + 1e-9) if c in moy else v == '' for c, v in r),
           f'sondages : moyenne des instituts affichée, candidats rangés selon elle (égalité : ordre précédent) {r}')
-    if any(len(i['scores']) < len(moy) for i in SG['instituts']):
+    if any(len(i['scores']) < len(ordre) for i in SG['instituts']):
         check(pg.locator('#poll-note').is_visible() and "instituts variables selon le candidat" in pg.locator('#poll-note').inner_text(),
               "sondages : la couverture variable est signalée à côté des scores")
     # aperçu des liens partagés (WhatsApp, réseaux sociaux) et référencement de l'accueil
