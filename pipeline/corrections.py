@@ -6339,6 +6339,166 @@ assert 'après 5 ans de séjour régulier et de travail' in sr['etrangers']
 sr['etrangers'] += " Système à points pour l'immigration de travail."
 MISS_ADD('retailleau', "enseignement supérieur (programme du 15/12/2026) : bourses relevées jusqu'au niveau du RSA pour les plus modestes, indexées sur l'inflation et soumises à assiduité (barème et redéploiement non détaillés), une Université des métiers par région et 40 000 ingénieurs spécialisés en IA d'ici 2030 (coût non publié), Écoles du professorat à la place des INSPE avec deux ans de formation rémunérée et dix ans d'engagement (missions reprises, rémunération non publiée), année de réflexion avant la licence pour les bacheliers en difficulté (coût non publié), institut des sciences humaines et sociales du CNRS supprimé et chercheurs transférés aux universités (missions reprises : aucune économie comptée)")
 
+# --- review 87 : grands oraux, apprentissage et outre-mer (29/12/2026) ; S447, S449, S450, S456, S459
+assert D['asof'] == '28 décembre 2026'
+D['asof'] = '29 décembre 2026'
+
+# Le Pen : le chèque est partagé, pas versé deux fois. L'économie du contre-budget est une autre ligne.
+ADD('le-pen', {
+    'id': 'apprentissage', 'theme': 'social', 'title': 'Chèque apprentissage et alternance',
+    'proposal': "Partager à parts égales un chèque entre l'alternant et l'entreprise qui le forme. L'apprenti recevrait 230 à 330 € de plus par mois.",
+    'claimed': '5 700 ou 8 000 € par an à partager, sans coût total annoncé', 'claimed_md': None,
+    'estimates': [
+        annonce20('Marine Le Pen, débat LCI avec l’U2P (25/11/2026, à partir de 37 min 13 s)',
+                  "Aide supplémentaire partagée entre apprenti et employeur ; limitation de l'apprentissage à bac +3 évoquée pour la financer.",
+                  'https://www.youtube.com/watch?v=OCSuSmwXUuI'),
+        annonce20('Marine Le Pen, Jeunes Bleu Marine (2/12/2026)',
+                  "Hausse de 230 à 330 € selon l'âge, avec le même montant pour l'entreprise.",
+                  'https://www.youtube.com/watch?v=fR3PVXB6m94')],
+    'consensus': 'divergent', 'verdict': 'faisable',
+    'obstacle': "Par la loi de finances ; barème et bénéficiaires à préciser ; financement non précisé dans la mesure.",
+    'claude': {'id': 'apprentissage', 'central': 0, 'low': 0, 'high': 0, 'method': 'nc', 'nc': True,
+        'formula': ("Non chiffrable : le livret distingue les niveaux d'études et parle de pérenniser les financements. À l'oral, la candidate évoque "
+                    "une aide supplémentaire modulée selon l'âge. La limite diffère aussi : avant la licence ou jusqu'à bac +3 inclus."),
+        'inputs': [
+            {'label': 'Montant et partage du chèque',
+             'value': '« Nous pérenniserons les financements avec un chèque apprentissage/alternance bénéficiant à parts égales aux jeunes et aux entreprises. Sa valeur représentera la moitié du coût pour l’État de la formation d’un lycéen ou d’un étudiant, soit 5 700 € ou 8 000 € : pour les apprentis et alternants, cela représente un revenu supplémentaire de 230 € à 330 € par mois. »',
+             'source': 'RN, « La France entreprend », p. 12 (livret non daté)', 'url': 'https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf'},
+            {'label': 'Apprentis au 31 décembre 2025', 'value': 'Secondaire : 391 937 ; supérieur : 223 725 au niveau 5, 152 842 au niveau 6, 251 869 aux niveaux 7 et 8.',
+             'source': 'Éducation nationale, DEPP, note d’information n° 26.35 (juillet 2026)', 'url': 'https://www.education.gouv.fr/sites/default/files/document/deppni-2026-35sifapdf-519078.pdf'},
+            {'label': 'Économie distincte', 'value': '« Réserver les chèques apprentissage aux étudiants avant la licence » : 1,6 Md€ ; pas de ligne de dépense pour la hausse.', 'source': RNCB_S, 'url': RNCB}],
+        'note': ("À titre indicatif, si tout le chèque s'ajoute aux aides actuelles : 391 937 × 5 700 € dans le secondaire, plus 8 000 € par apprenti du supérieur. "
+                 "Avant la licence (223 725 dans le supérieur) : −4,0 Md€ par an ; jusqu'à bac +3 (376 567) : −5,2 ; tous niveaux (628 436) : −7,3. "
+                 "Effectifs constants, hors contrats de professionnalisation. Ni ces dépenses ni l'économie de 1,6 Md€ ne sont comptées.")}})
+MISS('le-pen', "hausse de 230 à 330 € selon l'âge pour les apprentis, avec le même montant annoncé pour leur employeur (intervention publiée le 2/12 ; périodicité et barème non précisés)",
+     "aide aux apprentis et à leurs employeurs (voir la fiche « Chèque apprentissage et alternance »)")
+MISS('le-pen', "chèques apprentissage réservés aux étudiants avant la licence 1,6 (dispositif non défini par le document)",
+     "chèques apprentissage réservés aux étudiants avant la licence 1,6 (économie distincte de la hausse du chèque, limite de niveau à préciser)")
+
+ADD('le-pen', {
+    'id': 'fonds_vert', 'theme': 'energie', 'title': 'Doublement du Fonds vert',
+    'proposal': "Doubler le Fonds vert pour prévenir les incendies et les risques naturels.",
+    'claimed': "100 M€ supplémentaires dans le contre-budget 2027 ; doublement sans montant en décembre", 'claimed_md': None,
+    'estimates': [
+        annonce20('Marine Le Pen, plan de redressement budgétaire (6/10/2026)',
+                  "Transformer le Fonds vert en fonds de prévention des catastrophes naturelles ; attribuer 1,2 Md€ aux pompiers.",
+                  'https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france%E2%81%A0'),
+        annonce20('L’Écho touristique, grand oral du tourisme (1/12/2026)', "Doublement du Fonds vert pour prévenir les incendies et les risques naturels.",
+                  'https://www.lechotouristique.com/france/tourisme-ce-que-promettent-7-candidats-a-la-presidentielle-de-lisnard-a-philippe'),
+        annonce20('TourMaG, grand oral du tourisme (3/12/2026)', "Doublement du Fonds vert pour prévenir les incendies et les risques naturels.",
+                  'https://www.tourmag.com/Emploi-formation-ecologie-Les-candidats-a-la-presidentielle-font-leurs-propositions-pour-le-tourisme_a134297.html')],
+    'consensus': 'divergent', 'verdict': 'faisable',
+    'obstacle': "Par la loi de finances ; périmètre et calendrier non publiés ; financement non précisé dans la mesure.",
+    'claude': {'id': 'fonds_vert', 'central': 0, 'low': 0, 'high': 0, 'method': 'nc', 'nc': True,
+        'formula': "Non chiffrable : le doublement annoncé le 1er décembre ne précise ni la date ni les crédits visés (tout le fonds ou son action d'adaptation).",
+        'inputs': [
+            {'label': 'Transformation du Fonds vert', 'value': '100 M€ de plus en 2027', 'source': RNCB_S, 'url': RNCB},
+            {'label': 'Crédits de paiement proposés pour 2027', 'value': '981,4 M€ pour le fonds, dont 197,5 M€ pour l’action 02 « Adaptation des territoires au changement climatique ».',
+             'source': 'Sénat, projet de loi de finances pour 2027, exposé de l’amendement II-958 (26/11/2026, rejeté)', 'url': 'https://www.senat.fr/amendements/2026-2027/155/Amdt_II-958.html'}],
+        'note': ("Repères annuels, non cumulables : −0,1 Md€ selon le contre-budget d'octobre ; −0,2 Md€ si seule l'action d'adaptation double ; "
+                 "−1,0 Md€ si tout le fonds double. Les crédits déjà inscrits ne sont pas une dépense nouvelle.")}})
+MISS_ADD('le-pen', "pompiers : 1,2 Md€ annoncés le 6/10/2026 ; le contre-budget 2027 prévoit de verser une part de la taxe sur les conventions d'assurance aux services d'incendie et de secours et de compenser la Sécurité sociale par l'État (dépense nouvelle non isolée des transferts entre administrations)")
+
+m = M('le-pen', 'outre-mer')
+_r61('le-pen', 'outre-mer', 'proposal', [("sur 12 ans", "sur dix ans (site de la candidate) ou douze ans (La 1ère)")], k=m)
+m['estimates'].extend([
+    annonce20('Marine Le Pen, « La France au grand large » (27/11/2026)', 'Loi-programme sur dix ans.',
+              'https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer'),
+    annonce20('Outre-mer La 1ère, présentation du programme (27/11/2026)', 'Loi-programme sur douze ans.',
+              'https://la1ere.franceinfo.fr/je-veux-unir-a-nouveau-la-france-continentale-et-celle-du-grand-large-dans-un-meme-destin-republicain-marine-le-pen-presente-son-programme-pour-les-outre-mer-1762217.html'),
+    annonce20('France 24 avec l’AFP, déplacement à Mayotte (13/12/2026)', "Hôpital pédiatrique avec urgences et port de pêche à M'tsapéré.",
+              'https://www.france24.com/fr/france/20261213-%C3%A0-mayotte-marine-le-pen-multiplie-les-promesses-et-met-un-coup-de-pression-%C3%A0-macron')])
+_r61('le-pen', 'outre-mer', 'value', [('eau potable partout en 18 mois.', "eau potable partout en 18 mois. Frégate, projet Carcas, gel des aides aux Comores puis, si nécessaire, des transferts et avoirs.")],
+     k=next(e for e in m['estimates'] if e['url'] == 'https://marinelepen.com/actualites/discours-de-marine-a'))
+MISS_ADD('le-pen', "Mayotte (13/12/2026) : hôpital pédiatrique avec urgences, port de pêche à M'tsapéré, frégate entre Mtsamboro et Anjouan, projet Carcas pour les déchets, gel des aides publiques aux Comores puis, si nécessaire, des transferts et avoirs (pas de montant supplémentaire isolable en 2030)")
+
+# Lisnard : les DREAL entrent déjà dans la valeur commune des agences.
+M('lisnard', 'referendum')['estimates'].append(annonce20('Le Grand Continent, entretien de David Lisnard (28/12/2026)',
+    "Article 11 étendu à toute disposition législative ordinaire ; initiative populaire représentative sur les plans démographique et géographique, quorum d'au moins la moitié du corps électoral.",
+    'https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/'))
+M('lisnard', 'fonction')['estimates'].append(annonce20('Nouvelle Énergie, grand oral de France Industrie (4/12/2026)',
+    "Suppression de l'Ademe et des directions régionales de l'environnement, de l'aménagement et du logement (DREAL).",
+    'https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle'))
+MISS_ADD('lisnard', "suppression de l'Ademe (France Industrie, 2/12/2026) : suppression de ses missions non annoncée, missions supposées reprises comme pour les DREAL ; aucune économie propre au-delà de la fiche sur les postes et les agences")
+
+MISS('glucksmann', "fonds souverain pour l'IA et marchés publics réservés aux IA européennes (cahier de campagne de décembre 2026 : montant non publié)",
+     "fonds souverain pour l'IA et marchés publics réservés aux IA européennes (cahier de décembre 2026), plan Gutenberg pour l'IA européenne (débat du 4/12, LCP) : aucun budget publié")
+MISS_ADD('glucksmann', "contribution des robots et de l'IA au financement de la protection sociale, à l'étude sans assiette ni taux publiés (LCP, 4/12 et Capital, 5/12/2026)")
+
+# Attal : seul le retour sur la hausse du tarif de solidarité est identifiable.
+ADD('attal', {
+    'id': 'taxe_billets_avion', 'theme': 'fiscalite', 'title': "Taxe sur les billets d'avion",
+    'proposal': "Annuler la hausse de 2025 du tarif de solidarité de la taxe sur les billets d'avion.",
+    'claimed': 'Pas de coût annoncé', 'claimed_md': None,
+    'estimates': [annonce20('Gabriel Attal, grand oral du tourisme (14/12/2026)',
+                            "« revenir sur les hausses de fiscalité votées depuis la dissolution, dont celle de la taxe sur les billets d'avion »",
+                            'https://attalpresident.fr/actualites/gabriel-attal-grand-oral-tourisme')],
+    'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': "Par la loi de finances ; financement non précisé dans la mesure.",
+    'claude': {'id': 'taxe_billets_avion', 'central': -0.9, 'low': -1.0, 'high': -0.7, 'method': 'ascendant',
+        'formula': ("Recette supplémentaire en année pleine : environ 900 M€ selon l'Assemblée nationale. Écart entre la prévision 2027 de l'aviation civile et 2024, "
+                    "avant la hausse : 1 386 − 462,4 = 923,6 M€, soit −0,9 Md€ en cas de retour au tarif antérieur. "
+                    "Bornes : −1,0 Md€ avec le projet de loi de finances (1 479 − 462,4) ; −0,7 Md€ avec 2025 (1 151 − 462,4, dix mois de hausse)."),
+        'inputs': [
+            {'label': 'Recettes du tarif de solidarité', 'value': '2024 : 462,4 M€ ; 2025 : 1 151 M€ ; prévisions 2026 : 1 359 M€ et 2027 : 1 386 M€. Rendement supplémentaire « d’environ 900 millions d’euros ».',
+             'source': 'Assemblée nationale, rapport n° 3189 (23/09/2026), p. 81 (DGAC) et 84', 'url': 'https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf'},
+            {'label': 'Autre prévision pour 2027', 'value': 'Tarif de solidarité de la taxe sur le transport aérien de passagers : 1 478 834 000 €.',
+             'source': 'Sénat, projet de loi de finances pour 2027, texte n° 155 (19/11/2026)', 'url': 'https://www.senat.fr/leg/pjl26-155.html'}],
+        'note': ("Les écarts de recettes approchent l'effet du changement de tarif. Aucun effet de la baisse sur le trafic n'est supposé. "
+                 "La part payée par les entreprises n'est pas publiée : aucun retour d'impôt sur les sociétés n'est compté.")}})
+MISS_ADD('attal', "retour sur les autres hausses de fiscalité votées depuis la dissolution (site du candidat, 14/12/2026) et sur les hausses du coût du travail depuis 2024 (LCP, 27/08 et L’Usine nouvelle, 2/12/2026) : liste non publiée, hors taxe sur les billets d'avion déjà comptée")
+
+ADD('attal', {
+    'id': 'production', 'theme': 'fiscalite', 'title': 'Bouclier fiscal productif',
+    'proposal': "Plafonner les impôts de production de chaque entreprise à 3 % de sa valeur ajoutée.",
+    'claimed': '20 Md€ de baisse selon le candidat, montant rapporté par Machines Production', 'claimed_md': None,
+    'estimates': [
+        annonce20('Machines Production, grand oral de France Industrie (7/12/2026)',
+                  "Plafond de 3 % par entreprise, qui « équivaudrait, selon lui, à une baisse de 20 milliards d’euros ».",
+                  'https://www.machinesproduction.fr/article/grand-oral-de-france-industrie-les-six-candidats-passes-au-crible'),
+        annonce20('Gabriel Attal, loi de paix fiscale et normative sur cinq ans (27/08/2026)',
+                  "Le texte mis à jour le 24 décembre confirme la fin de la CVAE, sans détailler les impôts visés par le plafond.",
+                  'https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale')],
+    'consensus': 'isolé', 'verdict': 'faisable',
+    'obstacle': "Par la loi de finances ; liste des impôts visés non publiée ; financement non précisé dans la mesure.",
+    'claude': {'id': 'production', 'central': 0, 'low': 0, 'high': 0, 'method': 'nc', 'nc': True,
+        'formula': ("Non chiffrable : la liste des impôts plafonnés et la place de la CVAE dans les 20 Md€ ne sont pas publiées. "
+                    "Aucune série officielle disponible ne rapporte ces impôts à la valeur ajoutée entreprise par entreprise."),
+        'inputs': [
+            {'label': 'CVAE et plafond', 'value': "Environ 4 Md€ pour la CVAE ; plafond de 3 % de la valeur ajoutée pour les impôts de production.",
+             'source': 'L’Usine nouvelle, grand oral de France Industrie (2/12/2026)', 'url': 'https://www.usinenouvelle.com/eco-social/economie/face-aux-industriels-les-candidats-a-la-presidentielle-promettent-de-sattaquer-aux-impots-de-production-et-aux-normes.AWSFOEV2YFHIFAPI5MFSRGSBT4.html'},
+            IN_CV, IN_IS[0]],
+        'note': ("Les 20 Md€ sont rapportés à l'oral, sans chiffrage écrit du candidat. À titre indicatif, si cette somme comprend les 4 Md€ de CVAE "
+                 "déjà supprimée en 2030, la perte nette du retour d'impôt sur les sociétés serait de (20 − 4) × (1 − 20 %) = 12,8 Md€ par an. "
+                 "Fourchette de ±50 % : de −19,2 à −6,4 Md€, hors total.")}})
+
+# Retailleau : les dates ont été annoncées avant l'avancement du scrutin.
+_r61('retailleau', 'regle_or', 'note', [("respecter Le 14/12, le candidat évoque une révision intégrant la règle d'or et un référendum constitutionnel le 3 octobre 2027, sans attribuer explicitement cette date au seul texte sur la règle d'or.",
+    "respecter. Le 14 décembre, avant l'avancement du scrutin, le candidat annonce le dépôt au Sénat le 25 mai 2027 d'une révision intégrant la règle d'or et un référendum constitutionnel le 3 octobre, sans attribuer cette date au seul texte sur la règle d'or.")])
+m = M('retailleau', 'immigration')
+m['estimates'].append(annonce20('PolitiqueMatin, compte rendu de l’entretien sur LCI (9/12/2026)',
+    "Référendums sur l’immigration et la justice le 12 décembre 2027.",
+    'https://www.politiquematin.fr/bruno-retailleau-lci-calendrier-dissolution-budget-juillet-9-decembre-2026'))
+m['claude']['note'] += " Avant l'avancement du scrutin, le candidat avait annoncé pour le 12 décembre 2027 les référendums sur l'immigration et la justice."
+
+# --- review 88 : veille du 30/12 (30/12/2026)
+assert D['asof'] == '29 décembre 2026'
+D['asof'] = '30 décembre 2026'
+
+MISS_ADD('le-pen', "« Revenir sur » la contribution pour les dégâts des émeutes (X, 29/12/2026, cité par Le JDD et Capital) : 0,8 % de la part dommages des primes d'assurance à partir du 1er janvier 2027, environ 0,4 Md€ par an selon Capital. Le sort de la garantie et du fonds géré par la Caisse centrale de réassurance n'est pas précisé ; effet net sur le solde public inconnu")
+M('melenchon', 'conge_accueil')['estimates'].append(annonce20('La Dépêche, déclaration de Clémence Guetté (29/12/2026)',
+    "Remplacer les congés de maternité et de paternité par un congé d'accueil obligatoire de vingt semaines pour chaque parent.",
+    'https://www.ladepeche.fr/2026/12/29/presidentielle-2027-jean-luc-melenchon-veut-remplacer-les-conges-paternite-et-maternite-par-un-conge-daccueil-de-lenfant-dune-duree-de-20-semaines-et-13724138.php'))
+
+# Le porte-parole donne une fourchette pour l'ensemble du plan, pas un second gain à additionner.
+_elec88 = ("Électricité : deux mois de facture en moins par an annoncés avec l'arrêt des subventions aux énergies renouvelables (Sud Radio, 18/11/2026). "
+           "Pierre-Henri Dumont annonce deux à trois mensualités en moins par an pour l'ensemble du plan (EPR2, subventions et certificats d'économies d'énergie ; "
+           "BFMTV, 30/12/2026, compte rendu de PolitiqueMatin). Calcul et échéance non publiés.")
+MISS('retailleau', "baisse de la facture d'électricité de « deux mois de facture » par an (Sud Radio, 18/11/2026 : montant et calcul non publiés)", _elec88.rstrip('.'))
+_notes88 = C['retailleau']['sim']['tous']
+_ancienne88 = "Électricité : « deux mois de facture électrique en moins » par an annoncés (Sud Radio, 18/11/2026), par l'arrêt des subventions aux énergies renouvelables : montant et calcul non publiés, non calculé ici."
+assert _notes88.count(_ancienne88) == 1
+_notes88[_notes88.index(_ancienne88)] = _elec88 + " Aucun gain calculé ici."
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:

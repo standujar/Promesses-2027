@@ -2245,6 +2245,12 @@ assert _ps[3]['text'].startswith('Climatiser toutes les écoles') and _ps[4]['te
 _put('le-pen', 'environnement', _ps[:3] + [_p('Prolonger les réacteurs existants à 60 ans et plus et lancer 14 à 20 nouveaux EPR2'), _ps[3]])
 _so('le-pen', 'environnement', add=[_s('Le JDD, Aliénor Trouvé, les programmes des candidats sur le nucléaire (9/12/2026)',
     'https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899')])
+
+# --- review 87 : entretien institutionnel de Lisnard, propositions déjà affichées (29/12/2026)
+MEDIAS += ('legrandcontinent.eu',)
+_so('lisnard', 'libertes', add=[_s('Le Grand Continent, entretien de David Lisnard (28/12/2026)',
+    'https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/')])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
