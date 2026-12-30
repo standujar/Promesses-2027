@@ -270,6 +270,7 @@ D['changelog'].insert(0,typo({'date':'29/12/2026','text':"Glucksmann : plan Gute
 D['changelog'].insert(0,typo({'date':'29/12/2026','text':"Attal : plafonner les impôts de production à 3 % de la valeur ajoutée reste non chiffrable sans la liste des impôts concernés. Le retour sur les hausses du coût du travail depuis 2024 n'est pas détaillé."}))
 D['changelog'].insert(0,typo({'date':'29/12/2026','text':"Attal : annuler la hausse de la taxe sur les billets d'avion réduirait les recettes d'environ 0,9 Md€ par an. Le total passe de −76,1 à −77,0 Md€. Les autres hausses d'impôts visées ne sont pas énumérées."}))
 D['changelog'].insert(0,typo({'date':'29/12/2026','text':"Retailleau : les fiches précisent le calendrier annoncé avant le changement des dates du scrutin : révision déposée le 25 mai, référendum constitutionnel le 3 octobre et référendums sur l'immigration et la justice le 12 décembre 2027."}))
+D['changelog'].insert(0,typo({'date':'30/12/2026','text':"Le Pen : la contribution « émeutes » sur les assurances reste hors total, faute de précision sur le fonds et la garantie. Mélenchon : nouvelle source confirmant les vingt semaines de congé d'accueil par parent. Retailleau : deux à trois mensualités d'électricité en moins annoncées pour l'ensemble du plan, sans gain calculé au simulateur."}))
 json.dump(D,open('promesses-2027-data.json','w'),ensure_ascii=False,indent=1)
 t=open('template.html').read().replace('/*__DATA__*/', json.dumps(D,ensure_ascii=False).replace('</','<\\/'))
 open('promesses-2027.html','w').write(t)

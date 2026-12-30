@@ -6480,6 +6480,25 @@ m['estimates'].append(annonce20('PolitiqueMatin, compte rendu de l’entretien s
     'https://www.politiquematin.fr/bruno-retailleau-lci-calendrier-dissolution-budget-juillet-9-decembre-2026'))
 m['claude']['note'] += " Avant l'avancement du scrutin, le candidat avait annoncé pour le 12 décembre 2027 les référendums sur l'immigration et la justice."
 
+# --- review 88 : veille du 30/12 (30/12/2026)
+assert D['asof'] == '29 décembre 2026'
+D['asof'] = '30 décembre 2026'
+
+MISS_ADD('le-pen', "« Revenir sur » la contribution pour les dégâts des émeutes (X, 29/12/2026, cité par Le JDD et Capital) : 0,8 % de la part dommages des primes d'assurance à partir du 1er janvier 2027, environ 0,4 Md€ par an selon Capital. Le sort de la garantie et du fonds géré par la Caisse centrale de réassurance n'est pas précisé ; effet net sur le solde public inconnu")
+M('melenchon', 'conge_accueil')['estimates'].append(annonce20('La Dépêche, déclaration de Clémence Guetté (29/12/2026)',
+    "Remplacer les congés de maternité et de paternité par un congé d'accueil obligatoire de vingt semaines pour chaque parent.",
+    'https://www.ladepeche.fr/2026/12/29/presidentielle-2027-jean-luc-melenchon-veut-remplacer-les-conges-paternite-et-maternite-par-un-conge-daccueil-de-lenfant-dune-duree-de-20-semaines-et-13724138.php'))
+
+# Le porte-parole donne une fourchette pour l'ensemble du plan, pas un second gain à additionner.
+_elec88 = ("Électricité : deux mois de facture en moins par an annoncés avec l'arrêt des subventions aux énergies renouvelables (Sud Radio, 18/11/2026). "
+           "Pierre-Henri Dumont annonce deux à trois mensualités en moins par an pour l'ensemble du plan (EPR2, subventions et certificats d'économies d'énergie ; "
+           "BFMTV, 30/12/2026, compte rendu de PolitiqueMatin). Calcul et échéance non publiés.")
+MISS('retailleau', "baisse de la facture d'électricité de « deux mois de facture » par an (Sud Radio, 18/11/2026 : montant et calcul non publiés)", _elec88.rstrip('.'))
+_notes88 = C['retailleau']['sim']['tous']
+_ancienne88 = "Électricité : « deux mois de facture électrique en moins » par an annoncés (Sud Radio, 18/11/2026), par l'arrêt des subventions aux énergies renouvelables : montant et calcul non publiés, non calculé ici."
+assert _notes88.count(_ancienne88) == 1
+_notes88[_notes88.index(_ancienne88)] = _elec88 + " Aucun gain calculé ici."
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
