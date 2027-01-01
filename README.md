@@ -5,7 +5,7 @@ Les programmes des candidats à la présidentielle française de 2027 (1er tour 
 **Site : [p2027.org](https://p2027.org)**
 
 <!-- totaux:debut (généré par pipeline/run.py, ne pas modifier à la main) -->
-Données à jour au 1er janvier 2027 : 8 candidats, 199 mesures.
+Données à jour au 2 janvier 2027 : 8 candidats, 203 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Données à jour au 1er janvier 2027 : 8 candidats, 199 mesures.
 | Raphaël Glucksmann | PS-Place publique | 9 | −86,0 | −114,8 à −64,8 |
 | Édouard Philippe | Horizons | 12 | −1,8 | −28,0 à +1,6 |
 | Gabriel Attal | Renaissance | 11 | −75,2 | −86,8 à −70,2 |
-| Éric Zemmour | Reconquête | 21 | −108,3 | −142,2 à −83,4 |
+| Éric Zemmour | Reconquête | 25 | −131,5 | −162,5 à −102,0 |
 | Bruno Retailleau | LR | 23 | −26,5 | −33,9 à −14,2 |
 <!-- totaux:fin -->
 

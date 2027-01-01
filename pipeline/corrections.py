@@ -6774,6 +6774,68 @@ _r61('zemmour', 'fonctionnaires', 'proposal', [('hors enseignants, soignants, po
 _r61('zemmour', 'fonctionnaires', 'fonctionnaires', [('hors enseignants, soignants, policiers et militaires', 'hors magistrats, enseignants, soignants, policiers et militaires')], sz89)
 _remplace89('zemmour', 'fonctionnaires', 'Secteurs épargnés', {'label': 'Secteurs épargnés', 'value': 'Magistrats, enseignants, soignants, policiers et militaires : 2,2 millions sur 5,9 millions selon le camp.', 'source': Z89_S, 'url': Z89})
 
+# --- review 90 : sondages sans enquête dans la fenêtre et plan de 280 Md€ attribué à Zemmour (2/01/2027) ; S438, S467, S491
+assert D['asof'] == '1er janvier 2027'
+D['asof'] = '2 janvier 2027'
+B90 = 'https://www.budget2027.fr/'
+B90_S = 'budget2027.fr, plan de Sarah Knafo (version de décembre 2026, relue le 2/01/2027)'
+RQ90 = 'https://www.parti-reconquete.fr/'
+REPRISE90 = {'label': 'Reprise du plan par le candidat', 'value': "Carnet de campagne, colonne « Éric Zemmour » : « 280 Md€ détaillés ligne par ligne » (p. 8) ; site de son parti, rubrique « Nos sites » : « Budget 2027 ».",
+             'source': Z89_S + ' ; parti-reconquete.fr', 'url': Z89}
+# Même test que pour le contre-budget du RN ou les notes de LFI : un document publié par la campagne ou le parti comme le sien vaut pour le candidat.
+# Dépenses nouvelles : chiffre du camp pour 2032, sans étapes → 70 % en 2030, ±50 % (comme Retailleau, 1,6 à 4 Md€, et Le Pen, outre-mer).
+# « Intérieur et justice » (3 Md€) : couverte par la fiche « prisons » (4,9 Md€), pas de double compte.
+for mid, theme, title, ligne, pour, montant, note in (
+    ('budget_defense', 'depense', 'Défense : 16 Md€ de plus par an en 2032', 'Défense', 'pour la défense', 16,
+     "Le plan ne dit pas si ce montant s'ajoute à la hausse déjà prévue par la programmation militaire : il est compté comme une dépense nouvelle, comme il est présenté. Une part déjà prévue, si elle était publiée, serait retirée."),
+    ('budget_sante', 'social', 'Santé : 7 Md€ de plus par an en 2032', 'Santé', 'pour la santé', 7, "Emploi des crédits non publié."),
+    ('budget_ecole', 'social', 'École : 3 Md€ de plus par an en 2032', 'École', "pour l'école", 3, "Emploi des crédits non publié."),
+    ('communes_outre_mer', 'depense', 'Petites communes et outre-mer : 3 Md€ de plus par an en 2032', 'Petites communes et outre-mer', "pour les petites communes et l'outre-mer", 3, "Partage entre communes et outre-mer non publié."),
+):
+    assert not any(m['id'] == mid for m in C['zemmour']['measures'])
+    c, l, h = (round(-montant * .7 * x, 2) for x in (1, 1.5, .5))
+    ADD('zemmour', {'id': mid, 'theme': theme, 'title': title, 'proposal': f"Dépenser {montant} Md€ de plus par an {pour} en 2032.",
+        'claimed': f"{montant} Md€ de dépense en plus par an (niveau 2032)", 'claimed_md': -montant,
+        'estimates': [ZE(B90_S, B90, f"« Nouvelles dépenses » : « {ligne} », {montant} Md€, « pour l'année 2032 ».", -montant, -montant)],
+        'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': 'Par les lois de finances ; financement non précisé dans la mesure.' if mid != 'budget_sante'
+            else 'Par la loi de financement de la Sécurité sociale ; financement non précisé dans la mesure.',
+        'claude': {'id': mid, 'central': c, 'low': l, 'high': h, 'method': 'camp',
+            'formula': f"Ligne de dépense publiée (≥ 1 Md€), niveau visé en 2032 sans étapes publiées → 70 % en 2030 : {montant} × 0,7 ≈ {_fr(-c)} Md€ ; aucun chiffrage indépendant : chiffre du camp, bornes ±50 % ({-h:g} à {-l:g})".replace('.', ',') + "",
+            'inputs': [{'label': 'Dépense publiée', 'value': f"{ligne} : {montant} Md€ par an en 2032", 'source': B90_S, 'url': B90}, REPRISE90],
+            'note': note}})
+# Échange de niches : neutre seulement à hauteur des niches publiées (règle de l'échange de Philippe).
+k = M('zemmour', 'ir_is')['claude']
+assert (k['central'], k['low'], k['high']) == (0, -30.9, 0)
+k['central'] = round(28 - cout89, 1); assert k['central'] == -2.9
+_r61('zemmour', 'ir_is', 'formula', [("Avec la contrepartie annoncée : −30,9 + 30,9 = 0 (borne haute également) ; sans elle : −30,9.",
+    "Contrepartie publiée : 28 Md€ de niches supprimées → −30,9 + 28 = −2,9. Borne haute : baisses entièrement compensées, 0 ; borne basse : aucune niche supprimée, −30,9.")])
+_r61('zemmour', 'ir_is', 'note', [("Les 28 Md€ du plan signé Sarah Knafo pour 2032 ne sont pas attribués au candidat.",
+    "Le plan repris par le candidat inscrit 28 Md€ de niches pour 2032 : comptés en entier en 2030, comme les baisses qu'ils financent."), ("ici environ 31 Md€ de niches", "ici environ 31 Md€ de niches pour une compensation entière")])
+_remplace89('zemmour', 'ir_is', 'Repère distinct pour 2032', {'label': 'Niches supprimées en 2032', 'value': '« Suppression de niches fiscales. » 28 Md€, sans liste', 'source': B90_S, 'url': B90})
+k['inputs'].append(REPRISE90)
+# Économies : chiffres du camp mis à jour, chiffrages inchangés (règles communes).
+def _plan90(mid, ligne, montant, claimed, md):
+    m = M('zemmour', mid); m.update(claimed=claimed, claimed_md=md)
+    m['estimates'].append(ZE(B90_S, B90, f"« {ligne} » {montant} Md€, « pour l'année 2032 ».", montant, montant))
+_plan90('fonctionnaires', "Suppression de 800 000 postes d’agents publics.", 43, '43 Md€ par an en 2032 (plan de décembre 2026) ; 40 Md€ en septembre', 43)
+_plan90('ue', "Retour au budget de l’Union européenne d’avant le Covid.", 18, '18 Md€ par an en 2032 (plan de décembre 2026) ; 14 Md€ en septembre', 18)
+_plan90('rsa3', "Limitation à trois ans du RSA.", 6, '6 Md€ par an en 2032 (plan de décembre 2026) ; 5 Md€ en novembre', 6)
+_plan90('fraude', "Lutte contre les abus du modèle social.", 12, '12 Md€ par an en 2032 pour les « abus du modèle social » (plan de décembre 2026) ; 2 à 3 Md€ en septembre', 12)
+k = M('zemmour', 'ue')['claude']; assert k['high'] == 14; k['high'] = 18
+_r61('zemmour', 'fraude', 'formula', [("sous le plafond du chiffre du camp (2 à 3 Md€ ; 70 % en 2030 : 1,4)", "sous le plafond du chiffre du camp (12 Md€ en 2032 ; 70 % en 2030 : 8,4)")])
+_r61('zemmour', 'fonctionnaires', 'note', [("aucune ventilation nouvelle : chiffrage inchangé.",
+    "chiffrage inchangé. Le plan de décembre compte à part 30 Md€ pour la « suppression d'agences et d'opérateurs de l'État » : une centaine d'agences sans liste, périmètre plus étroit que la plupart d'entre elles, donc hors valeur commune des agences, comme la trentaine de Philippe.")])
+# Listes et chiffre du camp
+MISS('zemmour', "renforcement des armées (sans montant), ", "")
+MISS('zemmour', "plan annoncé à Toulon (21/11/2026) : 280 Md€ d'économies nettes en 2032 ; le plan signé Sarah Knafo ventile désormais 312 Md€ d'économies et 32 Md€ de dépenses nouvelles, sans reprise publique ligne à ligne retrouvée chez le candidat",
+     "plan de 280 Md€ nets en 2032 (312 Md€ d'économies, 32 Md€ de dépenses nouvelles) : économies sans chiffrage indépendant ni paramètre publié, non comptées : fin de l'assistanat 37, agences et opérateurs 30, collectivités 22, enseignement supérieur et formation professionnelle 20, politique du chèque 10, autres économies sur l'immigration et l'asile 9, politique de la ville 7, intelligence artificielle 5, audiovisuel public 4, aides sociales des délinquants 3, autres 4")
+MISS('zemmour', "reste du plan de 140 Md€ (budget2027.fr, économies sans chiffrage indépendant : intelligence artificielle 5, politique de la ville 8, France Travail 4, audiovisuel 4, associations 1 à 2",
+     "détail du plan de septembre (budget2027.fr, économies sans chiffrage indépendant : France Travail 4, associations 1 à 2")
+t = C['zemmour']['total']
+a = ("plan de 140 Md€ repris par le candidat le 17/09/2026. Ventilation de décembre pour 2032 (312 Md€ d'économies, 32 Md€ de dépenses) signée Sarah Knafo, sans reprise par le candidat de ces vingt lignes.")
+assert _nb(t['claimed']).count(a) == 1
+t['claimed'] = _nb(t['claimed']).replace(a, "détail pour 2032 : 312 Md€ d'économies en vingt lignes et 32 Md€ de dépenses nouvelles (budget2027.fr, plan écrit par Sarah Knafo, repris dans le carnet de campagne de décembre 2026).")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
