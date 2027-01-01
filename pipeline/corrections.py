@@ -6533,7 +6533,10 @@ _remplace89('lisnard', 'retraites', 'Minimum vieillesse 2026', aspa89)
 _r61('le-pen', 'retraites', 'note', [('ressources sous 1 043,59 €', 'ressources sous 1 062,37 €')])
 M('le-pen', 'retraites')['claude']['inputs'].append(aspa89)
 
-# Inflation : même série hors tabac pour toutes les revalorisations. Les objectifs en part de PIB restent
+# Inflation : même série hors tabac pour toutes les revalorisations. Critère : la prévision officielle la plus récente qui donne l'indice des
+# revalorisations (prix hors tabac) jusqu'en 2030. Banque de France, 18/12/2026 (hypothèses au 27/11, budgets dans leur version initiale) :
+# écartée, elle ne publie que l'IPCH (2,5 % en 2026, 2,9 en 2027, 2,1 en 2028, 1,8 en 2029 ; tableau C1), sans hors tabac ni 2030.
+# Retenue : rapport annexé à la LFSS (JO du 31/12/2026), scénario révisé du Gouvernement. Les objectifs en part de PIB restent
 # calculés dans le scénario complet du PLF (PIB courant et déflateur du même scénario).
 assert INF27 == 1.7
 INF27 = 2.3
