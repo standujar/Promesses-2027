@@ -6777,8 +6777,8 @@ _remplace89('zemmour', 'fonctionnaires', 'Secteurs épargnés', {'label': 'Secte
 # --- review 90 : sondages sans enquête dans la fenêtre et plan de 280 Md€ attribué à Zemmour (2/01/2027) ; S438, S467, S491
 assert D['asof'] == '1er janvier 2027'
 D['asof'] = '2 janvier 2027'
-B90 = 'https://www.budget2027.fr/'
-B90_S = 'budget2027.fr, plan de Sarah Knafo (version de décembre 2026, relue le 2/01/2027)'
+B90 = 'https://web.archive.org/web/20270101231335/https://www.budget2027.fr/'
+B90_S = 'budget2027.fr, plan de Sarah Knafo (version de décembre 2026, copie archivée le 2/01/2027)'
 RQ90 = 'https://www.parti-reconquete.fr/'
 REPRISE90 = {'label': 'Reprise du plan par le candidat', 'value': "Carnet de campagne, colonne « Éric Zemmour » : « 280 Md€ détaillés ligne par ligne » (p. 8) ; site de son parti, rubrique « Nos sites » : « Budget 2027 ». Message du candidat (19/12/2026) : « D’ici la fin du quinquennat, je baisserai les dépenses publiques de 280 milliards par an ».",
              'source': Z89_S + ' ; parti-reconquete.fr ; compte Telegram du candidat', 'url': Z89}
@@ -6821,6 +6821,14 @@ _plan90('fonctionnaires', "Suppression de 800 000 postes d’agents publics.", 4
 _plan90('ue', "Retour au budget de l’Union européenne d’avant le Covid.", 18, '18 Md€ par an en 2032 (plan de décembre 2026) ; 14 Md€ en septembre', 18)
 _plan90('rsa3', "Limitation à trois ans du RSA.", 6, '6 Md€ par an en 2032 (plan de décembre 2026) ; 5 Md€ en novembre', 6)
 _plan90('fraude', "Lutte contre les abus du modèle social.", 12, '12 Md€ par an en 2032 pour les « abus du modèle social » (plan de décembre 2026) ; 2 à 3 Md€ en septembre', 12)
+_plan90('retraites', "Retraites.", 13, '13 Md€ par an en 2032 (plan de décembre 2026)', 13)
+# Chiffres donnés par le candidat le 26/11 (CNews et Europe 1), comme les 8 Md€ des successions et les 12 Md€ des carburants déjà cités.
+CN90 = 'https://www.youtube.com/watch?v=cqUmkI8cg58'
+CN90_S = 'É. Zemmour, CNews et Europe 1, « Objectif Élysée 2027 » (26/11/2026, vidéo, transcription automatique)'
+for mid, montant, citation in (('csg', 90, "Ça coûte 90 milliards d'euros."), ('production', 16, "ça coûte 16 milliards"), ('ifi', 2, "je supprime l'IFI. Ça, c'est que 2 milliards")):
+    m = M('zemmour', mid); assert m['claimed'].startswith('Non chiffré') and m.get('claimed_md') is None, mid
+    m.update(claimed=f"{montant} Md€ par an (candidat, CNews et Europe 1, 26/11/2026)", claimed_md=-montant)
+    m['estimates'].append(ZE(CN90_S, CN90, f"« {citation} »", -montant, -montant))
 k = M('zemmour', 'ue')['claude']; assert k['high'] == 14; k['high'] = 18
 _r61('zemmour', 'fraude', 'formula', [("sous le plafond du chiffre du camp (2 à 3 Md€ ; 70 % en 2030 : 1,4)", "sous le plafond du chiffre du camp (12 Md€ en 2032 ; 70 % en 2030 : 8,4)")])
 _r61('zemmour', 'fonctionnaires', 'note', [("aucune ventilation nouvelle : chiffrage inchangé.",
@@ -6828,7 +6836,7 @@ _r61('zemmour', 'fonctionnaires', 'note', [("aucune ventilation nouvelle : chiff
 # Listes et chiffre du camp
 MISS('zemmour', "renforcement des armées (sans montant), ", "")
 MISS('zemmour', "plan annoncé à Toulon (21/11/2026) : 280 Md€ d'économies nettes en 2032 ; le plan signé Sarah Knafo ventile désormais 312 Md€ d'économies et 32 Md€ de dépenses nouvelles, sans reprise publique ligne à ligne retrouvée chez le candidat",
-     "plan de 280 Md€ nets en 2032 (312 Md€ d'économies, 32 Md€ de dépenses nouvelles) : économies sans chiffrage indépendant ni paramètre publié, non comptées : fin de l'assistanat 37, agences et opérateurs 30, collectivités 22, enseignement supérieur et formation professionnelle 20, politique du chèque 10, autres économies sur l'immigration et l'asile 9, politique de la ville 7, intelligence artificielle 5, audiovisuel public 4, aides sociales des délinquants 3, autres 4")
+     "plan de 280 Md€ nets en 2032 (312 Md€ d'économies, 32 Md€ de dépenses nouvelles) : économies sans chiffrage indépendant ni paramètre publié, non comptées au-delà des mesures qui ont leur fiche (Ademe, Anah, AME, assurance chômage…) : fin de l'assistanat 37, agences et opérateurs 30, collectivités 22, enseignement supérieur et formation professionnelle 20, politique du chèque 10, autres économies sur l'immigration et l'asile 9, politique de la ville 7, intelligence artificielle 5, audiovisuel public 4, aides sociales des délinquants 3, autres 4")
 MISS('zemmour', "reste du plan de 140 Md€ (budget2027.fr, économies sans chiffrage indépendant : intelligence artificielle 5, politique de la ville 8, France Travail 4, audiovisuel 4, associations 1 à 2",
      "détail du plan de septembre (budget2027.fr, économies sans chiffrage indépendant : France Travail 4, associations 1 à 2")
 t = C['zemmour']['total']
