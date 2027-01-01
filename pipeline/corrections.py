@@ -6780,8 +6780,8 @@ D['asof'] = '2 janvier 2027'
 B90 = 'https://www.budget2027.fr/'
 B90_S = 'budget2027.fr, plan de Sarah Knafo (version de décembre 2026, relue le 2/01/2027)'
 RQ90 = 'https://www.parti-reconquete.fr/'
-REPRISE90 = {'label': 'Reprise du plan par le candidat', 'value': "Carnet de campagne, colonne « Éric Zemmour » : « 280 Md€ détaillés ligne par ligne » (p. 8) ; site de son parti, rubrique « Nos sites » : « Budget 2027 ».",
-             'source': Z89_S + ' ; parti-reconquete.fr', 'url': Z89}
+REPRISE90 = {'label': 'Reprise du plan par le candidat', 'value': "Carnet de campagne, colonne « Éric Zemmour » : « 280 Md€ détaillés ligne par ligne » (p. 8) ; site de son parti, rubrique « Nos sites » : « Budget 2027 ». Message du candidat (19/12/2026) : « D’ici la fin du quinquennat, je baisserai les dépenses publiques de 280 milliards par an ».",
+             'source': Z89_S + ' ; parti-reconquete.fr ; compte Telegram du candidat', 'url': Z89}
 # Même test que pour le contre-budget du RN ou les notes de LFI : un document publié par la campagne ou le parti comme le sien vaut pour le candidat.
 # Dépenses nouvelles : chiffre du camp pour 2032, sans étapes → 70 % en 2030, ±50 % (comme Retailleau, 1,6 à 4 Md€, et Le Pen, outre-mer).
 # « Intérieur et justice » (3 Md€) : couverte par la fiche « prisons » (4,9 Md€), pas de double compte.
