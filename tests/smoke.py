@@ -340,29 +340,27 @@ with sync_playwright() as p:
       const out=[f('prive',1500), f('prive',4000), f('public',2200), f('independant',2500)]; document.querySelector('#s-status [data-v="prive"]').click(); presetVal=null; return out; })()""")
     check(r == [[150, False], [400, False], [220, False], [250, False]], f'simulateur : suppression de la CSG de Zemmour, 10 % du revenu net d\'activité publié, sans plafond, salariés, agents publics et indépendants {r}')
     # impôt sur le revenu sur les gains de salaire (3/11/2026) : même calcul pour tous, au barème du simulateur avec décote, sur la hausse du revenu imposable
-    # (hausse de salaire × net imposable / net ; baisse de CSG ou de cotisations × part déductible) ; rien au SMIC pour une baisse de prélèvement seule
-    # (Retailleau, Lisnard), une ligne pour la hausse du SMIC à 1 700 € (Glucksmann, Mélenchon) ; une ligne au salaire médian pour les baisses de prélèvement
+    # (hausse de salaire × net imposable / net ; baisse de CSG ou de cotisations × part déductible).
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; g('s-year').value=1990; const ids=['retailleau','lisnard','glucksmann','melenchon']; openSim.clear(); ids.forEach(i=>openSim.add(i));
       const f=v=>{ presetVal=v; g('s-salary').value=v; sim(); return ids.map(id=>[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].some(x=>/hausse du salaire imposable/.test(x.textContent))); };
       const out=[f(SQ.smic_net), f(2238)]; presetVal=null; return out; })()""")
     # review 43 : Lisnard, gain publié de 200 € au salaire médian (montant minimal de la fourchette), soit 134 € au SMIC au prorata (132 € avant le
     # SMIC du 1/12/2026, review 63) : imposable au SMIC
     # review 55 : Mélenchon, impôt sur la hausse du SMIC calculé à son barème à 14 tranches (règle « réforme de l'impôt du candidat comprise ») : un
-    # SMIC à 1 700 € reste sous le seuil d'imposition (0 €, contre 24,1 €/mois au barème actuel ; recalcul dans le bloc « review 55 » plus bas)
+    # SMIC à 1 700 € reste sous le seuil d'imposition (0 €, contre 19,2 €/mois au barème actuel ; recalcul dans le bloc « review 55 » plus bas)
     check(r[0] == [False, True, True, False] and r[1] == [True, True, True, False],
           f'simulateur : impôt sur la hausse du revenu imposable, même calcul pour tous (au SMIC, hausse du SMIC ou gain de 134 € de Lisnard ; rien pour un gain de 28 € ; une ligne au salaire médian) {r}')
     # montants recalculés hors de l'app avec le même barème (personne seule) : Retailleau 14,1 (gain de 41,7 × 2 797 / 2 238 = 52,1 €/mois, review 41 ;
-    # 12,5 avant) et Lisnard 28,5 €/mois au salaire moyen (2 797 €),
+    # 12,5 avant) et Lisnard 28,3 €/mois au salaire moyen (2 797 €),
     # Glucksmann 15,6 au salaire médian (2 238 € ; barème de CSG du 4/11/2026, gain de 108,6 € entièrement imposable, review 45), Mélenchon 0 au SMIC (SMIC porté à
-    # 1 700 €, impôt à son barème à 14 tranches, review 55 ; 24,1 au barème actuel)
+    # 1 700 €, impôt à son barème à 14 tranches, review 55 ; 19,2 au barème actuel : (19 020,96 − 11 855) × 11 % × 1,4525 − 915 = 229,94 €/an)
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; g('s-year').value=1990; openSim.clear(); ['retailleau','lisnard','glucksmann','melenchon'].forEach(i=>openSim.add(i));
       const f=(id,v)=>{ presetVal=v; g('s-salary').value=v; sim(); const row=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].find(x=>/hausse du salaire imposable/.test(x.textContent)); const m=row&&row.textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };
       const out=[f('retailleau',2797), f('lisnard',2797), f('glucksmann',2238), f('melenchon',SQ.smic_net), f('lisnard',SQ.smic_net)]; presetVal=null; return out; })()""")
-    # Lisnard au salaire moyen : baisse de la CSG seule au-delà du salaire médian (105,7 €), 28,5 € d'impôt ; au SMIC : 200 × 1 501,94 / 2 238 = 134,2 €,
-    # 6,1 € d'impôt. review 63 : SMIC du 1/12/2026 (décret du 25/11/2026), valeur recalculée hors de l'app : revenu imposable (1 501,94 + 134,22) × 12
-    # × 0,9 = 17 670,5 € (net imposable = net chez Lisnard, CSG et CRDS déductibles) ; impôt 667,8 − décote (897 − 0,4525 × 667,8 = 594,8) = 72,9 € par an,
-    # soit 6,1 € par mois, contre 0 avant le gain ; 2,3 € avec le SMIC de juin 2026 (1 477,93 € : 132,1 € de gain, 27,8 € d'impôt par an)
-    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 28.5, 15.6, 0, 6.1])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 28,5 ; 15,6 ; 0 ; 6,1 €/mois, à 1 € près) {r}')
+    # Lisnard au salaire moyen : (2 797 + 105,7) × 10,8 = 31 349,16 €, contre 30 207,60 avant ; passage du seuil de 30 230 et fin de la décote :
+    # (2 357,00 − 2 017,29) / 12 = 28,31 €. Au SMIC : gain de 200 × 1 501,94 / 2 238 = 134,22 €. Revenu imposable (1 501,94 + 134,22) × 10,8
+    # = 17 670,55 € ; (17 670,55 − 11 855) × 11 % = 639,71 ; décote 915 − 0,4525 × 639,71 = 625,53 ; (639,71 − 625,53) / 12 ≈ 1,2 € contre 0 avant.
+    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 28.3, 15.6, 0, 1.2])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 28,3 ; 15,6 ; 0 ; 1,2 €/mois, à 1 € près) {r}')
     # part fiscale entière dès le 2e enfant (Le Pen) : gain avec 2 enfants, rien avec 1, pas de double compte avec l'exonération des moins de 30 ans
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); g('s-salary').value=3500; openSim.clear(); openSim.add('le-pen');
       const f=(k,y)=>{ S.kids=k; g('s-year').value=y; sim(); return [...document.querySelectorAll('#simres .srow[data-c="le-pen"] .rw')].filter(x=>/^Impôt/.test(x.textContent.trim())).length; };
@@ -417,14 +415,16 @@ with sync_playwright() as p:
     pg.evaluate(f"({PROF})({{st:'aah',sal:SQ.aah}})"); a = [row('melenchon', 'AAH'), row('attal', 'Revalorisation'), row('le-pen', 'AAH')]
     pg.evaluate(f"({PROF})({{st:'aah',sal:800}})"); a.append(row('melenchon', 'AAH'))
     pg.evaluate(f"({PROF})({{st:'aah',sal:800,nat:'hors',lt5:true}})"); a += [row('le-pen', 'AAH'), row('zemmour', 'AAH'), row('lisnard', 'AAH'), row('retailleau', 'AAH')]
-    # gel d'Attal : 1 041,59 × 1,7 % = −18 (inflation commune du projet de loi de finances pour 2027, review 60 ; −19 avec 1,8 % auparavant)
-    check(a == [[658], [-18], [], [658], [-800], [-800], [-800], [-800]] and pg.evaluate("SQ.aah===1041.59"),
+    # gel d'Attal : −1 041,59 × 2,3 % = −23,96 €, soit −24 € (inflation commune de la LFSS pour 2027)
+    check(a == [[658], [-24], [], [658], [-800], [-800], [-800], [-800]] and pg.evaluate("SQ.aah===1041.59"),
           f'simulateur : AAH (Mélenchon +658 € pour tout allocataire, gel d\'Attal, perte selon la même condition que les minima chez les 4 candidats concernés) {a}')
-    # L'abattement est maintenu par Lisnard ; la part fiscale de Le Pen vaut aussi pour un retraité.
+    # Lisnard conserve l'abattement du droit actuel. Le Pen : sur une pension de 3 500 €, imposable 3 500 × 1,035 × 12 − 1 000 = 42 470 €.
+    # Avec 2 enfants, 2,5 puis 3 parts : impôts (42 470 − parts × 11 855) × 11 % × 1,4525 − 915 = 1 135 puis 188 €, puis 0 avec l'abattement
+    # de 4 347 € : gains successifs de 79 puis 16 €/mois, sans cumul de deux gains calculés sur la même base.
     pg.evaluate(f"({PROF})({{st:'retraite',sal:2300,year:1955}})")
     ab = row('lisnard', 'Impôt'); lis23 = txt('lisnard'); base23 = pg.evaluate("document.getElementById('sim-base').textContent")
     pg.evaluate(f"({PROF})({{st:'retraite',sal:3500,year:1955,kids:2}})"); lp = row('le-pen', 'Impôt')
-    check(all(v >= 0 for v in ab) and 'Abattement de 10 % sur les pensions supprimé' not in lis23 and len(lp) == 1 and lp[0] > 0 and 'impôt sur le revenu estimé 1' in base23.replace(' ', ' '),
+    check(all(v >= 0 for v in ab) and 'Abattement de 10 % sur les pensions supprimé' not in lis23 and lp == [79, 16] and 'impôt sur le revenu estimé 1' in base23.replace(' ', ' '),
           f"simulateur : abattement des pensions maintenu chez Lisnard, part fiscale de Le Pen et impôt actuel affiché {ab} {lp}")
     pg.evaluate(f"({PROF})({{st:'aah',sal:800,nat:'ue',lt10:true}})")
     aah5 = [row('lisnard', 'AAH'), row('retailleau', 'AAH'), row('le-pen', 'AAH')]
@@ -490,6 +490,20 @@ with sync_playwright() as p:
     cp += [rowt('philippe', 'Impôt', 'premières années.*couple avec enfants')]; exp1 += [[round(min(j3, 3000) / 12)]]
     pg.evaluate(f"({PROF})({{st:'prive',sal:3000}})"); cp += [irbase(), pg.evaluate("document.getElementById('f-conj').hidden")]; exp1 += [round(irref(3000, 0, 0, False)), True]
     check(cp == exp1 and exp1[1][0] < 0 and exp1[4][0] > 0, f'simulateur : couple (impôt du foyer au calcul de référence, fin du quotient conjugal de Mélenchon, part entière de Le Pen, jeunes parents de Philippe, note avec enfants) {cp} {exp1}')
+    # Review 89 : à 5 000 € de pension nette, 10 % de 62 100 € dépasse le plafond restauré. Les deux assiettes sont dans la tranche à 30 % :
+    # (4 537 − 1 000) × 30 % / 12 = 88,43 €/mois. Même plafond pour le couple (deux pensions de 3 000 €, 74 520 € imposables avant abattement).
+    pg.evaluate(f"({PROF})({{st:'retraite',sal:5000,year:1955}})"); abat = [row('le-pen', 'Impôt')]
+    pg.evaluate(f"({PROF})({{st:'retraite',sal:3000,foyer:'couple',conj:3000,year:1955}})"); abat.append(row('le-pen', 'Impôt'))
+    check(abat == [[88], [88]], f"simulateur : Le Pen, ancien plafond rétabli une seule fois par foyer {abat}")
+    # Zemmour, salarié seul : (5 000 × 1,036 × 10,8 − 11 855) × 4 % / 12 = 146,96 €, hors niches. Le gain de CSG est taxé au nouveau taux :
+    # 500 × 0,739 × 0,9 × 26 % = 86,46 €/mois. Retraité : (5 000 × 1,035 × 12 − 1 000 − 11 855) × 4 % / 12 = 164,15 €.
+    pg.evaluate(f"({PROF})({{st:'prive',sal:5000}})")
+    iz = [rowt('zemmour', 'Impôt', 'quatre points de moins par tranche'), rowt('zemmour', 'Impôt', 'hausse du salaire imposable'), 'perte éventuelle non calculée' in txt('zemmour')]
+    pg.evaluate(f"({PROF})({{st:'retraite',sal:5000,year:1955}})"); iz.append(row('zemmour', 'Impôt'))
+    check(iz == [[147], [-86], True, [164]], f"simulateur : Zemmour, quatre points de moins, impôt sur le gain et sur les pensions {iz}")
+    pg.evaluate(f"({PROF})({{st:'prive',sal:1800,nat:'hors',lt5:true,kids:2}})")
+    check('un an de résidence' in pg.locator('#sim-base').inner_text() and 'titre de séjour' in pg.locator('#sim-base').inner_text(),
+          'simulateur : délai de résidence indiqué dans le droit commun, sans présumer le titre de séjour')
     # (2) étudiant étranger : droits d'inscription « jusqu'à » l'écart publié chez Retailleau et Philippe (étudiant hors UE exonéré aujourd'hui), non ajouté au
     # total ; note sans montant chez Le Pen et Zemmour ; rien pour un étudiant français
     def sv(c): return pg.evaluate(f"document.querySelector('#simres .srow[data-c=\"{c}\"] .eur').textContent")
@@ -506,7 +520,7 @@ with sync_playwright() as p:
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,kids:2}})"); ca += [row('melenchon', 'Cantine'), 'indiquez vos frais de cantine' in txt('melenchon')]
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,cant:120}})"); ca += [pg.evaluate("document.getElementById('f-cant').hidden"), row('melenchon', 'Cantine')]
     check(ca == [[120], 0, [], True, True, []], f'simulateur : cantine gratuite (Mélenchon, frais indiqués ; note sans frais ; rien sans enfant) {ca}')
-    # (4) minimum vieillesse (1 043,59 € au plus, allocation différentielle) : hausse publiée de Mélenchon (1 337 €) ; perte selon la même condition que les
+    # (4) minimum vieillesse (1 062,37 € au plus, allocation différentielle : 1 062,37 − 500 ≈ 562 ; 1 337 − 1 062,37 ≈ 275) : hausse publiée de Mélenchon (1 337 €) ; perte selon la même condition que les
     # minima : seuils de résidence par candidat ; hors UE et moins de 10 ans, pas de minimum vieillesse dans le droit actuel.
     # Gel d’Attal : petites retraites épargnées ; couple : montant du couple, note chez Mélenchon.
     ids4 = ('melenchon', 'le-pen', 'lisnard', 'retailleau', 'zemmour')
@@ -516,12 +530,12 @@ with sync_playwright() as p:
     asp.append(['pas de minimum vieillesse' in pg.evaluate("document.getElementById('sim-base').textContent")])
     pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true}})"); asp.append(['minimum vieillesse serait épargné' in txt('attal')])
     pg.evaluate(f"({PROF})({{st:'retraite',year:1955,sal:500,aspa:true,foyer:'couple',conj:300}})")
-    # couple (review 60) : gel d'Attal jugé par personne (820 + 500 + 300 = 1 620 € pour deux, 810 € chacun, sous le seuil de 1 200 €) : épargné
-    asp.append(['montant pour un couple non publié' in txt('melenchon'), 'minimum vieillesse 820 €/mois' in re.sub(r'\s+', ' ', pg.evaluate("document.getElementById('sim-base').textContent")), 'minimum vieillesse serait épargné' in txt('attal')])
+    # couple (review 60) : gel d'Attal jugé par personne (849,34 + 500 + 300 = 1 649,34 € pour deux, 824,67 € chacun, sous le seuil de 1 200 €) : épargné
+    asp.append(['montant pour un couple non publié' in txt('melenchon'), 'minimum vieillesse 849 €/mois' in re.sub(r'\s+', ' ', pg.evaluate("document.getElementById('sim-base').textContent")), 'minimum vieillesse serait épargné' in txt('attal')])
     pg.evaluate(f"({PROF})({{st:'prive',sal:1800,aspa:true}})"); asp.append([pg.evaluate("document.getElementById('f-aspa').hidden")])
     # review 60 : Zemmour, aides réservées « aux Français » (Européens compris : perte aussi pour un Européen) ; Retailleau, minimum vieillesse hors de la
     # condition de 5 ans (livret du 12/11/2026 : « maintien du délai de dix ans pour le minimum vieillesse ») : aucune perte pour un Européen
-    check(asp == [[[293], [], [], [], []], [[293], [], [], [], [-544]], [[293], [-544], [-544], [], [-544]], [[], [], [], [], []], [[293], [], [-544], [], [-544]], [[], [], [], [], []], [True], [True], [True, True, True], [True]],
+    check(asp == [[[275], [], [], [], []], [[275], [], [], [], [-562]], [[275], [-562], [-562], [], [-562]], [[], [], [], [], []], [[275], [], [-562], [], [-562]], [[], [], [], [], []], [True], [True], [True, True, True], [True]],
           f'simulateur : minimum vieillesse (hausse de Mélenchon, pertes selon la condition des minima, hors UE déjà soumis à 10 ans, gel d\'Attal, couple) {asp}')
     # --- review 55 (21/11/2026) : barème de l'impôt sur le revenu de Mélenchon (14 tranches, de 0 à 70 %, amendement n° I-316 du groupe LFI au budget
     # 2027 ; garantie : jusqu'à 4 000 € net par mois, pas plus d'impôt qu'au barème actuel), recalculé ici hors de l'app : même revenu imposable, décote et

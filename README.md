@@ -5,17 +5,17 @@ Les programmes des candidats à la présidentielle française de 2027 (1er tour 
 **Site : [p2027.org](https://p2027.org)**
 
 <!-- totaux:debut (généré par pipeline/run.py, ne pas modifier à la main) -->
-Données à jour au 30 décembre 2026 : 8 candidats, 197 mesures.
+Données à jour au 1er janvier 2027 : 8 candidats, 199 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
-| Marine Le Pen | RN | 30 | −90,5 | −118,2 à −71,4 |
-| David Lisnard | Nouvelle Énergie | 16 | −78,5 | −93,1 à −72,5 |
-| Jean-Luc Mélenchon | LFI | 31 | −256,8 | −287,2 à −213,2 |
+| Marine Le Pen | RN | 31 | −94,5 | −122,6 à −75,7 |
+| Jean-Luc Mélenchon | LFI | 31 | −258,4 | −288,8 à −214,8 |
+| David Lisnard | Nouvelle Énergie | 16 | −77,9 | −92,6 à −72,0 |
 | Raphaël Glucksmann | PS-Place publique | 9 | −86,0 | −114,8 à −64,8 |
-| Édouard Philippe | Horizons | 12 | −2,0 | −28,2 à +1,4 |
-| Gabriel Attal | Renaissance | 11 | −77,0 | −87,9 à −71,9 |
-| Éric Zemmour | Reconquête | 19 | −97,2 | −115,0 à −67,6 |
+| Édouard Philippe | Horizons | 12 | −1,8 | −28,0 à +1,6 |
+| Gabriel Attal | Renaissance | 11 | −75,2 | −86,8 à −70,2 |
+| Éric Zemmour | Reconquête | 21 | −108,3 | −142,2 à −83,4 |
 | Bruno Retailleau | LR | 23 | −26,5 | −33,9 à −14,2 |
 <!-- totaux:fin -->
 

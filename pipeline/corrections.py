@@ -6499,6 +6499,278 @@ _ancienne88 = "Électricité : « deux mois de facture électrique en moins » p
 assert _notes88.count(_ancienne88) == 1
 _notes88[_notes88.index(_ancienne88)] = _elec88 + " Aucun gain calculé ici."
 
+# --- review 89 : lois financières 2027 promulguées, revalorisations du 1er janvier et carnet de Zemmour (1/01/2027) ; S138, S460, S474
+assert D['asof'] == '30 décembre 2026'
+D['asof'] = '1er janvier 2027'
+LF89 = 'https://www.budget.gouv.fr/documentation/file-download/34655'
+LF89_S = 'Loi de finances pour 2027, n° 2026-1330 du 30/12/2026'
+OBS89 = 'https://www.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/decisions/2026919dc/2026919dc_obs.pdf'
+OBS89_S = 'Observations du Gouvernement, décision n° 2026-919 DC'
+IPP89 = 'https://www.ipp.eu/wp-content/uploads/2025/06/chapitre_2_fiscalite_web.pdf'
+IPP89_S = 'Institut des politiques publiques, mesures socio-fiscales, tableau 2.2 (juin 2025)'
+
+def _loi89(label, value):
+    return {'label': label, 'value': value, 'source': LF89_S, 'url': LF89}
+
+def _remplace89(cid, mid, label, nouv):
+    inputs = M(cid, mid)['claude']['inputs']
+    [pos] = [j for j, i in enumerate(inputs) if _nb(i['label']) == label]
+    inputs[pos] = nouv
+
+# Droit en vigueur à terme. L'exception de l'article 7 ne porte que sur les revenus 2026.
+ir89 = SQ['ir']
+assert ir89['tranches'] == [[11600, .11], [29579, .30], [84577, .41], [181917, .45]]
+assert (ir89['decote_seul'], ir89['decote_couple'], ir89['plafond_demi_part'], ir89['plafond_parent_isole'],
+        ir89['abat_pension_min'], ir89['abat_pension_max']) == (897, 1483, 1807, 4262, 454, 4439)
+ir89.update(tranches=[[11855, .11], [30230, .30], [86438, .41], [185919, .45]], url=LF89,
+            decote_seul=915, decote_couple=1513, plafond_demi_part=1847, plafond_parent_isole=4356,
+            abat_pension_min=464, abat_pension_max=1000)
+assert (SQ['aspa'], SQ['aspa_couple']) == (1043.59, 1620.18)
+SQ.update(aspa=1062.37, aspa_couple=1649.34)
+aspa89 = {'label': 'Minimum vieillesse au 1er janvier 2027', 'value': '1 062,37 €/mois pour une personne seule, 1 649,34 € pour un couple',
+          'source': 'Service Public, allocation de solidarité aux personnes âgées (1/01/2027)', 'url': SQ['aspa_url']}
+_remplace89('lisnard', 'retraites', 'Minimum vieillesse 2026', aspa89)
+_r61('le-pen', 'retraites', 'note', [('ressources sous 1 043,59 €', 'ressources sous 1 062,37 €')])
+M('le-pen', 'retraites')['claude']['inputs'].append(aspa89)
+
+# Inflation : même série hors tabac pour toutes les revalorisations. Les objectifs en part de PIB restent
+# calculés dans le scénario complet du PLF (PIB courant et déflateur du même scénario).
+assert INF27 == 1.7
+INF27 = 2.3
+inf89 = {'label': 'Inflation prévue (valeur commune)',
+         'value': 'Prix à la consommation hors tabac : +2,2 % en 2026, +2,3 % en 2027, +1,75 % par an de 2028 à 2030 (p. 53-54).',
+         'source': 'Loi de financement de la Sécurité sociale pour 2027, rapport annexé (copie du JO du 31/12/2026)',
+         'url': 'https://afpa.org/content/uploads/2026/12/joe_20261231_0305_0003.pdf'}
+for cid, mid, ancien in [('melenchon', 'point_indice', (-38, -38, -21.5)), ('lisnard', 'gel_pensions', (1.7, .8, 3.4)),
+                         ('attal', 'annee_blanche', (5.2, 1.7, 5.6))]:
+    k = M(cid, mid)['claude']
+    assert (k['central'], k['low'], k['high']) == ancien and IN_INF in k['inputs']
+    _remplace89(cid, mid, IN_INF['label'], inf89)
+    if cid != 'melenchon':
+        s = C[cid]['sim']
+        assert s['gel_pct'] == 1.7
+        s['gel_pct'] = INF27
+        _r61(cid, mid, 'gel_note', [("1,7 %, projet de loi de finances pour 2027", "2,3 %, budget de la Sécurité sociale pour 2027")], s)
+
+_cum89 = ((1 + INF27 / 100) * 1.0175 ** 2 - 1) * 100
+_ix89 = 2.64 * _cum89
+SET('melenchon', 'point_indice', -round(24 + _ix89, 1), -round(24 + _ix89, 1), -round(17 + 2.64 * INF27, 1))
+_r61('melenchon', 'point_indice', 'formula', [
+    ("projet de loi de finances pour 2027, prix hors tabac : 1,7 %", "budget de la Sécurité sociale pour 2027, prix hors tabac : 2,3 %"),
+    ("+5,29 % : ≈ −14,0 ; total ≈ −38,0", f"+{_fr(_cum89, 2)} % : ≈ −{_fr(_ix89)} ; total ≈ −{_fr(24 + _ix89)}"),
+    ("1,7 % : −4,5), soit −21,5", "2,3 % : −6,1), soit −23,1")])
+SET('lisnard', 'gel_pensions', round(2.48 * INF27 / 2.5, 1), round(1.2 * INF27 / 2.5, 1), round(2.48 * (INF27 + 1.75) / 2.5, 1))
+_r61('lisnard', 'gel_pensions', 'formula', [
+    ("1,7 %, projet de loi de finances pour 2027) : × 1,7/2,5 ≈ +1,7", "2,3 %, budget de la Sécurité sociale pour 2027) : × 2,3/2,5 ≈ +2,3"),
+    ("(+1,75 %) ≈ +3,4", "(+1,75 %) ≈ +4,0"), ("du seuil) ≈ +0,8", "du seuil) ≈ +1,1")])
+_r61('lisnard', 'gel_pensions', 'note', [("Le projet de loi de financement de la Sécurité sociale pour 2027 prévoit déjà une désindexation au-delà de 1 260 € : s'il est voté, la situation de départ change pour tous.",
+    "La désindexation au-delà de 1 260 € a été abandonnée : les pensions de base sont toutes revalorisées de 1,8 % au 1er janvier 2027.")])
+M('lisnard', 'gel_pensions')['claude']['inputs'].append({'label': 'Pensions de base au 1er janvier 2027', 'value': 'Coefficient de revalorisation : 1,018.',
+    'source': 'Instruction interministérielle DSS/3A/DB/6BRS/2026/190 du 23/12/2026',
+    'url': 'https://bulletins-officiels.social.gouv.fr/instruction-interministerielle-ndeg-dss3adb6brs2026190-du-23-decembre-2026-relative-la-revalorisation-des-pensions-de-vieillesse-des-minima-sociaux-et-des-minima-de-pension-au-1er-janvier-2027'})
+_a89, _b89 = 3.6 * INF27 / 1.3, 4.3 * INF27 / 1.3
+SET('attal', 'annee_blanche', round((_a89 + _b89) / 2, 1), INF27, round(_b89, 1),
+    "Chiffrages 2026 (3,6 et 4,3 Md€ pour ≈ 1,3 % d'inflation) rapportés à l'inflation de 2027 qui fixe les revalorisations de 2028, "
+    f"2,3 % (valeur commune) : {_fr(_a89, 2)} et {_fr(_b89, 2)}, médiane ≈ +7,0 Md€ ; borne haute +7,6 ; borne basse : prestations hors pensions seules "
+    "(1,3 × 2,3/1,3 = 2,3), si la plupart des pensions sont exemptées.")
+_r61('attal', 'annee_blanche', 'note', [('1,7 % prévus', '2,3 % prévus')])
+gel89 = _loi89('Prestations en 2027 (art. 147)', "APL et prime d'activité gelées en 2027. Le rapport annexé au budget de la Sécurité sociale prévoit aussi des prestations familiales stables.")
+for cid, mid in [('melenchon', 'af-apl'), ('attal', 'annee_blanche')]:
+    k = M(cid, mid)['claude']
+    k['inputs'].append(gel89)
+    if cid == 'attal':
+        k['note'] += " Le gel proposé pour 2028 vient après celui de 2027 sur les APL et la prime d'activité ; celui de 2027 n'est pas compté ici."
+    else:
+        k['note'] += ". La hausse part de montants gelés en 2027 pour les APL et prévus stables pour les prestations familiales. À compter du 1er septembre 2027, les étudiants de plus de 20 ans rattachés à un foyer imposé au-delà de la deuxième tranche perdent les APL (art. 159)."
+        k['inputs'].append(inf89)
+
+# S112 : même gel de la composante indexée ; la part proportionnelle n'est pas indexée par la loi.
+_tab89 = (f"≈ −{_fr(10.7 * .172 * _cum89 / 100 * 1.2)} Md€ en 2030, TVA comprise "
+          f"(jusqu'à −{_fr(10.7 * _cum89 / 100)} d'accise si toute l'accise suivait l'indexation), sous le seuil de 1 Md€")
+MISS('le-pen', "≈ −0,1 Md€ en 2030 (jusqu'à −0,5 si toute l'accise suivait l'indexation), sous le seuil de 1 Md€", _tab89)
+MISS_ADD('attal', "pause de cinq ans sur les hausses de la fiscalité du tabac (lettre aux buralistes du 11/12/2026, publiée le 30/12 ; gel des tarifs et minima de l'accise) : " + _tab89)
+MISS_ADD('lisnard', "protection de l'enfance : une unité d'accueil des enfants en danger dans chaque ressort judiciaire (Nice-Matin, 1/01/2027 ; moins de 500 M€ sur le mandat selon le candidat, soit moins de 0,1 Md€ par an en moyenne ; coûts supplémentaires non établis)")
+
+# Le Pen : la condition du rétablissement est remplie. Le plafond de 4 537 € est l'ancien plafond indexé.
+assert not any(m['id'] == 'abattement_pensions' for m in C['le-pen']['measures'])
+assert 'abat_pension_max' not in C['le-pen']['sim']
+C['le-pen']['sim']['abat_pension_max'] = 4537
+HCFP89 = 'https://www.hcfp.fr/sites/default/files/2026-12/Avis%20HCFP%202026-7%20-%20R%C3%A9v.%20PLF-PLFSS%202027_0.pdf'
+HCFP89_S = 'Haut Conseil des finances publiques, avis 2026-7, § 88 et tableau 5'
+ADD('le-pen', {'id': 'abattement_pensions', 'theme': 'fiscalite', 'title': "Rétablissement de l'abattement de 10 % sur les pensions",
+    'proposal': "Rétablir le plafond antérieur de l'abattement de 10 % sur les pensions de retraite pour le calcul de l'impôt sur le revenu.",
+    'claimed': '3,7 Md€ de hausse d’impôt à annuler', 'claimed_md': -3.7,
+    'estimates': [
+        annonce20('Le JDD, message de Marine Le Pen du 20/11/2026', '« Je rétablirai cet abattement si je suis élue présidente de la République. »',
+                  'https://www.lejdd.fr/politique/abattement-fiscal-des-retraites-que-proposent-les-candidats-a-la-presidentielle-189576'),
+        annonce20('Capital, Laure Lavalette, porte-parole de la campagne (10/12/2026)', 'Plafond antérieur : « nous le rétablirons en arrivant au pouvoir ». ',
+                  'https://www.capital.fr/votre-retraite/c-est-4-000-euros-ou-rien-le-camp-de-marine-le-pen-promet-de-rendre-l-argent-aux-retraites-si-l-abattement-est-plafonne-1532565'),
+        ZE('RTL, déclaration de Marine Le Pen (9/12/2026)', 'https://www.rtl.fr/actu/politique/nous-refusons-ce-racket-fiscal-le-rn-met-la-pression-sur-lecornu-et-annonce-deposer-un-amendement-pour-retablir-totalement-l-abattement-des-retraites-7900705208',
+           '« une hausse d’impôts de 3,7 milliards d’euros »', -3.7, -3.7),
+        ZE(HCFP89_S, HCFP89, 'Plafonnement à 1 000 € : « un rendement d’environ 4 Md€ ».', -4, -4),
+        annonce20(OBS89_S, '« dont 4 Md€ résultant du renforcement du plafonnement »', OBS89)],
+    'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': 'Par la loi de finances ; financement non précisé dans la mesure.',
+    'claude': {'id': 'abattement_pensions', 'central': -4, 'low': -5.4, 'high': -3.7, 'method': 'ascendant',
+        'formula': "Retour au plafond antérieur : perte du rendement du plafonnement à 1 000 €, environ 4 Md€ en 2027 selon le Haut Conseil des finances publiques et le Gouvernement. Mesure pérenne, même montant retenu en 2030. Borne haute : chiffre du camp (−3,7). Borne basse : −(4 + 1,4) = −5,4.",
+        'inputs': [_loi89('Abattement sur les pensions (art. 2 et 7)', "10 %, plafond de 1 000 € par foyer. Plafond antérieur indexé : 4 439 × 1,022 ≈ 4 537 € ; minimum de 464 € par pensionné."),
+                   {'label': 'Plafond de 1 000 €', 'value': 'Environ 4 Md€ en 2027', 'source': HCFP89_S, 'url': HCFP89},
+                   {'label': 'Suppression de tout l’abattement', 'value': '5,0 Md€', 'source': IPP89_S, 'url': IPP89}],
+        'note': "Le Haut Conseil présente les montants en écart au projet initial, qui prévoyait déjà 1,4 Md€ de recettes avec un plafond de 3 000 € (évaluation préalable de l'article 3). Les additionner donnerait 5,4 Md€, plus que le coût de l'abattement entier estimé par l'IPP en 2025 (5,0 Md€), alors que 1 000 € subsistent. On retient donc 4,0 Md€ au centre. L'exception pour certains foyers sur les seuls revenus de 2026 ne vaut plus à terme."}})
+
+# Lois votées : ne pas renommer les documents annexés aux projets.
+_r61('le-pen', 'tva', 'note', [("Rien n'est voté définitivement : situation de départ inchangée jusqu'au vote de la loi (registre).",
+    "La loi de finances promulguée le 30/12/2026 ne retient pas la baisse de TVA sur l'électricité.")])
+M('le-pen', 'tva')['claude']['inputs'].append(_loi89('TVA sur l’électricité', 'Pas de passage à 5,5 % dans la loi promulguée.'))
+M('le-pen', 'is_progressif')['claude']['inputs'].append(_loi89('Surtaxe des grands groupes (art. 55)', "Prolongée d'un exercice pour les entreprises d'au moins 1,5 Md€ de chiffre d'affaires ; taux de 17,9 % et 35,8 %. Pas de prolongation jusqu'en 2030."))
+for cid, mid in [('le-pen', 'enr'), ('zemmour', 'enr'), ('retailleau', 'energie')]:
+    m = M(cid, mid)
+    assert m['obstacle'].startswith('Contrats signés maintenus')
+    m['obstacle'] = "Les contrats non résiliés par la loi de finances pour 2027 restent à honorer." + (" Une loi dédiée pour les ZFE." if cid == 'retailleau' else "")
+    k = m['claude']
+    if cid == 'retailleau':
+        assert k['note'] == 'Contrats existants intangibles'
+        k['note'] = ''
+    else:
+        _r61(cid, mid, 'formula', [('les contrats signés étant maintenus', 'hors contrats déjà résiliés par la loi')])
+        if cid == 'zemmour':
+            _r61(cid, mid, 'note', [('seuls les nouveaux soutiens peuvent être arrêtés', 'seuls les nouveaux soutiens sont comptés')])
+        k['note'] = k['note'].rstrip('.') + '. '
+    k['note'] += "La loi de finances pour 2027 résilie déjà des contrats solaires de 2006 et 2010. Les 0,7 Md€ d'économie correspondants ne sont pas ajoutés : seule la hausse évitée des nouveaux soutiens est comptée."
+    k['inputs'].extend([_loi89('Contrats solaires (art. 165)', 'Résiliation au plus tard le 1er février, le 1er juillet ou le 1er novembre 2027 selon la puissance.'),
+                        {'label': 'Économie déjà prévue', 'value': '0,7 Md€ en 2027', 'source': OBS89_S, 'url': OBS89}])
+quotas89 = _loi89("Quotas carbone affectés à l'Anah (art. 113, ligne 15)", "Plafond : 600 M€ en 2027, sur un rendement prévu de 1 879,2 M€.")
+for cid, mid in [('le-pen', 'maprimerenov'), ('retailleau', 'fin_maprimerenov')]:
+    _remplace89(cid, mid, "Quotas carbone affectés à l'Anah", quotas89)
+M('zemmour', 'anah')['claude']['inputs'].append(quotas89)
+_r61('retailleau', 'fin_maprimerenov', 'note', [('projet de loi de finances pour 2027, article 42', 'loi de finances pour 2027, art. 113, ligne 15')])
+MISS('retailleau', 'et des étudiants des familles aisées 200 à 300 M€',
+     'et des étudiants des familles aisées 200 à 300 M€ selon le camp ; la loi de finances pour 2027, art. 159, écarte déjà à partir du 1er septembre 2027 les plus de 20 ans rattachés à un foyer imposé au-delà de la deuxième tranche')
+for cid in ('le-pen', 'zemmour'):
+    _remplace89(cid, 'ue', 'Prélèvement UE 2027', _loi89('Prélèvement UE 2027 (art. 127)', '30 834 525 640 €, soit 30,83 Md€'))
+_r61('le-pen', 'ue', 'formula', [('30,9 Md€', '30,83 Md€')])
+_r61('lisnard', 'accise_electricite', 'formula', [('Part nette État du PLF 2027', 'Part nette État votée pour 2027')])
+part89 = _loi89("Accise sur l'électricité, part de l'État (état A, ligne 1503)", '5 102 471 654 € nets en 2027.')
+M('lisnard', 'accise_electricite')['claude']['inputs'].append(part89)
+_r61('melenchon', 'ttf', 'note', [('2,63 Md€ prévus en 2026 (projet de loi de finances pour 2026)', '2,63 Md€ prévus en 2026 (projet de loi de finances pour 2026), puis de 3,073 Md€ prévus en 2027')])
+M('melenchon', 'ttf')['claude']['inputs'].append(_loi89('Taxe sur les transactions financières (état A)', '3 073 M€ prévus en 2027.'))
+_r61('melenchon', 'outre-mer', 'note', [("Pas de montant ajouté pour l'eau en Guadeloupe : le camp ne distingue pas la part déjà incluse dans l'enveloppe outre-mer ni la part financée par les administrations publiques.",
+    "Le plan Outre-mer (p. 8 et 14) inclut les canalisations dans ces 2 Md€ annuels. En Guadeloupe, les 2,3 Md€ annoncés passent par l'emprunt d'une société dédiée. L'effet annuel sur le solde public n'est pas isolable : aucun cumul.")])
+M('melenchon', 'outre-mer')['estimates'].append(annonce20('Guadeloupe La 1ère (17/12/2026)', '« Nous créons une société dédiée. C’est elle qui va faire l’emprunt. »',
+    'https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-eau-vie-chere-trafic-d-armes-les-propositions-de-jean-luc-melenchon-pour-la-guadeloupe-1768217.html'))
+for cid in ('glucksmann', 'attal'):
+    MISS(cid, "annulation des 1 588 suppressions nettes de postes d'enseignants du projet de budget 2027 (règle des recrutements publics : 1 588 × 58,7 k€ ≈ 0,1 Md€, sous 1 Md€)",
+         "annulation des suppressions de postes d'enseignants (solde définitif des postes du budget 2027 non relevé)")
+
+vert89 = _loi89('Fonds vert voté pour 2027', "984,6 M€ d'autorisations d'engagement et 981,4 M€ de crédits de paiement.")
+M('le-pen', 'fonds_vert')['claude']['inputs'].append(vert89)
+_remplace89('le-pen', 'fonds_vert', 'Crédits de paiement proposés pour 2027', dict(M('le-pen', 'fonds_vert')['claude']['inputs'][1],
+    label='Adaptation dans le projet pour 2027', value='197,5 M€ de crédits de paiement pour l’action 02 « Adaptation des territoires au changement climatique ».'))
+k = M('philippe', 'fonds_climat')['claude']
+assert (k['central'], k['low'], k['high']) == (-.9, -1.1, -.6)
+SET('philippe', 'fonds_climat', -.7, -.8, -.7, "Coût supplémentaire : 2 Md€ moins les deux fonds réunis. En autorisations d'engagement 2027 : 2 − (0,300 + 0,9846) ≈ 0,7 Md€ de plus, soit −0,7 (borne haute également). En crédits de paiement : 2 − (0,238 + 0,9814) ≈ 0,8 Md€ de plus, soit −0,8.")
+_remplace89('philippe', 'fonds_climat', 'Fonds vert 2026', vert89)
+_remplace89('philippe', 'fonds_climat', 'Fonds Barnier 2026', {'label': 'Fonds Barnier au projet pour 2027',
+    'value': "300 M€ d'autorisations d'engagement et 238 M€ de crédits de paiement ; la loi ne les isole pas.",
+    'source': 'Sénat, rapport sur les crédits de l’écologie du projet de loi de finances pour 2027', 'url': 'https://www.senat.fr/rap/l26-156-311-1/l26-156-311-1_mono.html'})
+ptz89 = "La loi de finances pour 2027 prévoit déjà une dérogation par enfant à naître ou de moins de trois ans et ouvre le prêt dans l'ancien partout si chaque emprunteur a moins de 35 ans, dès le 1er avril 2027 (art. 17 et 20)"
+MISS('philippe', 'prêt à taux zéro à chaque naissance,', 'prêt à taux zéro à chaque naissance (conditions supplémentaires non publiées. ' + ptz89 + '),')
+_r61('philippe', 'ptz', 't', [('montant et conditions non publiés, non calculé ici.', 'montant et conditions supplémentaires non publiés, non calculé ici. ' + ptz89 + '.')], C['philippe']['sim']['logement'][0])
+MISS('philippe', '34 M€, programme 126, PLF 2027', '34 M€, programme 126, loi de finances pour 2027')
+MISS('attal', 'prime carburant exonérée portée à 1 000 €', "prime carburant exonérée portée à 1 000 € (déjà prévu pour 2026 et 2027, 600 € pour l'électrique, art. 2 de la loi de finances pour 2027)")
+_remplace89('attal', 'donations_petits_enfants', 'Exonération distincte', _loi89("Dons d'argent en 2027 seulement (art. 9)",
+    "Exonération distincte portée à 70 000 € sans condition d'âge du donateur (300 000 € par bénéficiaire). Au-delà, dans les limites prévues par la loi, taux de 6 %, réduit à 5 % en cas de versement d'au moins 1,1 % à un organisme d'aide éligible."))
+_r61('attal', 'taxe_billets_avion', 'formula', [('avec le projet de loi de finances', 'avec la loi de finances')])
+_remplace89('attal', 'taxe_billets_avion', 'Autre prévision pour 2027', _loi89('Prévision votée pour 2027 (art. 113, ligne 3)',
+    'Tarif de solidarité de la taxe sur le transport aérien de passagers : 1 478 834 000 €. Exemptions pour certaines liaisons outre-mer et au départ de Strasbourg (art. 77).'))
+_r61('zemmour', 'aide_developpement', 'value', [('3 170,8 (PLF 2027) ; ', '')],
+     next(i for i in M('zemmour', 'aide_developpement')['claude']['inputs'] if i['label'] == 'Crédits de la mission (CP)'))
+M('zemmour', 'aide_developpement')['claude']['inputs'].append(_loi89('Crédits votés pour 2027', 'Mission Aide publique au développement : 2 979,3 M€ de crédits de paiement.'))
+
+# Carnet de campagne officiel. La ventilation signée Sarah Knafo reste distincte (S467).
+Z89 = 'https://www.ericzemmour.fr/_ez/documents/carnet-militant-noel-2026.pdf'
+Z89_S = 'Site de campagne d’Éric Zemmour, Reconquête, « Carnet militant · Noël 2026 » (décembre 2026)'
+impots89 = "« Impôt sur les sociétés ramené de 25 % à 22 %, impôt sur le revenu baissé de 4 points par tranche (11% devient 7%, 30% devient 26%...), financés par la suppression des niches fiscales. » (p. 3)"
+taux89 = {'label': "Taux normal d'impôt sur les sociétés (p. 3)", 'value': '22 % au lieu de 25 %', 'source': Z89_S, 'url': Z89}
+is89, isbas89 = .20 * 22 / 25, .175 * 22 / 25
+cout89 = 4 * 6.4 + (3 * 1.3 + 56.2 * 3 / 25) / 2
+assert round(cout89, 1) == 30.9 and M('philippe', 'production')['verdict'] == 'faisable'
+assert not any(m['id'] == 'ir_is' for m in C['zemmour']['measures'])
+ADD('zemmour', {'id': 'ir_is', 'theme': 'fiscalite', 'title': "Baisse des impôts sur le revenu et sur les sociétés contre des niches fiscales",
+    'proposal': "Baisser de quatre points chaque taux positif de l'impôt sur le revenu et ramener de 25 à 22 % le taux normal de l'impôt sur les sociétés, en supprimant des niches fiscales.",
+    'claimed': 'Financé par la suppression de niches fiscales', 'claimed_md': 0,
+    'estimates': [annonce20(Z89_S, impots89, Z89), {'source': IPP89_S, 'year': 2025, 'url': IPP89,
+        'value': "Un point supplémentaire sur les quatre taux positifs de l'impôt sur le revenu : 6,4 Md€.", 'low_md': None, 'high_md': None}],
+    'consensus': 'isolé', 'verdict': 'faisable', 'obstacle': 'Par la loi de finances ; liste des niches fiscales supprimées non publiée.',
+    'claude': {'id': 'ir_is', 'central': 0, 'low': -round(cout89, 1), 'high': 0, 'method': 'ascendant',
+        'formula': "Impôt sur le revenu : 4 × 6,4 ≈ 25,6 Md€ (effet par point de l'IPP appliqué en sens inverse). Impôt sur les sociétés : même base que pour Lisnard, médiane de 3 × 1,3 et de 56,2 × 3/25 ≈ 5,3 Md€. Total des baisses : 30,9 Md€. Avec la contrepartie annoncée : −30,9 + 30,9 = 0 (borne haute également) ; sans elle : −30,9.",
+        'inputs': [{'label': "Un point sur tous les taux positifs de l'impôt sur le revenu", 'value': '6,4 Md€', 'source': IPP89_S, 'url': IPP89},
+                   _in('lisnard', 'is20', "Coût par point d'IS"), _in('lisnard', 'is20', "Rendement de l'IS"),
+                   {'label': 'Repère distinct pour 2032', 'value': '28 Md€ de niches fiscales, sans liste.', 'source': 'Plan de Sarah Knafo, décembre 2026', 'url': 'https://www.budget2027.fr/'}],
+        'note': "Comme pour l'échange proposé par Philippe, le solde n'est neutre que si les contreparties sont identifiées, ici environ 31 Md€ de niches. Aucune liste publiée. Les 28 Md€ du plan signé Sarah Knafo pour 2032 ne sont pas attribués au candidat."}})
+sz89 = C['zemmour']['sim']
+assert 'ir_bareme' not in sz89
+sz89['ir_bareme'] = {'tranches': [[seuil, round(taux - .04, 2)] for seuil, taux in ir89['tranches']], 'url': Z89,
+    'court': 'barème du candidat, quatre points de moins', 'note': "Impôt sur le revenu : quatre points de moins par tranche (7, 26, 37 et 41 %), mêmes seuils, décote et quotient familial. Niches supprimées en contrepartie non publiées : perte éventuelle non calculée"}
+
+k = M('zemmour', 'production')['claude']
+assert (k['central'], k['low'], k['high']) == (-11, -11.7, -10.7)
+SET('zemmour', 'production', -round(13.74 * (1 - is89), 1), -round(14.22 * (1 - isbas89), 1), -round(13.36 * (1 - is89), 1))
+_r61('zemmour', 'production', 'formula', [('(20 %, règle commune) = −11,0', '(17,6 %, règle commune au taux du programme) = −11,3'),
+    ('Borne basse −11,7', 'Borne basse −12,0'), ('au taux de la Cour des comptes (17,5 %)', 'au taux ajusté de la Cour des comptes (15,4 %)'),
+    ('borne haute −10,7', 'borne haute −11,0'), ('impôt récupéré à 20 %', 'impôt récupéré à 17,6 %')])
+_r61('zemmour', 'production', 'note', [('impôt sur les sociétés récupéré à 20 %), elle vaudrait −21,1 ((30,4 − 4) × 0,8)', 'impôt sur les sociétés récupéré à 17,6 %), elle vaudrait −21,8 ((30,4 − 4) × 0,824)')])
+k['note'] += " Taux ajustés comme pour Lisnard : 20 % × 22/25 = 17,6 % ; 17,5 % × 22/25 = 15,4 % en borne."
+k['inputs'].append(taux89)
+m = M('zemmour', 'accise')
+k = m['claude']
+assert (k['central'], k['low'], k['high']) == (-8.6, -11.2, -7.6) and round(cal, 2) == 8.22
+SET('zemmour', 'accise', -round(cal * (1 + .63 * .2 - .37 * is89), 1), -round(12 * (1 - .37 * isbas89), 1), -round(cal * (1 - .37 * is89), 1))
+_r61('zemmour', 'accise', 'formula', [('37 %, SDES ; 20 %, règle commune) : 0,61 → ≈ −8,6', '37 %, SDES ; 20 % × 22/25 = 17,6 %) : 0,54 → ≈ −8,7'),
+    ('sociétés (−7,6)', 'sociétés (−7,7)'), ('17,5 % sur 37 % (−11,2)', '15,4 % sur 37 % (−11,3)')])
+k['inputs'].append(taux89)
+_remplace89('zemmour', 'accise', 'Accise sur les énergies nette, part État', _loi89('Accise sur les carburants (état A, ligne 1501)', "Part nette de l’État : 15,83 Md€ en 2027."))
+assert 'Lecture, non retenue comme preuve' in k['note'] and 'Les taux restent au-dessus' in k['note']
+k['note'] = ("Le carnet de décembre confirme les deux composantes des 40 centimes annoncés : un tiers de l'accise et la fin des certificats d'économies d'énergie (fiche distincte). "
+             "Le simulateur du candidat compte 40 c€ par litre d'essence et 39 c€ par litre de gazole. Aucun chiffrage indépendant ; base 2025 non projetée en 2030. "
+             + k['note'][k['note'].index('Les taux restent au-dessus'):])
+assert 'Lecture :' in sz89['accise_carburant']['note']
+sz89['accise_carburant']['note'] = ("Taxe sur les carburants baissée d'un tiers : −23,0 c€ par litre d'essence et −20,3 c€ par litre de gazole, hors TVA. "
+    "Le carnet de décembre 2026 confirme que les 40 c€ annoncés comprennent aussi la fin des certificats, calculée à part")
+for mid in ('accise', 'cee'):
+    M('zemmour', mid)['estimates'].append(annonce20(Z89_S, "« Baisse d'un tiers de l'accise et fin des certificats d'économie d'énergie. » (p. 3)", Z89))
+
+# Part État nette + transferts = recette de toutes les administrations, nette de remboursements.
+# Les deux années antérieures sont sous la prévision 2027 : borne basse au taux de retour d'IS réduit.
+m = M('zemmour', 'taxes_electricite')
+k = m['claude']
+assert (k['central'], k['low'], k['high']) == (0, 0, 0) and m['verdict'] == 'faisable'
+m['estimates'].append(annonce20(Z89_S, "« Suppression de l'accise sur l'électricité : le kilowattheure passe d'environ 20 à 15 centimes. Pour les ménages comme pour les artisans et les entreprises. » (p. 3)", Z89))
+m.update(title="Suppression de l'accise sur l'électricité", proposal="Supprimer l'accise sur l'électricité pour les ménages, les artisans et les entreprises.",
+         verdict='tres_difficile', obstacle="La suppression complète passe sous les minima de la directive 2003/96/CE. Pour y déroger, il faut une proposition de la Commission et l'unanimité du Conseil de l'UE ; financement non précisé dans la mesure.")
+f89 = 1 - .37 * is89 + .63 * .20
+SET('zemmour', 'taxes_electricite', -round(10.1 * f89, 1), -round(10.1 * (1 - .37 * isbas89 + .63 * .20), 1), -round(8.1 * f89, 1),
+    "Même calcul que pour Lisnard, sur toute l'accise nette : part de l'État 5,1 + transferts 2,5 + 2,5 = 10,1 Md€. Retour d'impôt sur les sociétés sur la part des entreprises (37 % × 17,6 %), TVA perdue sur le reste (63 % × 20 %) : −10,1 × 1,06088 ≈ −10,7 Md€. Borne basse : retour de 15,4 % en 2027, −10,8. Révisé 2026 : −8,9 × 1,06088 ≈ −9,4 ; exécution 2025 : −8,1 × 1,06088 ≈ −8,6 (borne haute).",
+    note="Suppression entière en 2030, si elle passe. Les 4,8 c€/kWh du simulateur du candidat dépassent les 3,7 c€ d'accise TVA comprise. Les certificats d'économies d'énergie sont comptés à part. Pas de gain calculé au simulateur : le profil ne distingue pas l'électricité du gaz.")
+k['inputs'].extend([part89, taux89, _in('zemmour', 'accise', "Taxes sur l'énergie : qui les paie (2023)"),
+    {'label': 'Accise entière nette des remboursements', 'value': '2025 : 8,2 − 0,1 = 8,1 Md€ ; 2026 : 9,1 − 0,2 = 8,9 Md€ ; 2027 : 10,3 − 0,2 = 10,1 Md€.',
+     'source': accise20['source'], 'url': accise20['url']},
+    {'label': 'Dérogation supplémentaire (art. 19)', 'value': "Décision du Conseil à l'unanimité, sur proposition de la Commission.",
+     'source': 'Directive 2003/96/CE du Conseil du 27/10/2003, EUR-Lex', 'url': 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32003L0096'}])
+assert sz89['tous'].count("Baisse des taxes sur l'électricité : gain non calculé ici, le profil ne distingue pas l'électricité du gaz.") == 1
+sz89['tous'][sz89['tous'].index("Baisse des taxes sur l'électricité : gain non calculé ici, le profil ne distingue pas l'électricité du gaz.")] = "Suppression de l'accise sur l'électricité : gain non calculé ici, le profil ne distingue pas l'électricité du gaz."
+
+m = M('zemmour', 'aides')
+assert m['claimed_md'] == 20
+m.update(claimed='19 Md€ (carnet de décembre 2026) ; 20 Md€ en novembre', claimed_md=19)
+m['estimates'].append(ZE(Z89_S, Z89, "Aides non contributives réservées aux Français : 19 Md€ d'économies (p. 4 et 8).", 19, 19))
+M('zemmour', 'prisons')['estimates'].append(annonce20(Z89_S, '100 000 places en 24 mois, 100 000 € par place en construction modulaire selon le camp (p. 4).', Z89))
+M('zemmour', 'prisons')['claude']['note'] += " Le carnet chiffre la construction à 100 000 € par place. La borne reste calculée au coût commun de 370 000 € par place."
+M('zemmour', 'remigration')['estimates'].append(annonce20(Z89_S, "25 000 entrées par an et deux millions d'étrangers en moins (p. 4) ; pas d'effet annuel isolable pour la limitation des entrées.", Z89))
+M('zemmour', 'fonctionnaires')['estimates'].append(annonce20(Z89_S, '800 000 postes en moins par non-remplacement ; 2,2 millions de postes épargnés sur 5,9 millions, magistrats compris (p. 3 et 7).', Z89))
+_r61('zemmour', 'fonctionnaires', 'proposal', [('hors enseignants, soignants, policiers et militaires', 'hors magistrats, enseignants, soignants, policiers et militaires')], M('zemmour', 'fonctionnaires'))
+_r61('zemmour', 'fonctionnaires', 'fonctionnaires', [('hors enseignants, soignants, policiers et militaires', 'hors magistrats, enseignants, soignants, policiers et militaires')], sz89)
+_remplace89('zemmour', 'fonctionnaires', 'Secteurs épargnés', {'label': 'Secteurs épargnés', 'value': 'Magistrats, enseignants, soignants, policiers et militaires : 2,2 millions sur 5,9 millions selon le camp.', 'source': Z89_S, 'url': Z89})
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
