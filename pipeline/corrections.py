@@ -6844,6 +6844,370 @@ a = ("plan de 140 Md€ repris par le candidat le 17/09/2026. Ventilation de dé
 assert _nb(t['claimed']).count(a) == 1
 t['claimed'] = _nb(t['claimed']).replace(a, "détail pour 2032 : 312 Md€ d'économies en vingt lignes et 32 Md€ de dépenses nouvelles (budget2027.fr, plan écrit par Sarah Knafo, repris dans le carnet de campagne de décembre 2026).")
 
+# --- review 91 : comptes 2025, calendriers 2030 et chiffrages à champ comparable (2/01/2027 ; S458)
+assert D['asof'] == '2 janvier 2027'
+D['asof'] = '2 janvier 2027'
+
+def _val91(cid, mid, ancien, central, low, high):
+    k = M(cid, mid)['claude']
+    assert (k['central'], k['low'], k['high']) == ancien and low <= central <= high, (cid, mid)
+    k.update(central=central, low=low, high=high)
+    return k
+
+def _texte91(obj, champ, repere, texte):
+    assert _nb(obj[champ]).count(repere) == 1, (champ, repere)
+    obj[champ] = texte
+
+def _src91(label, value, source, url):
+    return dict(label=label, value=value, source=source, url=url)
+
+# Coût employeur 2025 : même champ S13 au numérateur et au dénominateur.
+poste91 = round(370012 / 6201.1, 1)
+demi91 = poste91 / 2
+assert (poste91, demi91) == (59.7, 29.85)
+sal91 = _src91('Rémunération des salariés des administrations publiques (2025)', '370,012 Md€ (S13, D1), cotisations employeurs comprises',
+               'Insee, comptes nationaux, tableau 7.301', 'https://www.insee.fr/fr/statistiques/fichier/8988833/T_7301_fr.xlsx')
+etp91 = _src91('Emploi des administrations publiques en équivalent temps plein (2025)', '6 201,1 milliers (S13) : 370,012 Md€ / 6 201 100 ≈ 59,7 k€ par emploi',
+               'Insee, comptes nationaux, tableau 1.109', 'https://www.insee.fr/fr/statistiques/fichier/8988797/T_1109_fr.xlsx')
+for cid, mid, postes, departs, agences, carence, ancien in (
+    ('attal', 'fonctionnaires', 100000, 81200, 0, 0, (2.1, 2.1, 2.9)),
+    ('philippe', 'fonction', 250000, 105400, 0, 0, (5.1, 3.1, 7.3)),
+    ('lisnard', 'fonction', 450000, 105400, .26, 0, (9.5, 3.1, 14.3)),
+    ('retailleau', 'etat', 400000, 168000, .26, .29, (8.8, 5.2, 13.1)),
+    ('zemmour', 'fonctionnaires', 800000, 105400, 0, 0, (16.4, 3.1, 23.5)),
+):
+    c = round(_md(postes, .7, demi91) + agences + carence, 1)
+    l = min(c, round(_md(departs, 1, demi91) + carence, 1))
+    h = round(_md(postes, 1, demi91) + (1.06 if agences else 0) + carence, 1)
+    k = _val91(cid, mid, ancien, c, l, h)
+    ajout = (' + 0,26 pour les agences (missions reprises)' if agences else '') + (' + 0,29 pour trois jours de carence' if carence else '')
+    secteurs = {81200: '48,3 % des agents dans les secteurs visés', 105400: '62,7 % hors secteurs épargnés, estimation (3,7 millions sur 5,9)', 168000: 'trois versants'}[departs]
+    _texte91(k, 'formula', '58,7 k€ par poste',
+        f"Insee 2025 : 59,7 k€ par emploi, moitié rendue aux agents. {postes // 1000} 000 postes × 70 % × 29,85 k€{ajout} ≈ +{_fr(c)} Md€. "
+        + f"Bornes : un départ à la retraite sur trois non remplacé sur 3,5 ans (144 000 départs par an, {secteurs}, soit {departs // 1000} {departs % 1000:03d} postes, sans dépasser le plan à 70 %) ou plan entier en 2030"
+        + (', agences de 0 à 1,06' if agences else '') + (', carence dans les deux cas' if carence else '') + f" : +{_fr(l)} à +{_fr(h)} Md€.")
+    if cid == 'lisnard':
+        k['formula'] += " ARS, DREAL et DDTM déjà comprises dans les agences : missions reprises, pas d'économie en plus."
+    elif cid == 'retailleau':
+        k['formula'] += " Office français de la biodiversité supprimé à effectifs transférés : missions reprises, pas d'économie en plus."
+    elif cid == 'philippe':
+        k['formula'] += " Les fusions annoncées ne visent pas la plupart des agences : rien de compté à ce titre."
+for cid, mid in (('attal', 'fonctionnaires'), ('philippe', 'fonction'), ('lisnard', 'fonction'), ('retailleau', 'etat'),
+                 ('zemmour', 'fonctionnaires'), ('le-pen', 'etat'), ('melenchon', 'hopitaux')):
+    _remplace89(cid, mid, 'Rémunération des salariés des administrations publiques (2024)', sal91)
+    _remplace89(cid, mid, 'Emploi des administrations publiques en équivalent temps plein (2024)', etp91)
+_r61('lisnard', 'fonction', 'note', [('29,35 k€ par poste net', '29,85 k€ par poste net')])
+_r61('le-pen', 'etat', 'note', [('≈ +4,1 Md€ en 2030 (200 000 × 70 % × 29,35 k€), jusqu\'à +5,9', '≈ +4,2 Md€ en 2030 (201 000 × 70 % × 29,85 k€), jusqu\'à +6,0')])
+_r61('zemmour', 'prisons', 'note', [('40 000 × 58,7 k€ ≈ 2,3 Md€', '40 000 × 59,7 k€ ≈ 2,4 Md€')])
+for cid, ancien, nouveau in (('attal', '3 000 × 58,7 k€ × 70 % ≈ 0,12', '3 000 × 59,7 k€ × 70 % ≈ 0,13'),
+                              ('melenchon', '10 000 × 58,7 k€ × 70 % ≈ 0,41', '10 000 × 59,7 k€ × 70 % ≈ 0,42'),
+                              ('zemmour', '1 000 × 58,7 k€', '1 000 × 59,7 k€')):
+    MISS(cid, ancien, nouveau)
+soins91 = _md(100000 + 300000 * .792 + 2500, 1, poste91)
+k = _val91('melenchon', 'hopitaux', (-14, -20, -3), -round(soins91 * .7, 1), -round(soins91, 1), -3)
+_texte91(k, 'formula', 'Règle commune des recrutements publics',
+    "Hôpital, médico-social et psychologues : (100 000 + 300 000 × 79,2 % de financement public + 2 500) × 59,7 k€ par poste (Insee 2025) × 70 % ≈ −14,2 Md€. Bornes : plan entier (−20,3) et première étape annoncée (−3).")
+
+# CSG : réalisé tous affectataires ; même distribution et même assiette salariale pour les deux franchises.
+ccss91 = 'https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf'
+csg91 = _src91("CSG sur les revenus d'activité 2025", '110,670 Md€ pour 9,2 points, soit 12,03 Md€ par point',
+               'Commission des comptes de la Sécurité sociale, octobre 2026, fiche 1.3, tableaux 1 et 2', ccss91)
+champ91 = _src91('Salariés, agents publics compris', 'Privé 73,673 + public 19,998 + autres rémunérations 4,243 = 97,914 Md€ ; hors indépendants (12,756). Sans les autres rémunérations : 93,671.', csg91['source'], ccss91)
+distrib91 = _src91('Salaires nets 2025 du privé', '18,504 millions d’emplois en équivalent temps plein, moyenne 2 797 € ; tranches de 100 €, première représentée par 1 250 €.',
+                   'Insee Première n° 2132, figures 1 et 3', 'https://www.insee.fr/fr/statistiques/fichier/9087193/ip2132.xlsx')
+point91 = 110.670 / 9.2
+for cid, mid in (('lisnard', 'csg_actifs'), ('lisnard', 'csg_deductible'), ('attal', 'csg')):
+    _remplace89(cid, mid, csg91['label'], csg91)
+for cid, mid in (('attal', 'csg'), ('glucksmann', 'heritages')):
+    _remplace89(cid, mid, 'Distribution des salaires du privé (2025)', distrib91)
+_remplace89('attal', 'csg', 'Part des salaires', champ91)
+_remplace89('zemmour', 'csg', 'Coût brut', csg91)
+_remplace89('lisnard', 'csg_actifs', 'Taux cible', _src91('Taux cible', 'De 9,2 % à 6,2 %', 'Nouvelle Énergie, Lyon, 13/12/2026', 'https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/'))
+k = _val91('lisnard', 'csg_actifs', (-32, -36, -29.8), -round(3 * point91 * .89, 1), -round(3 * point91, 1), -round(3 * point91 * .829, 1))
+_texte91(k, 'formula', '3 points × 12,0', '3 points × 110,670 / 9,2 = 36,09 Md€. Avec la déductibilité comptée à part, les 3 points redeviennent imposables : −36,09 × (1 − 11 %) ≈ −32,1 Md€. Bornes sans impôt récupéré et à 17,1 % : −36,1 et −29,9.')
+crds91 = 8.302 - .5 * point91
+base91 = crds91 / .005
+nd91 = .024 * (28.259 - .038 * base91) / (.083 - .038)
+k = _val91('lisnard', 'csg_deductible', (-4.7, -7.6, -3.8), -round(.11 * (2.9 * point91 + nd91 + crds91), 1),
+           -round(.171 * 2.9 * point91 + .209 * (nd91 + crds91), 1), -round(.11 * (2.4 * point91 + nd91), 1))
+_texte91(k, 'formula', 'Base 2025 : CSG', 'Activité : (2,4 points de CSG + 0,5 de CRDS) × 12,03 = 34,89 Md€. Remplacement : CRDS 8,302 − 0,5 × 12,03 ≈ 2,29, assiette ≈ 457,5 ; CSG 28,259, soit 6,18 % en moyenne. En supposant deux taux (3,8 et 8,3 %), 2,4 points non déductibles sur la part au taux fort ≈ 5,80. Perte d’impôt : (34,89 + 2,29 + 5,80) × 11 % ≈ −4,7 Md€. Bornes : 17,1 % et 20,9 % respectivement (−7,7) ou CSG seule à 11 % (−3,8).')
+_texte91(k, 'note', 'CSG 28,1', 'La ventilation par taux manque. La CRDS reste celle de la prévision 2025, la CSG est celle des comptes réalisés.')
+_remplace89('lisnard', 'csg_deductible', 'Revenus de remplacement (2025)', _src91('CRDS, activité et remplacement', '8,302 Md€ prévus en 2025', 'PLFSS 2025, annexe 3, p. 67', 'https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2025/PLFSS2025-Annexe03.pdf'))
+k['inputs'].append(_src91('CSG de remplacement', '28,259 Md€ en 2025', csg91['source'], ccss91))
+k = _val91('zemmour', 'csg', (-101.4, -110.4, -76.4), -round(110.670 - 6.8 * point91 * .11, 1), -110.7, -76.4)
+_texte91(k, 'formula', '110,4 × 6,8/9,2', 'CSG de tous les actifs : 110,670 Md€ en 2025. Les 6,8 points déductibles redeviennent imposables : −110,670 × (1 − 11 % × 6,8/9,2) ≈ −101,7 Md€. Bornes : sans impôt récupéré (−110,7) et sur 87,5 Md€ hors Cades et Unédic, avec 17,1 % récupérés sur la part déductible (−76,4).')
+
+# 79 classes de la figure 3. La dernière, ouverte, ne joue pas sur les gains ; pour le total non plafonné, prendre la moyenne publiée.
+net91 = 2797
+masse91 = 18.504 * net91 / .78 * .9825 * .092 * 12 / 1000
+# Au-delà des 28 premières tranches, gain plafonné chez Attal, nul chez Glucksmann.
+effectifs91 = (787, 165, 738, 932, 1055, 1168, 1141, 1068, 986, 896, 808, 726, 653, 590, 534, 483, 436, 397, 367, 335, 301, 274, 250, 230, 212, 194, 178, 165)
+plaf91 = 3000 * .9825 * .092
+at91 = (sum(n * min((1250 + 100 * i) / .78, 3000) * .9825 * .092 for i, n in enumerate(effectifs91)) + (18504 - sum(effectifs91)) * plaf91) * 12 / 1e6
+assert round(masse91, 3) == 71.972 and round(at91, 3) == 52.793
+part91 = at91 / masse91
+k = _val91('attal', 'csg', (-68.1, -74.1, -61.6), -round(97.914 * part91 * (1 - .11 * 6.8 / 9.2), 1),
+           -round(97.914 * part91, 1), -round(93.671 * part91 * (1 - .171 * 6.8 / 9.2), 1))
+_texte91(k, 'formula', '75,4 % ; même part', 'Par tranche de salaire net (Insee), 9,2 % de 98,25 % des 3 000 premiers euros bruts (net / 0,78) : 52,793 Md€ sur 71,972 à plein taux (moyenne publiée, 2 797 € nets), soit 73,35 %. Même répartition supposée dans le public. Coût net : 97,914 × 73,35 % × (1 − 11 % × 6,8/9,2) ≈ −66,0 Md€. Bornes sans retour fiscal (−71,8) et sur 93,671 Md€ avec 17,1 % récupérés (−60,0).')
+_texte91(k, 'note', 'Agents publics compris', 'La franchise vaut sur chaque salaire, agents publics compris. Elle représente au plus 271,17 € par mois, arrondis à 270 € dans la communication du candidat. Les temps partiels sont approchés en équivalent temps plein, comme pour Glucksmann.')
+sn = C['attal']['sim']['salaire_net']
+assert sn['gain_mensuel'] == 270 and sn['ref'] == 2330
+_texte91(sn, 'note', 'plafonnée à 270', 'Suppression de la CSG sur les 3 000 premiers euros bruts de chaque salaire (brut ≈ net / 0,78), agents publics compris : 9,2 % de 98,25 %, soit jusqu’à 271 € par mois. Le « droit au brut » ne s’y ajoute pas.')
+sn.update(gain_mensuel=plaf91, ref=3000 * .78, imposable=6.8 / 9.2)
+
+# Barème publié par le calculateur de la campagne, lu le 2/01. Les 2,4 points non déductibles ne changent pas.
+calcul91 = _src91('Calculateur de la campagne', 'Sur 98,25 % du brut : part déductible de 2,6 %, 8,1 %, 9,1 %, 9,1 %, 9,3 % et 9,3 % par tranche jusqu’à 1,4, 1,6, 2, 2,2, 2,6 et 3 SMIC du modèle (22 404,20 € bruts annuels). SMIC relevé de 9,3 %.',
+                  'Mon salaire avec Glucksmann, calcul du salaire et de la CSG (2/01/2027)', 'https://monsalaire.glucks2027.fr/assets/index-DFeXAALU.js')
+smic91 = 22404.2 / 12
+bareme91 = dict(max_net=4000, plafond=48060 / 12, assiette=.9825, taux=.092, crds=.005, deductible=.068,
+                cotis=.004 + .069 + .0315 + .0086, ecart=.069 + .0315 + .0086 - .0864 - .0108, cet=.0014,
+                smic_brut=smic91 * 1.093, tranches=[(smic91 * .9825 * s, t) for s, t in
+                ((1.4, .026), (1.6, .081), (2, .091), (2.2, .091), (2.6, .093), (3, .093))])
+def _gain91(net):
+    b = bareme91
+    taux = 1 - b['cotis'] - b['assiette'] * (b['taux'] + b['crds'])
+    brut = net / taux if net <= b['plafond'] * taux else (net + b['plafond'] * b['ecart']) / (taux + b['ecart'] - b['cet'])
+    base = max(brut, b['smic_brut']) * b['assiette']
+    assert net <= b['max_net'] and base <= b['tranches'][-1][0]
+    gain = debut = 0
+    for seuil, t in b['tranches']:
+        gain += (min(base, seuil) - debut) * (b['deductible'] - t)
+        if base <= seuil: break
+        debut = seuil
+    return gain
+
+gl91 = sum(n * _gain91(1250 + 100 * i) for i, n in enumerate(effectifs91)) * 12 / 1e6
+glh91 = gl91 - effectifs91[0] * _gain91(1250) * 12 / 1e6
+assert round(gl91, 3) == 17.641 and round(glh91, 3) == 16.846
+sn = C['glucksmann']['sim']['salaire_net']
+assert sn['bareme']['cotis'] == .2084
+sn['bareme'] = bareme91
+_texte91(sn, 'note', 'gain plafonné à environ 119', 'CSG progressive sur 98,25 % du brut, jusqu’à 4 000 € nets avant impôt inclus, sans baisse au-delà. Calcul de la campagne pour un salarié non cadre, appliqué aussi aux agents publics.')
+m = M('glucksmann', 'heritages')
+_texte91(m, 'proposal', 'barème publié le 4/11/2026', 'Taxer davantage les parts d’héritage de plus de 2 M€ par héritier pour baisser la CSG sur les salaires jusqu’à 4 000 € nets par mois.')
+assert m['consensus'] == 'divergent'
+m['consensus'] = 'isolé'
+assert [e.get('low_md') for e in m['estimates'][:3]] == [9, None, 13.8]
+del m['estimates'][:3]
+k = _val91('glucksmann', 'heritages', (-9.1, -22.9, .4), -round(97.914 * gl91 / masse91 * .89, 1),
+           -round(97.914 * gl91 / masse91, 1), -round(93.671 * glh91 / masse91 * .829, 1))
+_texte91(k, 'formula', '7 ; 9 ; 13,8 ; 19', 'Héritages : recette non chiffrable, non comptée. Baisse de CSG jusqu’à 4 000 € nets : 17,641 Md€ sur 71,972 à plein taux dans le privé (16,069 millions d’emplois sous le seuil). Même répartition supposée dans le public. Coût net : 97,914 × 17,641 / 71,972 × (1 − 11 %) ≈ −21,4 Md€. Bornes : sans impôt récupéré (−24,0) et hors salaires sous 1 300 €, sur 93,671 Md€ avec 17,1 % récupérés (−18,2).')
+_texte91(k, 'note', 'La baisse plafonne', 'Les taux des droits de succession ne sont pas publiés. Les études disponibles portent sur d’autres réformes : les 15 Md€ annoncés restent un chiffre du candidat. Pour la CSG, le calculateur reconstitue le brut à partir du net avant réforme et applique la baisse au brut relevé au moins au nouveau SMIC. Toute la baisse est déductible. Les temps partiels sont approchés en équivalent temps plein.')
+assert [_nb(i['label']) for i in k['inputs'][1:4]] == ["Réforme d'assiette des successions", 'Mesure comparable 2022', 'Niches sur les très gros héritages']
+k['inputs'][1:4] = [champ91, csg91, _src91('Parts concernées', 'Plus de 2 M€ par héritier', 'Cahier de Noël du candidat, p. 3 et 5', 'https://cahierdenoel.glucks2027.fr/telecharger/')]
+_remplace89('glucksmann', 'heritages', 'Barème de la « CSG progressive » (au 1/09/2027)', calcul91)
+_remplace89('glucksmann', 'heritages', 'Financement (même page)', _src91('Seuil de salaire', 'Jusqu’à 4 000 € nets avant impôt', 'Campagne de R. Glucksmann, méthode du calculateur', 'https://monsalaire.glucks2027.fr/methodologie'))
+
+# SMIC : le tableau de l'étude relie le coût à 14,4 %, pas à la seule variation du brut de l'exemple.
+for cid, hausse, deja, ancien, formule in (
+    ('glucksmann', bareme91['smic_brut'] / 1897.35 - 1, 0, (-10.8, -11.9, -9.7),
+     'SMIC brut du calculateur : 22 404,20 / 12 × 1,093 = 2 040,65 €, soit +7,55 % sur 1 897,35 €. 19,2 × 7,55 / 14,4 ≈ −10,1 Md€ ; bornes −11,0 et −8,9.'),
+    ('melenchon', 1700 / 1501.94 - 1, 3.7 * .10, (-16.2, -18.2, -14.3),
+     'SMIC net de 1 501,94 à 1 700 € (+13,19 %). Le point d’indice relevé de 10 % couvre déjà une partie des salaires publics : (19,2 × 13,19 − 3,7 × 10) / 14,4 ≈ −15,0 Md€ ; bornes −16,7 et −13,0.'),
+):
+    k = _val91(cid, 'smic', ancien, *(-round((cout * hausse - deja) / .144, 1) for cout in (19.2, 21, 17)))
+    _texte91(k, 'formula', 'Montaigne ≈ 19 Md€', formule)
+    _remplace89(cid, 'smic', 'SMIC à 1 600 € net (base 2024)', _src91('SMIC à 1 600 € net (base 2024)', 'Pour +14,4 % : 19,2 Md€ dont 3,7 de masse salariale publique ; fourchette de 17 à 21.', 'Institut Montaigne, législatives 2024', 'https://www.institutmontaigne.org/legislatives-2024/nouveau-front-populaire/augmenter-le-smic-a-1600-e-net'))
+M('glucksmann', 'smic')['claude']['inputs'].append(calcul91)
+k = _val91('melenchon', 'aah', (-9.3, -9.3, -6.5), -11.7, -11.7, -8.2)
+_texte91(k, 'formula', '14 681 M€', 'Allocation différentielle : 1,48 million d’allocataires × (1 700 − 1 041,59 €) × 12 mois ≈ −11,7 Md€. Borne haute au SMIC actuel de 1 501,94 € : −8,2 Md€.')
+_texte91(k, 'note', 'Hausse proportionnelle', 'À effectif constant, la hausse du maximum s’ajoute aussi aux allocations partielles. Les nouveaux bénéficiaires, les réductions en établissement et les pensions d’invalidité ne sont pas chiffrés séparément.')
+_remplace89('melenchon', 'aah', "Dépense d'AAH et montant maximal", _src91('Montant maximal', '1 041,59 € ; allocation différentielle', 'Service public, AAH', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12242?quest1=0'))
+k['inputs'].append(_src91('Allocataires fin 2025', '1,48 million', 'Sénat, PLF 2027, mission Solidarité', 'https://www.senat.fr/rap/l26-156-330/l26-156-3305.html'))
+
+# Exécution fiscale 2025, lignes 1706 et 1406. Les chiffrages des réformes partielles ne partent pas de ces produits.
+fisc91 = 'https://www.budget.gouv.fr/documentation/file-download/33360'
+for cid in ('lisnard', 'zemmour'):
+    k = _val91(cid, 'succession', (-8.5, -16, -8.5), -8.5, -16.1, -8.5)
+    _texte91(k, 'formula', '16,0 × 53 %', 'Droits de succession exécutés en 2025 : 16,129 Md€. Part en ligne directe (Cour des comptes, annexe 7) : 7,1 / 13,4. Coût ≈ −8,5 Md€ ; borne basse si suppression totale : −16,1.')
+    _remplace89(cid, 'succession', 'Droits de succession exécutés en 2024 (ligne 1706)', _src91('Droits de succession en 2025', '16 129 M€', 'Direction du Budget, exécution 2025, ligne 1706', fisc91))
+k = _val91('zemmour', 'ifi', (-2.7, -3.1, -2.7), -2.8, -3.1, -2.8)
+_texte91(k, 'formula', 'IFI 2 739', 'IFI exécuté en 2025 : 2 771 M€, soit −2,8 Md€ si suppression. Borne basse : 3 081 M€ prévus en 2027, soit −3,1 Md€.')
+_r61('zemmour', 'ifi', 'note', [('Base 2024', 'Base 2025')])
+_remplace89('zemmour', 'ifi', 'Impôt sur la fortune immobilière (ligne 1406)', _src91('IFI en 2025', '2 771 M€', 'Direction du Budget, exécution 2025, ligne 1406', fisc91))
+k['inputs'].append(_src91('Prévision 2027', '3 081 M€', 'PLF 2027, voies et moyens I, ligne 1406', 'https://www.budget.gouv.fr/documentation/file-download/34339'))
+cour91 = 'https://www.ccomptes.fr/sites/default/files/2023-10/20231017-S2023-0839-Prise-en-compte-famille-dans-fiscalite_0.pdf'
+k = _val91('lisnard', 'quotient', (-2.2, -6.6, -1), -4.9, -6.6, -2.2)
+_texte91(k, 'formula', 'Aucun chiffrage publié du déplafonnement', 'Déplafonnement intégral : −4,9 Md€ (Cour des comptes, revenus de 2020).')
+_texte91(k, 'note', 'Central = médiane', 'Bornes de sensibilité, pas des estimations de la Cour : le seul doublement du plafond (médiane des études, −2,2) et deux fois le coût le plus élevé de ce doublement (2 × 3,3 = −6,6).')
+k['inputs'].insert(0, _src91('Déplafonnement intégral', '4,9 Md€ de perte de recettes', 'Cour des comptes, La prise en compte de la famille dans la fiscalité, 2023, p. 51, note 51', cour91))
+_texte91(M('le-pen', 'part-fiscale')['claude'], 'note', 'le quotient familial de Lisnard', 'L’Institut Montaigne chiffre la part entière au deuxième enfant avec le modèle LexImpact (2024). Le déplafonnement du quotient familial et le doublement de son plafond sont des mesures différentes.')
+
+m = M('attal', 'profs')
+_texte91(m, 'claimed', '2,5 à 3 Md€', '2,5 Md€ par an (livret du 2/12/2026, p. 13)')
+assert m['claimed_md'] == -2.75
+m['claimed_md'] = -2.5
+m['estimates'].append(ZE('Livret de G. Attal, p. 13', 'https://doc.attal.app/programme.pdf', '2,5 Md€ par an', -2.5, -2.5))
+k = _val91('attal', 'profs', (-1.9, -4.3, -1.7), -1.75, -4.3, -1.7)
+_r61('attal', 'profs', 'formula', [('2,5 à 3 Md€ ; 70 % en 2030 (règle commune) ≈ −1,9', '2,5 Md€ × 70 % en 2030 = −1,75')])
+_texte91(k, 'note', 'Début annoncé', '200 € dès la rentrée 2027. La répartition et le calendrier de la hausse complète, jusqu’à 500 €, ne sont pas publiés. Comme pour les autres plans enseignants, 70 % du coût annuel est retenu en 2030.')
+_remplace89('attal', 'profs', 'Calendrier (12/11/2026)', _src91('Première hausse', '200 € nets dès la rentrée 2027', 'Site du candidat', 'https://attalpresident.fr/programme/mesures/revalorisation-salaires-professeurs'))
+_remplace89('attal', 'profs', 'Coût annoncé', _src91('Coût annuel annoncé', '2,5 Md€', 'G. Attal, livret du 2/12/2026, p. 13', 'https://doc.attal.app/programme.pdf'))
+
+k = _val91('philippe', 'armees', (-.54, -.85, -.54), -.57, -.82, -.57)
+_texte91(k, 'formula', '108 500 × 5 000', 'Écart à la programmation militaire en 2030 : (250 000 − 80 000) × 70 % = 119 000 réservistes de plus. Coût annuel : 277,4 M€ / 57 500 ≈ 4 824 € par réserviste, soit −0,57 Md€. Plan complet : −0,82 Md€.')
+_remplace89('philippe', 'armees', "Coût d'un réserviste", _src91('Crédits de la réserve opérationnelle', '277,4 M€ en 2027', 'Sénat, PLF 2027, avis 158, tome VI', 'https://www.senat.fr/rap/a26-158-6/a26-158-6_mono.html'))
+k['inputs'].append(_src91('Réservistes', '57 500 fin 2027, 80 000 en 2030', 'Sénat, PLF 2027, avis 158, examen en commission', 'https://www.senat.fr/rap/a26-158-6/a26-158-66.html'))
+MISS_ADD('philippe', 'redistribution aux salariés d’une partie des économies sur les retraites, l’assurance chômage et les arrêts maladie (programme « Travail », fraction et mode de versement non publiés)')
+
+k = _val91('zemmour', 'chomage', (7.7, 6, 16), 7.7, 6, round(9.3 + 9.1 * (1 - 9.3 / 36) - .73, 1))
+_r61('zemmour', 'chomage', 'formula', [('≈ 6,7, en borne haute seulement, avant tout report vers les licenciements (non documenté), comme chez Retailleau : 9,3 + 6,7 = 16,0',
+    'en borne haute seulement, avant report éventuel vers les licenciements. Retrait, une seule fois, de l’économie déjà votée (minimum de 0,73 en 2030) : 9,3 + 9,1 × (1 − 9,3/36) − 0,73 ≈ 15,3')])
+k['inputs'].append(_src91('Droits après rupture conventionnelle déjà réduits', '730 à 900 M€ économisés par an dès 2030', 'Unédic, étude d’impact, octobre 2026', 'https://www.unedic.org/publications/etude-dimpact-de-la-reduction-de-la-duree-de-droit-post-rupture-conventionnelle'))
+
+planR91 = 'https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf'
+_r61('retailleau', 'immigration', 'claimed', [('10 Md€ cumulés', '10 Md€ par an en 2032')], M('retailleau', 'immigration'))
+m = M('retailleau', 'revenu_familial')
+_r61('retailleau', 'revenu_familial', 'obstacle', [('liste des aides remplacées non publiée', 'seuls quatre dispositifs nommés sur le site')], m)
+k = m['claude']
+_texte91(k, 'formula', 'sans coût officiel ouvert', 'Non chiffrable : la liste complète des aides remplacées, les parts fiscales retirées et les effectifs éligibles ne sont pas précisés.')
+_texte91(k, 'note', 'Indicatif : de −2,8', 'Sans condition de résidence, pour les quatre dispositifs nommés : (13,855 millions de mineurs + 1,2646 million de troisièmes enfants) × 240 € × 12 ≈ 43,54 Md€. Le quatrième reçoit 240 €. À déduire : allocations et complément familial (16,42), quotient lié aux enfants (11,73), soit −15,40 Md€ à titre indicatif. Ni frais de gestion ni économie liée au séjour ajoutés : cette condition figure déjà dans la fiche immigration.')
+k['inputs'].extend([
+    _src91('Quatrième enfant', '240 € ; 1 200 € par mois pour quatre enfants', 'Site du candidat, mesure 07.02', 'https://www.avecretailleau.fr/projet/mesure/doubler-le-revenu-familial-pour-le-troisieme-enfant'),
+    _src91('Prestations publiques en 2025', 'Allocations familiales, majoration comprise : 13 839,41 M€ ; complément familial : 2 579,44 M€', 'DREES, comptes de la protection sociale, S13', 'https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?use_labels=true'),
+    _src91('Quotient lié aux enfants', '11 730 M€ sur les revenus de 2020, enfants majeurs rattachés compris', 'Cour des comptes, La prise en compte de la famille dans la fiscalité, 2023, p. 73', cour91)])
+MISS('retailleau', 'capitalisation, audiovisuel public', 'audiovisuel public')
+MISS('retailleau', ' ; cotisation additionnelle de la fonction publique sur les primes doublée', '')
+MISS('retailleau', 'arrêt de subventions à des associations (3 Md€ en 2032, sans chiffrage indépendant)', 'associations (3 Md€ en 2032 ; part supplémentaire par rapport au budget voté et périmètre des aides locales non établis)')
+
+# Échéancier explicite du 6 octobre : les colonnes donnent les montants annuels, non les variations.
+rn91 = 'https://www.politico.eu/wp-content/uploads/2026/12/15/2026-10-07-Dossier-de-presse-Presentation-trajectoire-budgetaire-Marine-Le-Pen.pdf'
+rns91 = 'M. Le Pen, Trajectoire financière du quinquennat, 6/10/2026, p. 24-25 (copie hébergée par le média Politico)'
+for mid, libelle, montant, ancien in (
+    ('recherche', 'Investissement public dans la recherche', 7.2, (-1.8, -1.8, -1.8)),
+    ('mesures-sectorielles', 'Mesures sectorielles du programme présidentiel', 12, (-3, -3, -3)),
+    ('outre-mer', 'Augmentation des crédits budgétaires outre-mer', 2.4, (-2.1, -3.15, -1.05)),
+    ('suramortissement', 'Suramortissement industriel et agricole', 2.1, (-2.1, -3.2, -1.1)),
+    ('octroi-de-mer', 'Réforme de l’octroi de mer', 1.8, (-1.8, -2.7, -.9)),
+    ('proches-aidants', 'Revalorisation des congés de proche aidant', 2, (-2, -3, -1)),
+    ('demi_part_veufs', 'Demi-part des veuves et veufs', 1, (-1, -1.5, -.5)),
+):
+    m = M('le-pen', mid)
+    k = _val91('le-pen', mid, ancien, -montant, -round(montant * 1.5, 2), -round(montant / 2, 2))
+    assert k['method'] in ('camp', 'enveloppe (camp)')
+    k['method'] = 'camp'
+    repere = {'recherche': 'Enveloppe annoncée', 'mesures-sectorielles': 'Enveloppe annoncée', 'outre-mer': 'objectif à fin de mandat',
+              'demi_part_veufs': 'Ligne de 1,0'}.get(mid, 'Seul chiffrage')
+    _texte91(k, 'formula', repere,
+             f"Colonne 2030 de la trajectoire : −{_fr(montant)} Md€. Chiffre du camp, bornes ±50 %.")
+    _texte91(m, 'claimed', '2032' if mid == 'outre-mer' else 'contre-budget', f"{_fr(montant)} Md€ en 2030 (trajectoire du 6/10/2026)")
+    m['claimed_md'] = -montant
+    m['estimates'].append(ZE(rns91, rn91, f"{libelle} : {_fr(montant)} Md€ en 2030", -montant, -montant))
+    k['inputs'].append(_src91('Trajectoire, colonne 2030', f"{libelle} : {_fr(montant)} Md€", rns91, rn91))
+_r61('le-pen', 'mesures-sectorielles', 'proposal', [('Enveloppe de 3 Md€', 'Enveloppe de 12 Md€ en 2030')], M('le-pen', 'mesures-sectorielles'))
+_texte91(M('le-pen', 'mesures-sectorielles')['claude'], 'note', 'Contenu non publié', 'Contenu non publié. Un recoupement avec d’autres dépenses du programme ne peut pas être exclu.')
+_r61('le-pen', 'outre-mer', 'note', [("Le chiffre du camp est lu comme un niveau annuel atteint en 2032", "La trajectoire atteint 3 Md€ en 2031, ce qui correspond à l’objectif annoncé pour 2032 au plus tard")])
+for mid, an1, an4, montant in (('prisons', '1,0', '1,0', -1), ('pret-3e-enfant', '1,6', '3,43', -3.43), ('ticpe', '3,9', '0', 0)):
+    m = M('le-pen', mid)
+    _texte91(m, 'claimed', 'contre-budget', f'{an1} Md€ en 2027 et {an4} Md€ en 2030 (trajectoire du 6/10/2026)')
+    m['claimed_md'] = montant
+    m['claude']['inputs'].append(_src91('Trajectoire, colonne 2030', f'{an4} Md€', rns91, rn91))
+_r61('le-pen', 'prisons', 'note', [('Calendrier non publié (le camp inscrit 1,0 Md€ en 2027)', 'Nombre de places ouvertes par an non publié (le camp inscrit 1,0 Md€ par an de 2027 à 2031)')])
+_r61('le-pen', 'pret-3e-enfant', 'formula', [('1,6, année 2027', '3,43 en 2030')])
+k = _val91('le-pen', 'ticpe', (-2, -3.6, -1.8), 0, -2, 0)
+_texte91(k, 'formula', '2,07 × 37 %', '3,9 Md€ en 2027 puis zéro chaque année, donc 0 en 2030. Si la baisse était prolongée : 2,07 Md€ d’accise aux volumes de 2025 + 0,07 de TVA (63 % × 5,5 %) − 0,15 d’impôt sur les sociétés récupéré (37 % × 20 %) ≈ −2,0 Md€.')
+_texte91(k, 'note', 'Le RN inscrit', 'Le simulateur montre la baisse par litre pour 2027 uniquement. La baisse de TVA sur les énergies est en revanche maintenue dans les cinq colonnes de la trajectoire.')
+k['inputs'].append(_src91('Durée de la baisse', 'Un an, en 2027', 'Sénat, amendement I-672 au PLF 2027, objet', 'https://www.senat.fr/amendements/2026-2027/155/Amdt_I-672.html'))
+_r61('le-pen', 'ticpe', 'proposal', [('Ramener la taxe', 'Ramener en 2027 la taxe')], M('le-pen', 'ticpe'))
+_r61('le-pen', 'ticpe', 'note', [('Taxe sur les carburants ramenée', 'Taxe sur les carburants en 2027 seulement, ramenée')], C['le-pen']['sim']['accise_carburant'])
+MISS_ADD('le-pen', 'trajectoire du 6 octobre, montants 2030 sans chiffrage indépendant ni paramètres suffisants (Md€) : 35 heures dans les collectivités 1,3, suppression des intercommunalités et métropoles 1,15, compétences locales 1,9, autoroutes 4,4, audiovisuel 3,5, prélèvement de TVA à la source au-delà du gain déjà compté sur la fraude (15 annoncés), impôt sur les sociétés assis sur le chiffre d’affaires 6,35, agences au-delà de la valeur commune (8,8 annoncés). Suppression des taxes à faible rendement : 0 en 2030')
+MISS_ADD('le-pen', 'objectif de 100 000 logements sociaux par an (19/11/2026, niveau et non supplément ; dépense nouvelle non publiée)')
+MISS('le-pen', "nombre d'étudiants salariés", "0,6 Md€ en 2030 selon la trajectoire, nombre d'étudiants salariés")
+
+# Plan nature : uniquement la colonne État, les autres acteurs et les dépenses redéployées ne sont pas ajoutés.
+nature91 = 'https://web.archive.org/web/20261221123045/https://melenchon2027.fr/programme/plans-investissement/restauration-nature/'
+m = M('melenchon', 'planification')
+_r61('melenchon', 'planification', 'proposal', [(' et textile', ', textile'), (' ; le reste par un pôle public bancaire.', ' et restauration de la nature (1,5 Md€ par an).')], m)
+_r61('melenchon', 'planification', 'claimed', [("(textile) de l'État", "(textile) + 1,5 Md€ par an (nature) de l'État")], m)
+assert m['claimed_md'] == -13.6
+m['claimed_md'] = -15.1
+m['estimates'].append(ZE('Plan de restauration de la nature, 8/12/2026 (copie archivée)', nature91, '7,28 Md€ par an dont 1,5 pour l’État', -1.5, -1.5))
+k = _val91('melenchon', 'planification', (-13.5, -13.6, -10), -15, -15.1, -10)
+_texte91(k, 'formula', '13,62', 'Investissements supplémentaires de l’État par an : BTP et logement 12,01 + automobile 1,37 + textile 0,24 + nature 1,50 = 15,12 Md€. Moins 3,1 × 5 % pour les 10 000 logements d’urgence sur 200 000 déjà comptés à part : −15,0 Md€. Bornes : sans ce retrait (−15,1) et annonce initiale de 2027 (−10).')
+_texte91(k, 'note', 'Trois plans', 'Les investissements du pôle public bancaire et des autres acteurs ne sont pas ajoutés. Les redéploiements annoncés sans montant imputable à l’État ne sont pas déduits. Les 10 Md€ du plan d’urgence climat ne s’ajoutent pas aux plans détaillés.')
+k['inputs'].append(_src91('Nature, investissements supplémentaires de l’État', '130 + 610 + 180 + 430 + 100 + 20 + 30 = 1 500 M€ par an ; autres acteurs : 5 780 M€', 'Plan du candidat, 8/12/2026 (copie archivée)', nature91))
+
+# Fiches nouvelles : attribution d'une part, coût de la même mesure ou calcul sur une assiette publique d'autre part.
+def _ajout91(cid, mid, theme, title, proposal, verdict, obstacle, valeurs, formule, note, attribution, bases, annonce='Non chiffré', md=None, methode='ascendant'):
+    assert not any(m['id'] == mid for m in C[cid]['measures']), mid
+    c, l, h = valeurs
+    assert l <= c <= h
+    source, url = attribution
+    ADD(cid, dict(id=mid, theme=theme, title=title, proposal=proposal, claimed=annonce, claimed_md=md,
+                  estimates=[ZE(source, url, proposal)], consensus='isolé', verdict=verdict, obstacle=obstacle,
+                  claude=dict(id=mid, central=c, low=l, high=h, method=methode, formula=formule, note=note, inputs=bases)))
+
+_ajout91('le-pen', 'familles_travailleurs', 'social', 'Soutien aux familles de travailleurs',
+    'Créer une aide aux familles de travailleurs à partir de 2028.', 'faisable',
+    'Par la loi ; critères et financement non précisés dans la mesure.', (-5.3, -7.95, -2.65),
+    'Colonne 2030 : −5,3 Md€. Chiffre du camp, bornes ±50 %.',
+    'Ligne distincte du prêt au troisième enfant et de la part fiscale dès le deuxième.', (rns91, rn91),
+    [_src91('Soutien aux familles de travailleurs', 'De 2027 à 2031 : 0 ; 3 ; 5 ; 5,3 ; 5,3 Md€ par an', rns91, rn91)],
+    '5,3 Md€ en 2030', -5.3, 'camp')
+_ajout91('retailleau', 'rafp', 'retraites', 'Doublement de la retraite additionnelle sur les primes',
+    'Doubler les cotisations sur les primes au régime de retraite additionnelle de la fonction publique (RAFP).',
+    'faisable', 'Par décret pour le taux ; financement de la part employeur non précisé dans la mesure.', (-1.24, -1.31, -.87),
+    'Cotisations encaissées en 2025 : 2,23 Md€. Part des employeurs publics et perte d’impôt sur la part des agents : 2,23 / 2 × (1 + 11 %) ≈ −1,24 Md€. Bornes : impôt à 17,1 % (−1,31) et hausse réalisée à 70 % (−0,87).',
+    'Taux doublé à assiette et effectifs constants. Les cotisations vont à un fonds de pension hors des administrations publiques. La cotisation de 1 % des salariés du privé est distincte.',
+    ('B. Retailleau, plan comptes publics, fiche 6, p. 8', planR91), [
+        _src91('Cotisations en 2025', '2,23 Md€, principalement sur les primes', 'ERAFP, rapport annuel 2025', 'https://media.rafp.fr/s3fs-public/2026-06/RAFP-RA2025-V6_0.pdf'),
+        _src91('Répartition', '5 % agent et 5 % employeur ; cotisation de l’agent déductible', 'RAFP, calcul et versement des cotisations', 'https://www.rafp.fr/employeur/calcul-et-versement-des-cotisations'),
+        _src91('Périmètre public', 'ERAFP classé parmi les fonds de pension', 'Insee, comptes nationaux, base 2020, fiche 6, p. 4', 'https://www.insee.fr/fr/metadonnees/source/fichier/fichemethodo6_B2020_perimetre_apu.pdf')],
+    '4,3 Md€ de cotisations en 2032 (plan du candidat)')
+
+livre91 = ('L’Avenir en commun, 6/11/2026, partie 3, chapitre 1 (copie archivée)', 'https://web.archive.org/web/20261224125753/https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1')
+accord91 = ('Accord LFI–Les Écologistes, décembre 2026 (copie archivée)', 'https://web.archive.org/web/20261224120537/https://melenchon2027.fr/programme/les-accords-de-coalition/')
+_ajout91('melenchon', 'taxe_numerique', 'fiscalite', 'Taxe sur les services numériques à 15 %',
+    'Porter de 3 à 15 % la taxe sur les services numériques.', 'faisable', 'Par la loi de finances.', (3.35, 3.35, 3.45),
+    'Produit voté pour 2027 : 1,046 Md€. À assiette constante, supplément net d’impôt sur les sociétés : 1,046 × (15/3 − 1) × (1 − 20 %) ≈ +3,35 Md€. À 17,5 % : +3,45.',
+    'Hypothèse : déduction intégrale du bénéfice imposable en France. Le produit actuel n’est pas compté une seconde fois.',
+    ('LCP, présentation du contre-budget LFI, 14/10/2026', 'https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817'), [
+        _src91('Taux proposé', '3 % remplacé par 15 %', 'Sénat, amendement I-2732 au PLF 2027, non soutenu', 'https://www.senat.fr/enseance/2026-2027/155/Amdt_I-2732.html'),
+        _src91('Recette actuelle', '1 045 834 006 €', 'Loi de finances pour 2027, état A, ligne 1430', 'https://www.budget.gouv.fr/documentation/file-download/34655'),
+        _src91('Impôt sur les sociétés', 'Taxe déductible', 'Sénat, amendement I-475 au PLF 2027, objet', 'https://www.senat.fr/amendements/2026-2027/155/Amdt_I-475.html')],
+    '3,9 Md€ de recettes (contre-budget LFI)', 3.9)
+_ajout91('melenchon', 'aesh', 'social', 'Titularisation des accompagnants d’élèves en situation de handicap',
+    'Titulariser les AESH dans un corps de catégorie B avec 24 heures de service pour un temps plein.',
+    'faisable', 'Par la loi et les décrets statutaires ; financement non précisé dans la mesure.', (-4.4, -4.4, -4),
+    'Surcoût annuel de la titularisation : −4,4 Md€ selon le ministère, cotisations de retraite comprises. Borne haute : 4 Md€, seuil cité par le Sénat.',
+    'Pour les agents en poste, sans créer une seconde fois les emplois. Les moyens du périscolaire ne sont pas chiffrés.',
+    ('Plan handicap du 1/12/2026 (copie archivée)', 'https://web.archive.org/web/20261221123413/https://melenchon2027.fr/programme/plans-thematiques/handicap/'),
+    [_src91('Corps de catégorie B, 24 heures', 'Plus de 4 Md€ en année pleine ; 4,4 Md€ selon le ministère', 'Sénat, rapport n° 232, p. 22 et examen en commission', 'https://www.senat.fr/rap/l25-232/l25-2321.pdf')])
+_ajout91('melenchon', 'garantie_loyers', 'social', 'Garantie universelle des loyers',
+    'Créer une garantie universelle contre les loyers impayés.', 'faisable', 'Par la loi ; financement non précisé dans la mesure.',
+    (-2.3, -2.7, -1.8), 'Avec 2,5 % d’impayés : −2,3 Md€ par an, de −2,7 à −1,8 selon les impayés.',
+    'Sans cotisation des propriétaires faute de taux publié. La garantie est distincte du gel des loyers et des aides au logement.', accord91,
+    [_src91('Garantie universelle', '1,8 à 2,7 Md€ par an', 'Institut Montaigne, présidentielle 2022', 'https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/mettre-en-place-une-garantie-universelle-des-loyers/')])
+_ajout91('melenchon', 'cantine_bio', 'social', 'Cantine scolaire locale et 100 % bio',
+    'Servir des repas locaux et entièrement biologiques à la cantine scolaire.', 'sous_conditions',
+    'Mise en œuvre avec les collectivités et approvisionnement à assurer ; financement non précisé dans la mesure.', (-2.1, -2.3, -2.1),
+    'Surcoût du bio : (1 399 − 122) millions de repas × 1,64 € ≈ −2,1 Md€. Avec les restaurants universitaires : −2,3.',
+    'La gratuité des repas actuels est déjà dans la fiche sur l’école. Pas de surcoût distinct pour la provenance locale.', accord91,
+    [_src91('Repas scolaires et universitaires', '1 399 millions par an dont 122 millions dans les Crous, 1,64 € de plus par repas bio', 'Institut Montaigne, présidentielle 2022', 'https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/porter-lalimentation-de-la-cantine-scolaire-a-100-biologique-et-locale/')])
+_ajout91('melenchon', 'sixieme_semaine', 'travail', 'Sixième semaine de congés payés',
+    'Généraliser une sixième semaine de congés payés à tous les salariés.', 'faisable', 'Par la loi et par décret ; financement non précisé dans la mesure.',
+    (-2, -2.4, -1.6), 'Remplacements dans le public : −2 Md€ par an en coût employeur, de −2,4 à −1,6 selon les besoins.',
+    'Pas de coût privé ni de remplacement supplémentaire au titre des 35 heures.', livre91,
+    [_src91('Coût budgétaire des remplacements', '1,6 ; 2 ; 2,4 Md€ avant retour de cotisations', 'Institut Montaigne, présidentielle 2022', 'https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/generaliser-une-sixieme-semaine-de-conges-payes-pour-tous-les-salaries/')])
+_ajout91('melenchon', 'decote', 'retraites', 'Suppression de la décote des pensions',
+    'Supprimer la minoration de la pension pour les carrières incomplètes.', 'faisable', 'Par la loi ; financement non précisé dans la mesure.',
+    (-1.04, -1.04, 0), '16,9 millions de retraités × 7,1 % concernés × 864 € par an ≈ −1,04 Md€. Borne haute : 0 si le changement de durée de cotisation et les minima absorbent la perte.',
+    'Le chiffrage de 2024 du retour à 60 ans exclut la suppression de la décote.', livre91, [
+        _src91('Suppression de la décote', '1,04 Md€ tous régimes', 'Institut Montaigne, législatives 2022, partie D', 'https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/nupes/restaurer-la-retraite-a-60-ans-a-taux-plein-avec-40-annuites-en-supprimant-la-decote'),
+        _src91('Périmètre du retour à 60 ans', 'Suppression totale de la décote non comprise', 'Institut Montaigne, législatives 2024', 'https://www.institutmontaigne.org/legislatives-2024/nouveau-front-populaire/abroger-la-reforme-des-retraites-restaurer-la-retraite-a-60-ans-en-prenant-en-compte-le-rsa-en-portant-le-minimum-contributif-au-smic/')])
+_ajout91('melenchon', 'majoration_14', 'social', 'Allocations familiales majorées dès 14 ans',
+    'Rétablir la majoration des allocations familiales dès 14 ans au lieu de 18 ans.', 'faisable',
+    'Par décret ; financement non précisé dans la mesure.', (-1.2, -1.6, -1.2),
+    'Coût du retour à 14 ans : économie annuelle du report une fois les quatre générations concernées, −1,2 Md€. Borne basse : 4 × 0,4 = −1,6 si chaque génération coûte autant que celle de 2027.',
+    'Pas de nouvelle hausse de 10 % sur ce montant : les 14-17 ans sont déjà dans la base 2025 de la fiche allocations et APL.',
+    ('Plan féminisme du 24/11/2026 (copie archivée)', 'https://web.archive.org/web/20261221123339/https://melenchon2027.fr/programme/plans-thematiques/feminisme/'), [
+        _src91('Économie annuelle à terme', '1,2 Md€ après quatre ans', 'Banque des Territoires, entrée en vigueur du report', 'https://localtis.banquedesterritoires.fr/bibliotheque-des-actualites/le-coup-de-rabot-sur-la-majoration-des-allocations-familiales-est-entre-en-vigueur'),
+        _src91('Économie supplémentaire en 2027', '0,4 Md€', 'Commission des comptes de la Sécurité sociale, octobre 2026, fiche 2.1', ccss91)])
+_r61('melenchon', 'retraites', 'note', [('Suppression de la décote, ajoutée au programme : coût non publié, non comptée.', 'Suppression de la décote comptée à part.')])
+for extrait in ('taxe Gafam 3,9, ', "plan d'urgence du groupe LFI pour l'éducation (1/09/2026) et plan « handicap » (1/12/2026) : AESH dans un nouveau corps de fonctionnaires de catégorie B, avec un service de 24 heures pour un temps plein et la titularisation des AESH en poste (effectifs et grille non publiés), ",
+                'suppression de la décote des pensions, ', ' et sixième semaine de congés payés', 'majoration des allocations familiales rétablie à 14 ans, ', 'garantie universelle des loyers (coût non publié), '):
+    MISS('melenchon', extrait, '')
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
