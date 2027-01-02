@@ -963,9 +963,21 @@ function irAnnuel(net, kids, o={}){ const I=SQ.ir, cp=o.couple??HH.couple, cj=cp
 function irBar(b, net, kids, o={}){ const cp=o.couple??HH.couple, cj=cp?(o.conj??HH.conj):0;
   if(cp && o.indiv){ const o1={...o,couple:false,conj:0,indiv:false}; return irBar(b,net,kids,o1)+irBar(b,cj,0,{...o1,plus:0}); }
   const n=irAnnuel(net,kids,{...o,tr:b.tranches}); return b.garantie && net<=b.garantie && (!cp||cj<=b.garantie) ? Math.min(n,irAnnuel(net,kids,o)) : n; }
-// barème publié d'une baisse de CSG (review 45, Glucksmann) : gain = CSG actuelle − CSG du barème, sur le salaire brut annuel (taux marginaux par tranche),
-// brut déduit du net avec le taux de cotisations publié avec le barème ; au-delà du dernier seuil, le gain est plafonné (même montant pour tous les salaires au-dessus)
-function csgBareme(b, net){ const B=12*net/(1-b.cotis); let t=0, p=0; b.tranches.forEach(([s,r])=>{ t+=Math.max(0,Math.min(B,s)-p)*r; p=s; }); t+=Math.max(0,B-p)*b.taux; return Math.max(0,(B*b.taux-t)/12); }
+// Calculateur de campagne : inverser le net avant réforme de part et d’autre du plafond de la Sécurité sociale.
+function csgBareme(b, net){
+  if(net>b.max_net) return 0;
+  const tauxNet=1-b.cotis-b.assiette*(b.taux+b.crds);
+  const brut=net<=b.plafond*tauxNet ? net/tauxNet : (net+b.plafond*b.ecart)/(tauxNet+b.ecart-b.cet);
+  const base=Math.max(brut,b.smic_brut)*b.assiette;
+  if(Math.round(base*100)>Math.round(b.tranches.at(-1)[0]*100)) return 0;
+  let gain=0, debut=0;
+  for(const [seuil,taux] of b.tranches){
+    gain+=(Math.min(base,seuil)-debut)*(b.deductible-taux);
+    if(base<=seuil) break;
+    debut=seuil;
+  }
+  return gain;
+}
 function bar(q,T=SQ.ir.tranches){ let t=0; T.forEach(([thr,rate],i)=>{ const up=i<T.length-1?T[i+1][0]:Infinity; if(q>thr) t+=(Math.min(q,up)-thr)*rate; }); return t; }
 const LABELS={prive:'Salaire net mensuel',public:'Salaire net mensuel',enseignant:'Salaire net mensuel',independant:"Revenu net d'activité",chomage:'Allocation chômage nette',minima:'Allocation nette (RSA, prime d\'activité, ASS)',aah:'AAH perçue par mois',etudiant:'Revenus nets mensuels',retraite:'Pension nette mensuelle'};
 const MAXS={prive:8000,public:8000,enseignant:6000,independant:10000,chomage:8800,minima:1500,aah:Math.ceil(SQ.aah),etudiant:2000,retraite:6000};

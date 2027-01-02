@@ -3657,8 +3657,8 @@
    "echeance": null,
    "statut": "ouvert",
    "cree": "2026-11-08",
-   "maj": "2026-11-26",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : Décote, sixième semaine, majoration dès 14 ans, garantie des loyers et repas bio chiffrés à part. Les 58 du NFP ne comprennent pas la suppression de la décote (https://www.institutmontaigne.org/legislatives-2024/nouveau-front-populaire/abroger-la-reforme-des-retraites-restaurer-la-retraite-a-60-ans-en-prenant-en-compte-le-rsa-en-portant-le-minimum-contributif-au-smic/). AESH : catégorie B et 24 h confirmées dans le plan archivé (https://web.archive.org/web/20261221123413/https://melenchon2027.fr/programme/plans-thematiques/handicap/) ; coût du ministère pour la même mesure https://www.senat.fr/rap/l25-232/l25-2321.pdf. Autres sujets du point inchangés."
   },
   {
    "id": "S215",
@@ -3685,10 +3685,10 @@
    "sujet": "AAH au niveau du SMIC : borne avec le nombre d'allocataires (DREES)",
    "detail": "Fiche chiffrée le 8/11 en proportion de la dépense officielle (PAP 2026, programme 157 : 14 681 M€ au montant maximal de 1 033,32 €) : −9,5 Md€ au SMIC de 1 700 €, −6,3 au SMIC actuel. La hausse proportionnelle sous-estime le coût (allocation différentielle : même hausse en euros pour les allocataires à taux réduit ; entrées nouvelles). Relever le nombre d'allocataires (DREES, « Données mensuelles sur les prestations de solidarité », série AAH_beneficiaires : API ouverte le 8/11 mais réponses coupées) pour une borne basse : allocataires × (1 700 − 1 033,32) × 12.",
    "echeance": null,
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-11-08",
-   "maj": "2026-11-08",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : 1,48 million d’allocataires fin 2025 (https://www.senat.fr/rap/l26-156-330/l26-156-3305.html) × 12 × (1 700 − 1 041,59) : −11,7 ; au SMIC en vigueur −8,2. Allocation différentielle, effectifs constants, hors entrées et exceptions en établissement."
   },
   {
    "id": "S217",
@@ -4328,8 +4328,8 @@
    "echeance": null,
    "statut": "ouvert",
    "cree": "2026-11-08",
-   "maj": "2026-11-08",
-   "resolution": "Fiche complétée le 8/11 (dispositifs nommés, chiffre du doublement du camp, entrée du simulateur) ; toujours non chiffrable tant que la somme officielle n'est pas établie ; verdict inchangé (aides réservées : révision)."
+   "maj": "2027-01-02",
+   "resolution": "Fiche complétée le 8/11 (dispositifs nommés, chiffre du doublement du camp, entrée du simulateur) ; toujours non chiffrable tant que la somme officielle n'est pas établie ; verdict inchangé (aides réservées : révision). 2/01/2027 : Le seul troisième enfant est doublé (https://www.avecretailleau.fr/projet/mesure/doubler-le-revenu-familial-pour-le-troisieme-enfant). Évaluation indicative universelle de −15,40 : 43,54 − 16,42 − 11,73 (https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?use_labels=true, https://www.ccomptes.fr/sites/default/files/2023-10/20231017-S2023-0839-Prise-en-compte-famille-dans-fiscalite_0.pdf, p. 73). Garder hors total : vérifier les huit autres dispositifs évoqués, le champ des parts fiscales et les effectifs remplissant la condition de cinq ans, sans double compte avec immigration."
   },
   {
    "id": "S255",
@@ -4727,7 +4727,7 @@
    ],
    "mesure": null,
    "sujet": "Primaire de la droite et du centre proposée par B. Retailleau les 31/01 et 7/02/2027",
-   "detail": "Lettre du 10/11/2026 à É. Philippe, G. Attal et D. Lisnard (citée par l'AFP ; Quartz, 11/11 : https://fr.qz.com/primaire-droite-centre-retailleau-propose-31-janvier-7-fevrier-111126) : primaire en deux tours les dimanches 31/01 et 7/02/2027, réunion des directeurs de campagne « sous les quinze jours » ; Philippe refuserait selon l'AFP ; G. Attal redemande une primaire le 10/11 sur France Inter (franceinfo). Sans effet sur les mesures ; si une primaire a lieu, la liste des candidats suivis (8) est à revoir après son résultat, la même règle pour tous. Revue du 12/11 : réunion des directeurs de campagne d'Attal, Retailleau et Lisnard fixée au 17/11 (entourage de G. Attal, LCP et franceinfo, 11-12/11) ; G. Attal sur les dates du 31/01 et du 7/02 : « Pourquoi pas » (franceinfo, 12/11) ; É. Philippe reste opposé. Sans effet sur les mesures. Revue du 13/11 : É. Zemmour dit souhaiter participer à la primaire (salon Made in France, 13/11, AFP citée par Quartz) ; réunion des directeurs de campagne toujours le 17/11 ; É. Philippe ne s'y soumettra pas (franceinfo, 12/11). Sans effet sur les mesures. Revue du 23/11 : nouvelle réunion des directeurs de campagne d'Attal, Retailleau et Lisnard le 26/11 ; deux calendriers « font consensus » (17 et 24/01 ou 24 et 31/01/2027), 2 € de participation, vote surtout électronique (franceinfo, 21/11) ; D. Lisnard pose comme conditions la participation d'É. Philippe et d'É. Zemmour (JDD, 22/11, cité par franceinfo avec l'AFP) ; É. Zemmour s'y dit prêt. Sans effet sur les mesures. Revue du 26/11 : G. Attal propose deux débats d'ici à Noël avec B. Retailleau, É. Philippe et D. Lisnard, puis une primaire « entre le 15 janvier et le 15 février » (entretien au Parisien du 24/11, rapporté par Le Figaro) ; la réunion des équipes d'Attal, Retailleau et Lisnard prévue le 26/11 est reportée, une réunion autour du président du Sénat étant annoncée la semaine suivante avec les équipes d'É. Philippe (Le Parisien avec l'AFP, 24/11) ; É. Philippe propose un débat télévisé à D. Lisnard (LCI, 24/11). Sans effet sur les mesures. Revue du 27/11 : G. Larcher convie les trois candidats et É. Philippe le mardi 1/12 (Linternaute, 26/11, https://www.linternaute.com/actualite/politique/11285008-primaire-de-la-droite-et-du-centre-candidats-dates-resultats-des-sondages-des-debats-avant-un-scrutin/) ; É. Zemmour juge qu'une primaire « peut être utile » et s'y dit prêt (Europe 1, 26/11). Sans effet sur les mesures.",
+   "detail": "Lettre du 10/11/2026 à É. Philippe, G. Attal et D. Lisnard (citée par l'AFP ; Quartz, 11/11 : https://fr.qz.com/primaire-droite-centre-retailleau-propose-31-janvier-7-fevrier-111126) : primaire en deux tours les dimanches 31/01 et 7/02/2027, réunion des directeurs de campagne « sous les quinze jours » ; Philippe refuserait selon l'AFP ; G. Attal redemande une primaire le 10/11 sur France Inter (franceinfo). Sans effet sur les mesures ; si une primaire a lieu, la liste des candidats suivis (8) est à revoir après son résultat, la même règle pour tous. Revue du 12/11 : réunion des directeurs de campagne d'Attal, Retailleau et Lisnard fixée au 17/11 (entourage de G. Attal, LCP et franceinfo, 11-12/11) ; G. Attal sur les dates du 31/01 et du 7/02 : « Pourquoi pas » (franceinfo, 12/11) ; É. Philippe reste opposé. Sans effet sur les mesures. Revue du 13/11 : É. Zemmour dit souhaiter participer à la primaire (salon Made in France, 13/11, AFP citée par Quartz) ; réunion des directeurs de campagne toujours le 17/11 ; É. Philippe ne s'y soumettra pas (franceinfo, 12/11). Sans effet sur les mesures. Revue du 23/11 : nouvelle réunion des directeurs de campagne d'Attal, Retailleau et Lisnard le 26/11 ; deux calendriers « font consensus » (17 et 24/01 ou 24 et 31/01/2027), 2 € de participation, vote surtout électronique (franceinfo, 21/11) ; D. Lisnard pose comme conditions la participation d'É. Philippe et d'É. Zemmour (JDD, 22/11, cité par franceinfo avec l'AFP) ; É. Zemmour s'y dit prêt. Sans effet sur les mesures. Revue du 26/11 : G. Attal propose deux débats d'ici à Noël avec B. Retailleau, É. Philippe et D. Lisnard, puis une primaire « entre le 15 janvier et le 15 février » (entretien au Parisien du 24/11, rapporté par Le Figaro) ; la réunion des équipes d'Attal, Retailleau et Lisnard prévue le 26/11 est reportée, une réunion autour du président du Sénat étant annoncée la semaine suivante avec les équipes d'É. Philippe (Le Parisien avec l'AFP, 24/11) ; É. Philippe propose un débat télévisé à D. Lisnard (LCI, 24/11). Sans effet sur les mesures. Revue du 27/11 : G. Larcher convie les trois candidats et É. Philippe le mardi 1/12 (Linternaute, 26/11, https://www.linternaute.com/actualite/politique/11285008-primaire-de-la-droite-et-du-centre-candidats-dates-resultats-des-sondages-des-debats-avant-un-scrutin/) ; É. Zemmour juge qu'une primaire « peut être utile » et s'y dit prêt (Europe 1, 26/11). Sans effet sur les mesures. 2/01/2027 : L'Indépendant (https://www.lindependant.fr/2027/01/01/presidentielle-2027-chacun-doit-prendre-ses-responsabilites-en-difficulte-dans-les-sondages-bruno-retailleau-pourrait-bientot-abandonner-la-course-a-13727466.php) évoque un possible soutien à D. Lisnard ; aucun retrait annoncé, liste des huit inchangée.",
    "echeance": "2027-01-13",
    "statut": "ouvert",
    "cree": "2026-11-11",
@@ -5795,10 +5795,10 @@
    "sujet": "Glucksmann, CSG progressive : « du Smic jusqu'à 4 000 euros net » à l'oral, barème écrit qui garde le gain au-delà",
    "detail": "Entretien au groupe EBRA (17/11, rapporté par 6Médias avec L'Express, https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html) : « Si je suis élu, dès septembre 2027, je baisserai la CSG de manière progressive sur les salaires, du Smic jusqu'à 4 000 euros net par mois. » Le barème écrit du simulateur de la campagne (4/11) garde un gain plafonné d'environ 119 € pour tous les salaires au-delà de 44 808 € bruts par an. Règle commune (un barème publié par écrit prime sur l'oral) : barème gardé dans la fiche et le simulateur, écart noté. Si un texte écrit arrête la baisse à 4 000 € net : coût et simulateur à recalculer (salaires au-delà sans gain). « Dès septembre 2027 » : entier en 2030, rien à changer. Revue du 23/11 : Le Grand enjeu (22/11, Entrevue) : baisse de la CSG dès le 1/09/2027, 86 € par mois au SMIC et 100 € pour 2 000 € par mois « selon ses estimations » ; cohérent avec le barème écrit (gain d'environ 100 € à 2 000 € net) ; aucun plafond à 4 000 € net redit. Rien de changé.",
    "echeance": null,
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-11-18",
-   "maj": "2026-11-23",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : Le code servi par la campagne (https://monsalaire.glucks2027.fr/assets/index-DFeXAALU.js) coupe le gain au-dessus de 4 000 € nets avant réforme ou de trois SMIC du modèle. Nouveau calcul sur 16,069 millions d’EQTP, étendu au public comme chez Attal : −21,4 après IR. Simulateur aligné."
   },
   {
    "id": "S344",
@@ -5929,10 +5929,10 @@
    "sujet": "Le Pen : « 100 000 logements sociaux par an » (sources contradictoires)",
    "detail": "Sommet de la construction de la FFB (19/11) : l'AFP (La Gazette France) écrit « 100.000 nouveaux logements sociaux pour Marine Le Pen » ; Zepros Bâti écrit qu'elle « refuse de s'engager sur un objectif chiffré ». Non repris en Vie quotidienne ni au quiz ; à trancher sur une source du camp (vidéo, communiqué, site).",
    "echeance": null,
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-11-21",
-   "maj": "2026-11-21",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : Le compte rendu du 19/11 confirme une ambition de 100 000 logements sociaux par an, non un supplément : https://marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement. Inscrit hors total, sans dépense supplémentaire établie."
   },
   {
    "id": "S353",
@@ -6685,8 +6685,8 @@
    "echeance": null,
    "statut": "ouvert",
    "cree": "2026-11-24",
-   "maj": "2026-11-24",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : Le plan https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf p. 7 nomme le scénario 3, mais retient seulement les financements locaux hors compétence : 261 M€ et non le milliard du scénario entier. IGF-IGÉSR https://www.igf.gouv.fr/files/igf/files/contributed/Rapports%20de%20mission/2025/2025-E-002-04_Rapport_Subventions_associations.pdf, tableau 3 : (1 − 0,189 ponctuel + 1 fiscal + 0,261 local) × 70 % = +1,45 au plus sous ces hypothèses. Ne pas ajouter sans isoler les économies déjà votées en 2027 ni le chevauchement avec les autres coupes du plan."
   },
   {
    "id": "S399",
@@ -6716,10 +6716,10 @@
    "sujet": "Base de la CSG (12,0 Md€ par point, prévision 2025 du PLFSS 2025) : valeur plus récente dans le PLFSS 2027 ? (audit du 24/11)",
    "detail": "Vérifier l'annexe du PLFSS 2027 (réalisé 2025, prévision 2026) ; si elle diffère, mettre à jour la valeur commune (CLAUDE.md, méthode, fiches CSG des 4).",
    "echeance": null,
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-11-24",
-   "maj": "2026-11-24",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : 110,670 Md€ réalisés en 2025, 12,03 par point sans arrondi intermédiaire, pour les quatre. CCSS, fiche 1.3, tableau 2 : https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf. Salariés : 97,914 hors indépendants et 93,671 hors autres secteurs en borne ; masse théorique privée 71,972 avec la moyenne de la figure 1 et les tranches de la figure 3 (https://www.insee.fr/fr/statistiques/fichier/9087193/ip2132.xlsx)."
   },
   {
    "id": "S401",
@@ -6731,10 +6731,10 @@
    "sujet": "Mélenchon, AAH : dépense du PAP 2027 (programme 157) non ouverte (24/11)",
    "detail": "Fiche passée au montant maximal en vigueur (1 041,59 €) ; dépense toujours celle du PAP 2026 (14 681 M€) : reprendre la dépense du PAP 2027 dès qu'il est ouvert.",
    "echeance": null,
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-11-24",
-   "maj": "2026-11-24",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : La base de dépense proportionnelle est remplacée par le montant par allocataire, S216. Le PAP n’est plus nécessaire à ce calcul."
   },
   {
    "id": "S402",
@@ -6793,8 +6793,8 @@
    "echeance": null,
    "statut": "ouvert",
    "cree": "2026-11-24",
-   "maj": "2026-11-24",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : CSG réalisée, 28,259 de remplacement, 110,670 d’activité. La CRDS de 8,302 est toujours la prévision 2025 (https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2025/PLFSS2025-Annexe03.pdf, p. 67) : vérifier le réalisé activité + remplacement hors capital et la ventilation par taux. Annexe 3 du PLFSS 2027 : aucun montant correspondant identifié ; borne à −7,7 sur les bases disponibles."
   },
   {
    "id": "S406",
@@ -7062,8 +7062,8 @@
    "echeance": "2027-01-31",
    "statut": "ouvert",
    "cree": "2026-11-26",
-   "maj": "2026-12-28",
-   "resolution": "10/12 : propos au Grand oral de France Industrie du 2/12 rapportés par Les Échos (https://www.lesechos.fr/elections/presidentielle/si-tous-partagent-le-constat-quil-faut-rendre-sa-place-a-lindustrie-cest-ensuite-que-ca-diverge-les-pistes-des-candidats-a-la-presidentielle-pour-relancer-la-production-2265855) : taux évoqué de 32 % pour les grands groupes qui acquittent la surtaxe. Le 38 % cité décrit la comparaison faite par la candidate, pas une référence fiscale 2030. Autres taux, seuils et répartition de l'assiette non publiés. Comme pour le barème progressif de Mélenchon, fiche hors total et taux de récupération d'IS inchangé. Pas de nouvelle fourchette. 28/12 : BFM Business avec l'AFP, 15/12 (https://www.bfmtv.com/economie/il-est-aujourd-hui-de-25-marine-le-pen-veut-instaurer-un-impot-sur-les-societes-progressif-avec-5-tranches-allant-de-5-a-32_AD-202612150220.html) : cinq tranches de 5 à 32 %. Seuils et taux intermédiaires manquants : fiche toujours non chiffrable, verdict inchangé. Même source : suramortissement à 150 % pour robotique, numérique et logiciels, sans nouvelle estimation ; chiffre du camp conservé."
+   "maj": "2027-01-02",
+   "resolution": "10/12 : propos au Grand oral de France Industrie du 2/12 rapportés par Les Échos (https://www.lesechos.fr/elections/presidentielle/si-tous-partagent-le-constat-quil-faut-rendre-sa-place-a-lindustrie-cest-ensuite-que-ca-diverge-les-pistes-des-candidats-a-la-presidentielle-pour-relancer-la-production-2265855) : taux évoqué de 32 % pour les grands groupes qui acquittent la surtaxe. Le 38 % cité décrit la comparaison faite par la candidate, pas une référence fiscale 2030. Autres taux, seuils et répartition de l'assiette non publiés. Comme pour le barème progressif de Mélenchon, fiche hors total et taux de récupération d'IS inchangé. Pas de nouvelle fourchette. 28/12 : BFM Business avec l'AFP, 15/12 (https://www.bfmtv.com/economie/il-est-aujourd-hui-de-25-marine-le-pen-veut-instaurer-un-impot-sur-les-societes-progressif-avec-5-tranches-allant-de-5-a-32_AD-202612150220.html) : cinq tranches de 5 à 32 %. Seuils et taux intermédiaires manquants : fiche toujours non chiffrable, verdict inchangé. Même source : suramortissement à 150 % pour robotique, numérique et logiciels, sans nouvelle estimation ; chiffre du camp conservé. 2/01/2027 : Maintenir hors total : seuls les allégements des deux premières tranches seraient isolables (−6,2, sensibilité −9,3 à −3,1), rendement du taux supérieur inconnu. Même exigence pour l’IS progressif de Mélenchon."
   },
   {
    "id": "S423",
@@ -7628,10 +7628,10 @@
    "sujet": "Chiffrage2027.fr : vérifier les calculs comparables mesure par mesure",
    "detail": "Rapport de Nicolas Langlois d'Estaintot, version du 10/12 (https://chiffrage2027.fr/rapport/). Lire les annexes A à C sur les huit candidats : identifier les calculs originaux documentés, les montants repris des camps et les repères déjà retenus. Les totaux ne sont pas directement comparables : horizon 2032 contre 2030, périmètres et traitements juridiques différents, et certaines économies retenues au seul chiffre du camp figurent dans son solde principal mais pas dans son solde strict. Contrôler toute divergence sur la source primaire et n'intégrer un calcul original qu'à périmètre et hypothèses comparables.",
    "echeance": "2027-01-10",
-   "statut": "ouvert",
+   "statut": "resolu",
    "cree": "2026-12-10",
-   "maj": "2026-12-28",
-   "resolution": "Périmètre et méthode du solde vérifiés. Aucun total repris et aucun chiffre basculé avant examen de sa comparabilité ligne par ligne. 20/12 : journal des versions du 19/12 relu (https://chiffrage2027.fr/annonces-modifiees/). Les lignes du plan d'Attal et la réécriture du plan Knafo ont été recoupées sur leurs sites respectifs (S466–S467), pas sur les totaux de l'auteur. Vérification des calculs originaux comparables encore ouverte. 28/12 : État au 27/12 (https://chiffrage2027.fr/corrections/ ; https://chiffrage2027.fr/annonces-modifiees/) : chiffrage non officiel en 2032, soldes non comparables. Écarts à vérifier sur les sources primaires : tous, CSG d'activité 2025 à 110,67 Md€, poste public à 59 700 € (comptes 2025), succession en ligne directe à 8,53 Md€ ; Le Pen, hausse de salaire de 10 % sans cotisations patronales (≈ 15 Md€), plus-values exonérées après quinze ans, 100 000 logements sociaux par an, majoration de pension pour trois enfants ; Lisnard, défense à 3 % (15,1 contre 20,3 Md€ de plus que la programmation) ; Mélenchon, service de neuf mois, recherche à 1,5 % du PIB, aide au développement à 0,7 % ; Glucksmann, 85 à 150 € nets du cahier contre 54,71 € à 4 000 € nets au simulateur ; Attal, CSG sur les 3 000 premiers euros bruts, IA à horizon 2040 ; Retailleau, 30 000 postes de protection de l'enfance à 1,79 Md€ (S469). Aucun montant repris sans vérification."
+   "maj": "2027-01-02",
+   "resolution": "Périmètre et méthode du solde vérifiés. Aucun total repris et aucun chiffre basculé avant examen de sa comparabilité ligne par ligne. 20/12 : journal des versions du 19/12 relu (https://chiffrage2027.fr/annonces-modifiees/). Les lignes du plan d'Attal et la réécriture du plan Knafo ont été recoupées sur leurs sites respectifs (S466–S467), pas sur les totaux de l'auteur. Vérification des calculs originaux comparables encore ouverte. 28/12 : État au 27/12 (https://chiffrage2027.fr/corrections/ ; https://chiffrage2027.fr/annonces-modifiees/) : chiffrage non officiel en 2032, soldes non comparables. Écarts à vérifier sur les sources primaires : tous, CSG d'activité 2025 à 110,67 Md€, poste public à 59 700 € (comptes 2025), succession en ligne directe à 8,53 Md€ ; Le Pen, hausse de salaire de 10 % sans cotisations patronales (≈ 15 Md€), plus-values exonérées après quinze ans, 100 000 logements sociaux par an, majoration de pension pour trois enfants ; Lisnard, défense à 3 % (15,1 contre 20,3 Md€ de plus que la programmation) ; Mélenchon, service de neuf mois, recherche à 1,5 % du PIB, aide au développement à 0,7 % ; Glucksmann, 85 à 150 € nets du cahier contre 54,71 € à 4 000 € nets au simulateur ; Attal, CSG sur les 3 000 premiers euros bruts, IA à horizon 2040 ; Retailleau, 30 000 postes de protection de l'enfance à 1,79 Md€ (S469). Aucun montant repris sans vérification. 2/01/2027 : Rapprochement des huit terminé. Recalcul sur les pièces originales et non sur les soldes comparés : comptes Insee 2025, CCSS octobre, exécution 2025, calendriers annuels prioritaires en recettes comme en dépenses, même assiette CSG pour les salariés. Les études d’autres barèmes successoraux ne justifient pas +11,4 chez Glucksmann. Contrôle des recettes des huit : voir les points thématiques ouverts. Le Pen : −112,5 ; Mélenchon : −271,0 ; Lisnard : −80,5 ; Glucksmann : −97,6 ; Philippe : −1,7 ; Attal : −72,9 ; Zemmour : −131,6 ; Retailleau : −27,6. Calculs et sources dans les fiches (revue 91). Dossier du 6 octobre, copie Politico vérifiée sur les images p. 24 à 26 : https://www.politico.eu/wp-content/uploads/2026/12/15/2026-10-07-Dossier-de-presse-Presentation-trajectoire-budgetaire-Marine-Le-Pen.pdf. Insee : https://www.insee.fr/fr/statistiques/fichier/8988833/T_7301_fr.xlsx et https://www.insee.fr/fr/statistiques/fichier/8988797/T_1109_fr.xlsx. Recettes : https://www.budget.gouv.fr/documentation/file-download/33360. Plan nature : https://web.archive.org/web/20261221123045/https://melenchon2027.fr/programme/plans-investissement/restauration-nature/. Taxe numérique : https://www.budget.gouv.fr/documentation/file-download/34655, ligne 1430 ; déductibilité : https://www.senat.fr/amendements/2026-2027/155/Amdt_I-475.html. RAFP : https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf, p. 8 ; hors administrations publiques, https://www.insee.fr/fr/metadonnees/source/fichier/fichemethodo6_B2020_perimetre_apu.pdf."
   },
   {
    "id": "S459",
@@ -7952,8 +7952,8 @@
    "echeance": "2027-01-31",
    "statut": "ouvert",
    "cree": "2026-12-22",
-   "maj": "2026-12-28",
-   "resolution": "28/12 : Seconde partie du livret écologique non parue ; Toulouse le 31/01. La méthode du simulateur (https://monsalaire.glucks2027.fr/methodologie) confirme par écrit la CSG progressive jusqu'à 4 000 € nets sans préciser le gain au-delà ; maintien du barème écrit. « Florange 2 » et industrie à 12 % du PIB (Tout-Metz, média local, 18/12, https://tout-metz.com/raphael-glucksmann-florange-arcelormittal-cfdt-loi-florange-2-2026-451152) : aucun montant ou financement publié, hors total."
+   "maj": "2027-01-02",
+   "resolution": "28/12 : Seconde partie du livret écologique non parue ; Toulouse le 31/01. La méthode du simulateur (https://monsalaire.glucks2027.fr/methodologie) confirme par écrit la CSG progressive jusqu'à 4 000 € nets sans préciser le gain au-delà ; maintien du barème écrit. « Florange 2 » et industrie à 12 % du PIB (Tout-Metz, média local, 18/12, https://tout-metz.com/raphael-glucksmann-florange-arcelormittal-cfdt-loi-florange-2-2026-451152) : aucun montant ou financement publié, hors total. 2/01/2027 : Seuil et barème de CSG réglés dans S343. Le cahier ne publie pas les nouveaux taux des successions. Les autres contrôles restent ouverts."
   },
   {
    "id": "S479",
@@ -8055,8 +8055,8 @@
    "echeance": "2027-02-02",
    "statut": "ouvert",
    "cree": "2026-12-29",
-   "maj": "2026-12-29",
-   "resolution": null
+   "maj": "2027-01-02",
+   "resolution": "2/01/2027 : Si les 20 annoncés incluent la CVAE déjà supprimée, coût net indicatif −12,8 ; sinon −16. Ne pas ajouter sans montant primaire, produits visés et distribution selon la valeur ajoutée."
   },
   {
    "id": "S486",
@@ -8190,6 +8190,443 @@
    "mesure": "life",
    "sujet": "Vie quotidienne : compléter les lectures partielles et les sources restées inaccessibles chez les huit",
    "detail": "Reprendre les documents indisponibles ou sans transcription, sur texte original ou copie datée. Le Pen : notamment les vidéos sur les retraites et les PME, sans déduire d’engagement d’une transcription automatique seule. Mélenchon : première édition du PDF Outre-mer, dossiers comptes publics et pôle public bancaire, PDF pauvreté et enfance (textes en ligne lus pour ces deux plans). Lisnard : reprises immobilières inaccessibles ; Glucksmann : grand oral logement et extrait BFMTV du 17/11 (S360). Philippe : pages d’Horizons refusant l’accès ; Attal : dépêches redirigées ; Zemmour : enregistrement de CNews du 26/11 ; Retailleau : articles retirés ou tronqués. Préciser la portée du prix et le lieu de production de la voiture électrique d’Attal et la répartition des visas familiaux et étudiants de Zemmour. Appliquer la règle stable S106, sans remplacement d’une précise de 2026, puis vérifier les attributions et le quiz.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S493",
+   "type": "a_trancher",
+   "candidats": [
+    "philippe",
+    "zemmour",
+    "lisnard",
+    "glucksmann",
+    "retailleau"
+   ],
+   "mesure": [
+    "production",
+    "ir_is",
+    "cotisations",
+    "impots",
+    "foncier",
+    "heritages",
+    "menages"
+   ],
+   "sujet": "Baisses de prélèvements contre économies : quelle règle commune pour une contrepartie non identifiée ?",
+   "detail": "Décision du porteur requise. Philippe : production 0 contre −40 sans aides retirées ; Zemmour : IR et IS −2,9 contre −30,9 sans niches ; Lisnard : cotisations 0 hors CSG contre −74,8 de plus (sur la base du rapprochement), production −4,5 contre −30,2, foncier non chiffrable contre environ −15,8. Retailleau : baisses de cotisations déjà comptées à −12,0 et −13,35 malgré le gage annoncé. Aucune de ces fiches modifiée. Glucksmann : la recette sur les héritages (15 annoncés, taux non publiés), qui finance la baisse de CSG, n’est plus comptée depuis la revue 91 : la lecture stricte lui est donc déjà appliquée, solde −97,6 ; si ses 15 étaient crédités comme les 28 de Zemmour, −82,6. La décision doit valoir aussi pour lui, dans un sens ou dans l’autre. Distinguer une réforme indivisible d’une baisse financée par une simple enveloppe.",
+   "echeance": "2027-01-31",
+   "statut": "resolu",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": "Décision du porteur du 2/01/2027 : règle stricte pour tous. Une baisse de prélèvement compte à son montant publié, selon son calendrier ; la contrepartie ne compte que si elle est identifiée, sinon en borne haute. Philippe : production −36,8 (50 moins la CVAE déjà supprimée, nets d'IS). Zemmour : impôt sur le revenu et sur les sociétés −30,9, niches non comptées. Lisnard : cotisations −42,7 hors CSG et production −20,2, sur les montants de 2030 de sa trajectoire (84 et 28, soit 70 % de la fin de mandat ; les −74,8 et −30,2 du détail étaient des montants de fin de mandat). Glucksmann : central inchangé (−21,4), 15 Md€ en borne haute. Retailleau : inchangé, déjà compté ainsi. Réformes d'un seul bloc aux paramètres incomplets, toujours non chiffrables : foncier (Lisnard), impôt sur les sociétés progressif (Le Pen, −6,2 annoncés pour les petites entreprises sans l'effet des tranches hautes ; Mélenchon), revenu familial (Retailleau). Attal, bouclier : 20 Md€ connus par une seule reprise de presse sans citation, non comptés (−12,8 à titre indicatif) ; à compter si le candidat publie ce montant (S485). Calendrier : Retailleau ne publie pas de trajectoire, ses baisses restent entières en 2030 (règle existante), 70 % en borne."
+  },
+  {
+   "id": "S494",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon",
+    "glucksmann",
+    "le-pen",
+    "zemmour"
+   ],
+   "mesure": "prix",
+   "sujet": "Blocage des prix et compensation publique",
+   "detail": "Mélenchon : −22, médiane de deux boucliers (20, 24), contre zéro sans indemnisation. Comparer les prix coûtants de Glucksmann (0) et les baisses de taxes paramétrées de Le Pen et Zemmour. Vérifier si une compensation est annoncée.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S495",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": "ttf",
+   "sujet": "Taxe sur les transactions financières : taux et assiette du scénario de référence",
+   "detail": "Mélenchon : +2,5 (3 du chiffrage NFP 2024 moins 0,5 déjà en vigueur) contre zéro sans correspondance démontrée. Chercher un taux et une assiette 2026 ; ne pas assimiler une simple hausse à l’extension intrajournalière.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S496",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": [
+    "niches",
+    "recherche"
+   ],
+   "sujet": "Crédit d’impôt recherche et financement de la recherche publique",
+   "detail": "Mélenchon : 0 à +7,382 si la suppression finance effectivement des dotations déjà comptées dans la cible ; vérifier le coût des créances antérieures et les redéploiements avant de compter une recette nette.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S497",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": "niches",
+   "sujet": "Allègements de cotisations au-delà de deux SMIC",
+   "detail": "Mélenchon : 0 contre +5,6 (4,8 à 6,6) sur l’ancienne évaluation de 6 à 8 avant retour d’IS. Obtenir la distribution sur le barème en vigueur depuis 2026.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S498",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon",
+    "le-pen",
+    "glucksmann"
+   ],
+   "mesure": "retraites",
+   "sujet": "Retour à 60 ans : séparer âge, durée, minima et RSA",
+   "detail": "Mélenchon : −32 hors décote, contre −25,3 pour l’âge et la durée seuls ou −36,8 avec les minima et le RSA du repère décomposé. Le chiffrage à 58 comprend 0,7 de minimum vieillesse, 13,9 de minimum contributif et 8,4 de RSA, mais pas la décote. Vérifier aussi le périmètre des 50 de l’iFRAP. Base commune de retour à 62 ans chez Le Pen et Glucksmann.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S499",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": null,
+   "sujet": "Garantie d’emploi au SMIC dans un secteur d’urgence",
+   "detail": "Mélenchon : non comptée ; Montaigne 2022 −14,3 nets (−20,4 à −8,2), −17,5 bruts. Vérifier le volontariat, le recours, l’employeur, le nouveau SMIC et les prestations déjà retranchées.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S500",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon",
+    "retailleau",
+    "philippe"
+   ],
+   "mesure": "conge_accueil",
+   "sujet": "Congés d’accueil : recours en cas d’obligation",
+   "detail": "Mélenchon : −4 contre −5,92 à recours complet, taux de recours de 71 et 93 % à confirmer et nouveau congé à défalquer. Champs différents chez Retailleau (−0,7) et Philippe (−3 pour les jeunes parents).",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S501",
+   "type": "a_verifier",
+   "candidats": [
+    "lisnard",
+    "le-pen",
+    "retailleau",
+    "attal",
+    "philippe",
+    "zemmour"
+   ],
+   "mesure": "retraites",
+   "sujet": "Capitalisation : date du transfert public vers les comptes individuels",
+   "detail": "Lisnard : zéro faute de calendrier, contre −22,31 si 70 % d’un point de PIB annuel (−31,87 à 0). Distinguer le gel des pensions déjà compté, les flux publiés chez Le Pen et Attal et la RAFP de Retailleau. Philippe et Zemmour : sans flux public daté.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S502",
+   "type": "a_verifier",
+   "candidats": [
+    "lisnard"
+   ],
+   "mesure": "depense",
+   "sujet": "Modernisation de l’État ou réduction de dette",
+   "detail": "Lisnard : les 40 restants valent zéro en réduction de dette, −28 pour une dépense à 70 %, −40 si immédiate. Vérifier la dernière affectation et une éventuelle dépense nouvelle.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S503",
+   "type": "a_verifier",
+   "candidats": [
+    "philippe",
+    "retailleau",
+    "attal",
+    "zemmour"
+   ],
+   "mesure": [
+    "chomage",
+    "travail",
+    "remigration"
+   ],
+   "sujet": "Assurance chômage : comparer les droits déjà réduits et les publics concernés",
+   "detail": "Philippe : +3,3 contre 3,17 à 3,62 selon recouvrement, voire 5,95 avec un seul scénario ; majoration de carence incluse. Vérifier les intersections exactes des plafonds de durée avec les ruptures conventionnelles (0,73 à 0,90 en 2030) chez les quatre. Zemmour : plafond corrigé à 15,3 ; les 1,8 de remigration peuvent recouper l’indemnisation. Retailleau : limitation à six mois, pas une exclusion totale.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S504",
+   "type": "a_verifier",
+   "candidats": [
+    "philippe",
+    "attal"
+   ],
+   "mesure": null,
+   "sujet": "Assistants médicaux : recrutements aidés ou objectif de stock",
+   "detail": "Philippe : hors total, −0,154 à −0,308 si 20 000 embauches nouvelles aidées à 70 %, −0,077 à −0,154 si objectif de stock après 9 987 contrats. Attal : plus de 20 000, même test sur les aides et la quotité.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S505",
+   "type": "a_verifier",
+   "candidats": [
+    "zemmour",
+    "le-pen"
+   ],
+   "mesure": null,
+   "sujet": "Politique de la ville : crédits réellement supprimables",
+   "detail": "Zemmour : 7 annoncés ; zéro, +0,30 sur les contrats, +0,34 hors rénovation ou +0,44 avec la dotation si la dépense locale disparaît. Contrôler les engagements existants. Le Pen : réforme, pas la même suppression.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S506",
+   "type": "a_verifier",
+   "candidats": [
+    "zemmour",
+    "le-pen",
+    "lisnard",
+    "retailleau"
+   ],
+   "mesure": null,
+   "sujet": "Audiovisuel public : missions et dotations après privatisation",
+   "detail": "Zemmour : 4 annoncés, zéro faute de périmètre public résiduel ; +1,4 sur une analogie partielle, +2,67 en supprimant toute la dotation à 70 %. Même test chez Le Pen, Lisnard et Retailleau, aucune recette de cession ponctuelle.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S507",
+   "type": "a_verifier",
+   "candidats": [
+    "attal",
+    "glucksmann",
+    "retailleau"
+   ],
+   "mesure": "ia",
+   "sujet": "Innovation : enveloppe nouvelle ou crédits existants",
+   "detail": "Attal : zéro hors total ; 100 publics cumulés d’ici 2040 donnent −3,33 en montée linéaire (−5 à −1,67) ou −7,14 en flux uniforme. Isoler les crédits déjà votés ; même contrôle sur l’enveloppe écologique de Glucksmann et les crédits d’innovation de Retailleau.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S508",
+   "type": "a_verifier",
+   "candidats": [
+    "retailleau"
+   ],
+   "mesure": "etat",
+   "sujet": "Départs dans les organismes de sécurité sociale",
+   "detail": "Retailleau : 1,1 annoncé, hors total. 4 000 × 1/2 × 3,5 × 29 850 € = +0,209, au plus +0,299 sur cinq ans ; vérifier effectifs en équivalent temps plein et absence de recouvrement avec les 400 000.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S509",
+   "type": "a_verifier",
+   "candidats": [
+    "retailleau"
+   ],
+   "mesure": null,
+   "sujet": "Garde d’enfants en entreprise",
+   "detail": "Retailleau : −0,8 (−1,2 à −0,4 au chiffre du camp), hors total sous le seuil. Contrôler le recoupement avec les autres dépenses fiscales ; ne pas ajouter les 0,2 de retour à l’emploi.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S510",
+   "type": "a_verifier",
+   "candidats": [
+    "retailleau"
+   ],
+   "mesure": null,
+   "sujet": "Fonds France Production",
+   "detail": "Retailleau : 0,6 par an dont 0,2 européens, soit 0 à −0,4 pour les administrations françaises. Vérifier les redéploiements et la portée du seuil pour les nouvelles lignes.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S511",
+   "type": "a_verifier",
+   "candidats": [
+    "le-pen",
+    "melenchon",
+    "glucksmann"
+   ],
+   "mesure": [
+    "iff",
+    "fiscalite",
+    "heritages"
+   ],
+   "sujet": "Patrimoine : confirmer les paramètres des anciennes études et le cumul des recettes",
+   "detail": "Le Pen : +1,9 de l’étude de la même substitution IFF/IFI en 2022, vérifier seuils et exclusions non republiés. Mélenchon : ISF 4 et Zucman 5,25, vérifier le recouvrement des assiettes ; transmission plafonnée à 12 M€ chiffrée à 9, fin de la flat tax 3,4. Glucksmann : recette successorale non comptée tant que taux et assiette (Dutreil, plus-values) manquent ; seuil de 2 M€ par part seul insuffisant.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S512",
+   "type": "a_verifier",
+   "candidats": [
+    "le-pen",
+    "melenchon",
+    "zemmour",
+    "retailleau"
+   ],
+   "mesure": "fraude",
+   "sujet": "Fraude : les leviers du CAE correspondent-ils aux moyens effectivement proposés ?",
+   "detail": "La règle commune par champ est appliquée : Le Pen 1, Mélenchon 2 après plafond, Zemmour 0,84 et Retailleau 4,1. Vérifier les moyens et les recouvrements avec les dispositifs déjà votés. Pas d’ajout du chiffre des camps. https://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S513",
+   "type": "a_ajouter",
+   "candidats": [
+    "le-pen",
+    "melenchon",
+    "retailleau"
+   ],
+   "mesure": [
+    "rafp",
+    "familles_travailleurs",
+    "taxe_numerique",
+    "aesh",
+    "garantie_loyers",
+    "cantine_bio",
+    "sixieme_semaine",
+    "decote",
+    "majoration_14"
+   ],
+   "sujet": "Quiz : documenter les arguments des nouvelles propositions",
+   "detail": "Nouvelles fiches hors quiz tant que les deux arguments sourcés ne sont pas établis. Vérifier les doublons avec Vie quotidienne et la précision de l’aide aux familles de travailleurs avant toute inclusion.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S514",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": "taxe_numerique",
+   "sujet": "Taxe numérique : fraction imputée sur les bénéfices en France",
+   "detail": "La déductibilité est documentée. Vérifier la fraction effectivement déduite des bénéfices imposables en France : +3,35 avec retour d’IS de 20 %, +4,18 sans imputation française.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S515",
+   "type": "a_verifier",
+   "candidats": [
+    "melenchon"
+   ],
+   "mesure": "petite_enfance",
+   "sujet": "Crèches privées : éventuel redéploiement vers les places publiques",
+   "detail": "Aucun gain ajouté : +0,52 à vérifier seulement si les aides supprimées financent des places nettes déjà comptées et non les places remplacées.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S516",
+   "type": "a_verifier",
+   "candidats": [
+    "le-pen"
+   ],
+   "mesure": "mesures-sectorielles",
+   "sujet": "Ventilation des mesures sectorielles et des dépenses familiales",
+   "detail": "12 Md€ en 2030 sans détail des secteurs et 5,3 pour les familles de travailleurs sur une ligne distincte. Vérifier les recoupements avec les fiches existantes dès publication des critères.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S517",
+   "type": "a_verifier",
+   "candidats": [
+    "le-pen"
+   ],
+   "mesure": "ticpe",
+   "sujet": "Carburants : baisse d’un an ou durable",
+   "detail": "Dossier de presse du 6/10/2026 : p. 24, « Retour de la TICPE au niveau de 2017 » 3,90 en 2027 puis 0 chaque année ; p. 14, « TVA et TICPE Macron sur les énergies » parmi les « nouveaux droits durables » (16,0 = 12,2 + 3,9). Amendement I-672 du Sénat : un an. Retenu : le tableau, 0 en 2030, borne basse −2,0. Chercher une déclaration de la candidate sur la durée ; si la baisse est durable, revenir à −2,0 et mettre à jour le quiz et le simulateur.",
    "echeance": "2027-01-31",
    "statut": "ouvert",
    "cree": "2027-01-02",

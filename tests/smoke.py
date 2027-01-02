@@ -291,31 +291,23 @@ with sync_playwright() as p:
     cee = dict(r)
     check(cee['retailleau'] in (10, 11) and cee['zemmour'] in (10, 11) and all(v == 0 for c, v in cee.items() if c not in ('retailleau', 'zemmour')),
           f'simulateur : fin des certificats d\'économies d\'énergie ≈ 11 € pour 300 €/mois d\'essence chez Retailleau et Zemmour, même hypothèse, rien ailleurs {r}')
-    # review 45 : barème publié (Glucksmann, « CSG progressive » du 4/11/2026, sur le salaire brut annuel) : il prime sur les points donnés à l'oral ;
-    # gain = CSG actuelle − CSG du barème (108,6 € au salaire médian ; plafonné à 118,6 € au-delà du dernier seuil, pour tous les salaires au-dessus) ;
-    # SMIC à 1 700 € « CSG comprise » : la hausse du SMIC et la baisse de la CSG ne s'additionnent pas (au SMIC : 198 € = 1 700 − 1 501,94, SMIC du
-    # 1/12/2026, décret du 25/11/2026, review 63 ; 222 € avec le SMIC de juin 2026, 1 477,93 € ; à 1 600 € : 100 € de SMIC,
-    # baisse de CSG de 85 € comprise ; à 1 690 € : 88 € de baisse de CSG, plus grande que les 10 € de SMIC)
+    # Barème du calculateur de campagne : vérification des deux côtés du plafond de la Sécurité sociale,
+    # du dernier salaire net éligible et de l’absence de double compte avec le SMIC.
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; openSim.clear(); openSim.add('glucksmann');
       const f=v=>{ presetVal=v; g('s-salary').value=v; sim(); const t=document.querySelector('#simres .srow[data-c="glucksmann"]').innerText.replace(/\\s+/g,' ');
         const val=lab=>{ const row=[...document.querySelectorAll('#simres .srow[data-c="glucksmann"] .rw')].find(x=>x.querySelector('b').textContent===lab); const m=row&&row.querySelector('.v').textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };
         return [val('SMIC'), val('Revenu net'), /pas de gain calculé/.test(t)]; };
-      const out=[f(SQ.smic_net), f(1600), f(1690), f(2238), f(3000), f(6000)]; presetVal=null; return out; })()""")
-    check(r == [[198, 0, False], [100, 0, False], [0, 88, False], [0, 109, False], [0, 119, False], [0, 119, False]],
-          f'simulateur : barème de CSG publié (109 € au salaire médian, plafonné à 119 € au-delà du dernier seuil), SMIC « CSG comprise » sans addition des deux {r}')
-    # Attal (review 52, corrigé en review 54) : suppression de la CSG sur les salaires publiée le 16/11/2026 (« La ligne sur la CSG, je vais la
-    # supprimer ») : la CSG de chaque salaire (9,2 % de 98,25 % du brut, brut ≈ net / 0,78), au prorata, plafonnée à 270 € nets par mois (« jusqu'à
-    # 270 euros nets supplémentaires par mois », page écrite de sa campagne du 16/11, qui prime sur l'oral : plafond atteint vers 2 330 € nets) ; la
-    # baisse des cotisations du « droit au brut » (200 € au salaire médian, un seul point publié) ne s'y ajoute pas, la campagne présentant la
-    # suppression de la CSG comme son moyen (valeurs attendues changées par le plafond écrit : 259 € au salaire médian, inchangé ; 348 → 270 € à
-    # 3 000 €, 696 → 270 € à 6 000 €)
+      const out=[f(SQ.smic_net), f(1600), f(1690), f(2238), f(3000), f(4000), f(4001), f(6000)]; presetVal=null; return out; })()""")
+    check(r == [[198, 0, False], [100, 0, False], [0, 88, False], [0, 105, False], [0, 85, False], [0, 55, False], [0, 0, False], [0, 0, False]],
+          f'simulateur : CSG de Glucksmann jusqu’à 4 000 € nets inclus, SMIC « CSG comprise » sans addition des deux {r}')
+    # Attal : les 3 000 premiers euros bruts sont exonérés sur chaque salaire, agents publics compris.
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; openSim.clear(); openSim.add('attal');
       const f=v=>{ presetVal=v; g('s-salary').value=v; sim(); const t=document.querySelector('#simres .srow[data-c="attal"]').innerText.replace(/\\s+/g,' ');
         const row=[...document.querySelectorAll('#simres .srow[data-c="attal"] .rw')].find(x=>/^Revenu net/.test(x.textContent.trim())); const m=row&&row.textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/);
         return [m?+m[1]:0, /montant non publié, pas de gain calculé/.test(t)]; };
       const out=[f(2238), f(1119), f(3000), f(6000)]; presetVal=null; return out; })()""")
-    exp = [round(min(v * 0.092 * 0.9825 / 0.78, 270)) for v in (2238, 1119, 3000, 6000)]
-    check(len(r) == 4 and all(abs(a[0] - b) <= 1 and not a[1] for a, b in zip(r, exp)) and exp[2] == exp[3] == 270, f'simulateur : suppression de la CSG sur les salaires d\'Attal, au prorata, plafonnée à 270 € par mois, sans note « pas de gain calculé » ({exp} attendus) {r}')
+    exp = [round(min(v / 0.78, 3000) * 0.092 * 0.9825) for v in (2238, 1119, 3000, 6000)]
+    check(len(r) == 4 and all(abs(a[0] - b) <= 1 and not a[1] for a, b in zip(r, exp)) and exp[2] == exp[3] == 271, f'simulateur : franchise de CSG d’Attal, 271 € au maximum ({exp} attendus) {r}')
     # prime d'activité étudiante (Le Pen, review 52) : 20 % des revenus saisis dans la limite de 200 € par mois ; rien chez les autres candidats
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="etudiant"]').click(); S.kids=0; openSim.clear(); D.candidates.forEach(c=>openSim.add(c.id));
       const f=v=>{ presetVal=v; g('s-salary').value=v; sim(); return D.candidates.map(c=>{ const row=[...document.querySelectorAll(`#simres .srow[data-c="${c.id}"] .rw`)].find(x=>/^Prime d'activité étudiante/.test(x.textContent.trim())); const m=row&&row.textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/); return m?+m[1]:0; }); };
@@ -352,7 +344,7 @@ with sync_playwright() as p:
           f'simulateur : impôt sur la hausse du revenu imposable, même calcul pour tous (au SMIC, hausse du SMIC ou gain de 134 € de Lisnard ; rien pour un gain de 28 € ; une ligne au salaire médian) {r}')
     # montants recalculés hors de l'app avec le même barème (personne seule) : Retailleau 14,1 (gain de 41,7 × 2 797 / 2 238 = 52,1 €/mois, review 41 ;
     # 12,5 avant) et Lisnard 28,3 €/mois au salaire moyen (2 797 €),
-    # Glucksmann 15,6 au salaire médian (2 238 € ; barème de CSG du 4/11/2026, gain de 108,6 € entièrement imposable, review 45), Mélenchon 0 au SMIC (SMIC porté à
+    # Glucksmann 15,1 au salaire médian (2 238 € ; gain de CSG de 105,13 € entièrement imposable), Mélenchon 0 au SMIC (SMIC porté à
     # 1 700 €, impôt à son barème à 14 tranches, review 55 ; 19,2 au barème actuel : (19 020,96 − 11 855) × 11 % × 1,4525 − 915 = 229,94 €/an)
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); S.kids=0; g('s-year').value=1990; openSim.clear(); ['retailleau','lisnard','glucksmann','melenchon'].forEach(i=>openSim.add(i));
       const f=(id,v)=>{ presetVal=v; g('s-salary').value=v; sim(); const row=[...document.querySelectorAll(`#simres .srow[data-c="${id}"] .rw`)].find(x=>/hausse du salaire imposable/.test(x.textContent)); const m=row&&row.textContent.replace(/\\s+/g,' ').match(/([0-9]+) €\\/mois/); return m?+m[1]:0; };
@@ -360,7 +352,7 @@ with sync_playwright() as p:
     # Lisnard au salaire moyen : (2 797 + 105,7) × 10,8 = 31 349,16 €, contre 30 207,60 avant ; passage du seuil de 30 230 et fin de la décote :
     # (2 357,00 − 2 017,29) / 12 = 28,31 €. Au SMIC : gain de 200 × 1 501,94 / 2 238 = 134,22 €. Revenu imposable (1 501,94 + 134,22) × 10,8
     # = 17 670,55 € ; (17 670,55 − 11 855) × 11 % = 639,71 ; décote 915 − 0,4525 × 639,71 = 625,53 ; (639,71 − 625,53) / 12 ≈ 1,2 € contre 0 avant.
-    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 28.3, 15.6, 0, 1.2])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 28,3 ; 15,6 ; 0 ; 1,2 €/mois, à 1 € près) {r}')
+    check(len(r) == 5 and all(abs(a - b) <= 1 for a, b in zip(r, [14.1, 28.3, 15.1, 0, 1.2])), f'simulateur : impôt sur la hausse du salaire égal au calcul de référence (14,1 ; 28,3 ; 15,1 ; 0 ; 1,2 €/mois, à 1 € près) {r}')
     # part fiscale entière dès le 2e enfant (Le Pen) : gain avec 2 enfants, rien avec 1, pas de double compte avec l'exonération des moins de 30 ans
     r = pg.evaluate("""(()=>{ const g=id=>document.getElementById(id); document.querySelector('#s-status [data-v="prive"]').click(); g('s-salary').value=3500; openSim.clear(); openSim.add('le-pen');
       const f=(k,y)=>{ S.kids=k; g('s-year').value=y; sim(); return [...document.querySelectorAll('#simres .srow[data-c="le-pen"] .rw')].filter(x=>/^Impôt/.test(x.textContent.trim())).length; };
