@@ -2410,8 +2410,7 @@ _places('zemmour', 'environnement', [
     _CARNET])
 _places('zemmour', 'logement', [
     'Mettre fin à la politique de la ville',
-    'Supprimer MaPrimeRénov’',
-    'Supprimer l’Agence nationale de l’habitat (Anah)',
+    'Supprimer MaPrimeRénov’ et l’Agence nationale de l’habitat (Anah)',
     'Exclure les étrangers en situation irrégulière de l’hébergement d’urgence'], [
     _CARNET, _PLAN_DEC, _PLAN_SEPT])
 _places('zemmour', 'economie', [
@@ -2427,11 +2426,16 @@ _places('zemmour', 'social', [
     _s('Éric Zemmour, allocations familiales, canal officiel (12/11)', 'https://t.me/EricZemmourOfficiel/7998')])
 _txt('zemmour', 'rayonnement', 'Défense à 70 Md€ par an en 2030',
      'Augmenter le budget de la défense de 16 Md€ par an en 2032', v=True, o=False)
+# même plafond : la version du 22/12 remplace celle du 10/11 au lieu de s'y ajouter
+_txt('zemmour', 'rayonnement', "Réduire à « quelques milliers » le nombre d'étudiants étrangers, par référendum sur la politique migratoire",
+     'Limiter à quelques milliers les visas familiaux et étudiants au total, sans préciser la part de chacun')
 _places('zemmour', 'rayonnement', [
     'Ramener à 25 000 par an le nombre d’entrées d’étrangers en France et contrôler les frontières',
     'Réduire de deux millions le nombre d’étrangers en France sur le quinquennat',
-    'Limiter à quelques milliers les visas familiaux et étudiants au total, sans préciser la part de chacun'], [
-    _PLAN_DEC, _CARNET])
+    'Renvoyer les étrangers au chômage depuis plus de six mois'], [
+    _PLAN_DEC, _CARNET,
+    _s('TF1 Info, « Je renvoie également les chômeurs étrangers de plus de six mois » (JT du 10/11)',
+       'https://www.tf1info.fr/international/verif-les-etats-unis-et-la-suisse-expulsent-ils-les-etrangers-depuis-plus-de-six-mois-au-chomage-comme-l-affirme-eric-zemmour-2475294.html')])
 
 _places('retailleau', 'sante', [
     'Rembourser une thérapie préventive confidentielle pour les personnes attirées par les enfants, via 27 centres spécialisés, avec évaluation indépendante',

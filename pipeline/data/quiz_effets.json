@@ -10630,7 +10630,7 @@
   }
  ]
 },
-"zemmour.logement.5": {
+"zemmour.logement.4": {
  "pour": "D'autres personnes pourraient obtenir une place : 84 % des refus tiennent au manque de places.",
  "preuve_pour": "pas d'étude",
  "contre": "Une personne en détresse médicale ou psychique pourrait être refusée même si un lit est libre.",
@@ -10696,9 +10696,9 @@
  "etudes": "L'impôt porte sur la valeur nette du patrimoine, pas sur le loyer perçu. Pas d'évaluation française trouvée de l'effet de sa suppression sur l'offre de logements.",
  "src": [
   {
-   "l": "DGFiP, L'impôt sur la fortune immobilière en 2025, chiffres repris par BFMTV le 14 avril 2026",
+   "l": "DGFiP Statistiques, L'impôt sur la fortune immobilière en 2025",
    "a": 2026,
-   "u": "https://www.bfmtv.com/immobilier/l-impot-sur-la-fortune-immobiliere-a-rapporte-2-3-milliards-d-euros-en-2025-soit-8-de-plus-qu-en-2024-mais-cette-somme-ne-represente-que-0-5-des-recettes-de-l-etat_AV-202604140722.html"
+   "u": "https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-la-fortune-immobiliere-en-2025"
   },
   {
    "l": "Service Public, Impôt sur la fortune immobilière (IFI) : personnes et biens concernés",
