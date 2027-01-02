@@ -7,10 +7,10 @@ description: Passage de revue de Promesses 2027 — traite le registre de suivi 
 
 Un passage de revue fait avancer le registre `pipeline/data/suivi.json` et met les données à jour. Il ne publie jamais directement : il se termine par une **PR** que le porteur du projet relit et fusionne (la fusion sur `main` redéploie le site).
 
-Lire d'abord `CLAUDE.md` (règles de neutralité et de chiffrage), `DEVELOPPER.md` (où modifier quoi, liste de contrôle) et `METHODOLOGIE.md`.
+Lire d'abord `CLAUDE.md` (neutralité), `REGLES.md` (règles communes de chiffrage, de simulateur et de quiz), `VEILLE.md` (état de la campagne par candidat, à mettre à jour en fin de revue), `DEVELOPPER.md` (où modifier quoi, liste de contrôle) et `METHODOLOGIE.md`.
 
 ## Règles non négociables
-- **Même traitement pour les 8 candidats**, dans l'ordre de `ORD` (`pipeline/corrections.py`). Même effort de recherche pour chacun. Avant de changer une mesure, chercher les mesures du même type chez les autres et appliquer la même règle.
+- **Même traitement pour les 8 candidats**, dans l'ordre affiché sur le site. Même effort de recherche pour chacun. Avant de changer une mesure, chercher les mesures du même type chez les autres et appliquer la même règle.
 - Le site de campagne d'un candidat n'est une source que sur ses propres propositions. Agrégateurs et sites non officiels : signalés (`weak_domains`, mention « agrégateur » ou « non officiel » dans le libellé).
 - Pas d'adjectif de jugement, pas de formulation sévère réservée à un camp.
 - Ne jamais inventer un chiffre ou une URL : toute URL ajoutée est ouverte et vérifiée. Si une source manque, le point reste ouvert.
@@ -19,7 +19,7 @@ Lire d'abord `CLAUDE.md` (règles de neutralité et de chiffrage), `DEVELOPPER.m
 ## Déroulé
 1. **Préparer.** `git pull` sur `main`, puis créer la branche `revue/AAAA-MM-JJ`. Lancer `python3 pipeline/run.py` puis `python3 tests/smoke.py` : tout doit passer avant de commencer.
    Dans un conteneur Claude Code où Playwright Python manque : `pip install playwright==$(node -e "console.log(require('playwright/package.json').version)")`, puis lancer avec `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`.
-2. **Lire le registre.** Dans `pipeline/data/suivi.json`, traiter d'abord les points dont l'`echeance` est passée ou proche, puis les autres points `ouvert`.
+2. **Lire le registre.** Dans `pipeline/data/suivi.json`, traiter d'abord les points dont l'`echeance` est passée ou proche, puis les autres. Les points fermés sont dans `pipeline/data/suivi-archive.json` : y chercher une décision passée avant de rouvrir un sujet.
 3. **Contrôles.** Sur `pipeline/promesses-2027-data.json` (généré par le pipeline) :
    - liens morts (404/410 ; un 403 ou une connexion coupée est souvent une protection anti-robots, à revérifier dans un navigateur avant de conclure) ;
    - mesures dont toutes les sources sont faibles ;
@@ -33,7 +33,7 @@ Lire d'abord `CLAUDE.md` (règles de neutralité et de chiffrage), `DEVELOPPER.m
    **Lire une page ou un PDF : le télécharger une seule fois** dans `corpus/<candidat>/` (dossier local, ignoré par git, gardé d'une revue à l'autre), puis lire le fichier local. Ne jamais lire une adresse par morceaux ni en boucle : chaque lecture partielle d'une adresse réenregistre la page entière dans les journaux de session (61 Go de doublons le 2/01/2027). Chercher d'abord dans `corpus/` : certains sites refusent l'accès automatisé, et la Wayback Machine limite les rafales. Transmettre cette consigne à tout agent chargé d'une lecture. Les relevés des huit programmes (propositions, citations, adresses) sont dans `corpus/releves/`.
 5. **Corriger ou compléter.**
    - Mesures, chiffrages, verdicts, sources : un **nouveau bloc daté** dans `pipeline/corrections.py`, `# --- review N : objet (JJ/MM/AAAA)`, placé avant `# --- quiz` (le texte du quiz est appliqué après toutes les corrections, pour que les mesures ajoutées y entrent). Ne rien écrire après `# --- totaux`, sauf dans le bloc `# --- résumés gabarit` pour mettre à jour un résumé.
-   - Un remplacement de lien passe par `URLFIX` dans le bloc daté, avec le contrôle qui fait échouer le pipeline si un remplacement ne sert pas ; un remplacement de texte est précédé d'un `assert` sur le texte attendu.
+   - Utiliser les outils en tête de `corrections.py` (`val`, `texte`, `verdict`, `ajout`, `non_comptee`, `remplace_urls`…) : ils font échouer le pipeline si la valeur, le texte ou l'adresse attendus ne sont plus là.
    - Vie quotidienne : `pipeline/data/life-*.json` et `pipeline/life.py` (`OVR`, `VFLIP`).
    - Quiz : `pipeline/data/quiz_plain.json` et `pipeline/data/quiz_effets.json` (mesures : clé `candidat.mesure` ; propositions « Vie quotidienne » précises et reconfirmées : clé `candidat.thème.n`). Une proposition « Vie quotidienne » qui devient précise ou est reconfirmée sur l'école, la santé ou le logement reçoit son texte et ses deux explications.
    - Texte de méthode : `D.method` dans `pipeline/build.py` (METHODOLOGIE.md en est généré par `run.py`).
@@ -69,4 +69,4 @@ Si rien n'a changé, la PR ne contient que la mise à jour de `derniere_revue` e
 ```
 - `candidats` : liste vide pour un point général ; tous les candidats concernés pour une règle commune.
 - `mesure` : l'`id` de la mesure (ou une liste d'`id` quand le point vise plusieurs candidats), `life:<thème>` pour la vie quotidienne, ou `null`.
-- On ne supprime pas un point : on le passe en `resolu` ou `abandonne`, pour garder l'historique.
+- On ne supprime pas un point : on le passe en `resolu` ou `abandonne` et on le déplace dans `pipeline/data/suivi-archive.json`, pour garder l'historique. Un nouvel identifiant suit le plus grand des deux fichiers.

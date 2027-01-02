@@ -28,12 +28,12 @@ public/            le site, tel qu'il est servi (index.html autonome + data/prom
 functions/api/     fonctions Cloudflare Pages : report (signalements), reports (lecture admin)
 lib/               code partagé des fonctions
 pipeline/          la source de vérité
-  base.json        base fusionnée des programmes (avant corrections)
-  corrections.py   règles communes, corrections datées, totaux (simulation à 20 000 tirages), résumés
+  base.json        programmes et chiffrages, état consolidé au 2/01/2027
+  corrections.py   corrections datées postérieures, sondages, totaux (simulation à 20 000 tirages), résumés
   life.py          volet « vie quotidienne » : fusion, test « précis / intention », lecture commune des études
   build.py         méthode, historique, injection des données dans le gabarit
   template.html    l'app (HTML, CSS, JS sans dépendance)
-  data/            fichiers de travail par candidat, vie quotidienne, quiz, repères officiels
+  data/            vie quotidienne, quiz, sondages, repères officiels, registre de suivi
   run.py           lance tout et écrit public/
 tests/smoke.py     test de bout en bout (Playwright)
 ```
