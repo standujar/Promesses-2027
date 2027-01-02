@@ -1600,7 +1600,7 @@
         "url": "https://www.senat.fr/amendements/2026-2027/155/Amdt_I-672.html"
        }
       ],
-      "note": "Le simulateur montre la baisse par litre pour 2027 uniquement. La baisse de TVA sur les énergies est en revanche maintenue dans les cinq colonnes de la trajectoire."
+      "note": "Le tableau détaillé (p. 24) inscrit la baisse en 2027 seulement, mais la page 14 du même dossier la range avec la TVA parmi les « nouveaux droits durables » : le tableau, seul à donner un montant par année, est retenu ; une baisse durable est en borne basse. Le simulateur montre la baisse par litre de 2027."
      },
      "quiz_text": "Ramener pendant un an la taxe sur les carburants et le fioul à son niveau de 2017",
      "quiz_concret": "La première année, le litre d'essence, de gazole et de fioul coûte quelques centimes de moins.",
@@ -2579,10 +2579,10 @@
      "claude": {
       "id": "recherche",
       "central": -7.2,
-      "low": -10.8,
-      "high": -3.6,
-      "method": "camp",
-      "formula": "Colonne 2030 de la trajectoire : −7,2 Md€. Chiffre du camp, bornes ±50 %.",
+      "low": -7.2,
+      "high": -7.2,
+      "method": "enveloppe (camp)",
+      "formula": "Colonne 2030 de la trajectoire : −7,2 Md€. Une enveloppe vaut son montant.",
       "inputs": [
        {
         "label": "Ligne du contre-budget (2027)",
@@ -2822,10 +2822,10 @@
      "claude": {
       "id": "mesures-sectorielles",
       "central": -12,
-      "low": -18.0,
-      "high": -6.0,
-      "method": "camp",
-      "formula": "Colonne 2030 de la trajectoire : −12,0 Md€. Chiffre du camp, bornes ±50 %.",
+      "low": -12,
+      "high": -12,
+      "method": "enveloppe (camp)",
+      "formula": "Colonne 2030 de la trajectoire : −12,0 Md€. Une enveloppe vaut son montant.",
       "inputs": [
        {
         "label": "Ligne du contre-budget (2027)",
@@ -3665,10 +3665,10 @@
      "claude": {
       "id": "outre-mer",
       "central": -2.4,
-      "low": -3.6,
-      "high": -1.2,
-      "method": "camp",
-      "formula": "Colonne 2030 de la trajectoire : −2,4 Md€. Chiffre du camp, bornes ±50 %.",
+      "low": -2.4,
+      "high": -2.4,
+      "method": "enveloppe (camp)",
+      "formula": "Colonne 2030 de la trajectoire : −2,4 Md€. Une enveloppe vaut son montant.",
       "inputs": [
        {
         "label": "Proposition (27/11/2026)",
@@ -3952,8 +3952,8 @@
    },
    "claude_total": {
     "sum": -112.5,
-    "p10": -141.9,
-    "p90": -92.3,
+    "p10": -141.1,
+    "p90": -93.5,
     "realsum": -115.8,
     "missing": "économies de la réforme des retraites sans chiffrage pour 2030 (décote portée à 2,5 % par trimestre manquant dans la limite de 50 %, 160 trimestres au minimum pour liquider, trimestre validé à partir d'un mi-temps, 4 trimestres de chômage non cotisé au plus sur la carrière, majoration pour trois enfants portée à 12 % pour les mères et supprimée peu à peu pour les pères par une non-revalorisation, montant inchangé en euros courants et en baisse en euros constants, critères de pénibilité supprimés : 8,5 Md€ d'économies en 2032 selon le camp : plancher 5,8, décote 2,7), mesures de la réforme des retraites chiffrées par le camp pour 2032 sans chiffrage indépendant ni base officielle ouverte (majoration pour trois enfants réservée aux mères : 5 Md€ d'économies ; moitié des excédents de l'Unédic affectée aux retraites : 1,2 Md€ ; APA et ASPA suspendues au-delà de 3 000 € de pension : 9,7 Md€ avec l'Unédic selon Public Sénat ; surcote : 2 Md€ de coût ; quatre trimestres de chômage validables au plus sur la carrière : 5,2 Md€ d'économies selon le RN, AFP, 20/11/2026 ; solde « positif de 4,7 milliards d'euros » en 2032 selon le RN, recettes comprises), exonération de cotisations retraite et chômage pour qui continue de travailler avec tous ses droits et cumul emploi-retraite libéralisé (sans chiffrage, même lecture que Retailleau), réforme des politiques financées aujourd'hui par les prélèvements réaffectés à la capitalisation (aides au logement, Action Logement, formation professionnelle : paramètres non publiés), sortie du marché européen de l'électricité, taxe sur les rachats d'actions, coût du prêt à taux zéro « 100 % Rénov' » qui remplace MaPrimeRénov' (montant et conditions non publiés), recettes et économies du contre-budget sans chiffrage indépendant (chiffres du camp pour 2027) : impôt sur les sociétés assis sur le chiffre d'affaires 3,75, Autorité de la concurrence 1,2, dividendes d'EDF sur les exportations 3,7, économies sur le TURPE 2, économies sur la Sécurité sociale ≈ 20, droits de douane rendus 2,2, rationalisation de l'aide publique au développement et de l'action extérieure de l'État 2,1 (sans niveau publié), rebudgétisation des certificats d'économies d'énergie 8 (mécanisme non publié : sans effet sur le solde si les programmes passent au budget avec une recette équivalente, perte de TVA d'environ 0,9 Md€ si la charge disparaît des factures, même lecture que Retailleau et Zemmour) ; dépenses de moins de 1 Md€ (AAH au-dessus du seuil de pauvreté, permis gratuit pour les jeunes sans casier judiciaire : 0,7 Md€ par an selon le RN, Euronews, 17/11/2026), prime d'activité étudiante (débat TF1-LCI, 16/11/2026 : 20 % du salaire dans la limite de 200 € par mois, 30 % et 300 € pour les boursiers ; 0,6 Md€ en 2030 selon la trajectoire, nombre d'étudiants salariés et répartition de leurs salaires sans source officielle ouverte, non chiffrée), dispense d'impôt sur le revenu pour les entrepreneurs (public et durée non publiés), fonds souverain (opération financière), abrogation de la loi Hulot, lignes immigration du contre-budget sans chiffrage indépendant ni paramètre suffisant (chiffres du camp pour 2027) : suppression du visa pour soins 1, effets indirects sur la sécurité 0,5, départ des étrangers sans emploi 0,1, timbre sur les visas touristiques 0,1 ; taxe de 1 000 € par an à l'embauche d'un salarié extra-européen 1 et taxe de 14 % sur les transferts d'argent vers les pays tiers 1,9 (à l'étude), gel des tarifs et minima de l'accise sur le tabac et fin de leur indexation (lettre aux buralistes du 7/09/2026 ; paramètre précisé par l'amendement I-CF1011 du groupe RN au projet de budget 2027, 4/10/2026) : ≈ −0,1 Md€ en 2030, TVA comprise (jusqu'à −0,6 d'accise si toute l'accise suivait l'indexation), sous le seuil de 1 Md€, recentralisation de l'aide sociale à l'enfance et ministère de plein exercice (transfert de compétences, sans dépense nouvelle publiée) ; élargissement de l'accompagnement après 18 ans (jusqu'à 21 ans déjà de droit pour certains jeunes sans ressources ou soutien familial suffisants ; portée et coût de l'extension non établis), fin ou baisse de l'aide à l'Ukraine (« nous n'avons plus les moyens » d'une aide qui « nous a coûté, en engagement, 6 milliards d'euros par an » selon la candidate, 15/10/2026 ; aide financière maintenue six mois après l'élection puis arrêtée, rappelle franceinfo le 13/11/2026 ; niveau non publié, même lecture que la hausse de l'aide de Glucksmann, non chiffrable ; matériels livrés : 0,94 Md€ en 2025 selon le ministère des Armées), trains gratuits pour les 18-25 ans sur les places invendues de la SNCF (paramètres non publiés), postes publics non remplacés (nombre non publié par la candidate ; ≈ 201 000 d'ici 2032 selon un seul site citant un député RN : fourchette indicative dans la fiche), agences et opérateurs au-delà de la valeur commune (3,4 Md€ en 2027, chiffre du camp), imposition des « surprofits » des multinationales tirés des crises (message de la candidate du 29/10/2026 : ni taux, ni assiette, ni rendement publiés), fin des régularisations d'étrangers en situation irrégulière (« zéro régularisation », porte-parole de campagne, 28/10/2026 : effet sur les cotisations non chiffré, paramètres non publiés), fin des quotas de logements sociaux (article 55 de la loi SRU) : économie qui dépend d'une baisse supposée de la construction, non comptée, lignes du contre-budget 2027 sans chiffrage indépendant ni base officielle permettant le calcul (chiffres du camp pour 2027) : aides au logement plafonnées à 90 % du loyer 1,0 (répartition officielle des allocataires selon la part du loyer couverte non publiée), chèques apprentissage réservés aux étudiants avant la licence 1,6 (économie distincte de la hausse du chèque, limite de niveau à préciser), gestion des bons du Trésor à taux fixe 4,2, logement social, dont la fin de l'exonération de taxe foncière des bailleurs sociaux, 3,2, subventions aux associations « ne relevant pas de l'intérêt général » de l'État 2,0 et des collectivités 2,0 (critère redit par la candidate : « l'arrêt des subventions publiques aux associations politisées », tribune au Figaro du 18/11/2026 citée par franceinfo ; montant non redit), coût de la dette 1,3, parc immobilier de l'État 1,0 ; sans effet sur le solde public : écrêtement puis rebudgétisation de la TVA transférée aux collectivités 3,4 et hausse de la cotisation employeur de la fonction publique territoriale 1,0 (transferts entre administrations, même règle que la fraction de TVA aux communes de Retailleau), « retour de TVA lié à la baisse des dépenses contraintes » 2,6 (effet de bouclage, exclu par la méthode) ; plus-values immobilières exonérées après quinze ans de détention (lettre de la candidate aux professionnels de l'immobilier, 21/09/2026 : coût non publié, répartition officielle des plus-values par durée de détention non ouverte), priorité nationale dans la commande publique (franceinfo, 13/11/2026 : « La commande publique, c'est 200 milliards d'euros par an » selon la candidate ; mécanisme, seuil et part réservée non publiés ; même lecture que le « Buy European Act » de Glucksmann, achats publics encadrés par le droit de l'Union européenne), climatisation de toutes les écoles, des Ehpad et des hôpitaux (LCP, 15/11/2026 : calendrier et coût non publiés ; même lecture que la climatisation des lieux accueillant des personnes fragiles de Philippe), programme Outre-mer (27/11/2026) : aller-retour annuel vers l'Hexagone à un « prix de continuité », retour de dispositifs de défiscalisation « des lois Pons à la loi Girardin », commande publique réservée aux entreprises locales, ministère d'État des Outre-mer et du domaine maritime, base interarmées renforcée à Nouméa (coûts non publiés), services bancaires essentiels gratuits, droit au découvert de 200 €, comptes courants rémunérés, livret d'épargne populaire automatiquement proposé aux personnes éligibles et versement des prestations de Sécurité sociale le 1er du mois (8/12/2026, pas d'effet annuel établi sur le solde public), aide aux apprentis et à leurs employeurs (voir la fiche « Chèque apprentissage et alternance »), pompiers : 1,2 Md€ annoncés le 6/10/2026 ; le contre-budget 2027 prévoit de verser une part de la taxe sur les conventions d'assurance aux services d'incendie et de secours et de compenser la Sécurité sociale par l'État (dépense nouvelle non isolée des transferts entre administrations), Mayotte (13/12/2026) : hôpital pédiatrique avec urgences, port de pêche à M'tsapéré, frégate entre Mtsamboro et Anjouan, projet Carcas pour les déchets, gel des aides publiques aux Comores puis, si nécessaire, des transferts et avoirs (pas de montant supplémentaire isolable en 2030), « Revenir sur » la contribution pour les dégâts des émeutes (X, 29/12/2026, cité par Le JDD et Capital) : 0,8 % de la part dommages des primes d'assurance à partir du 1er janvier 2027, environ 0,4 Md€ par an selon Capital. Le sort de la garantie et du fonds géré par la Caisse centrale de réassurance n'est pas précisé ; effet net sur le solde public inconnu, trajectoire du 6 octobre, montants 2030 sans chiffrage indépendant ni paramètres suffisants (Md€) : 35 heures dans les collectivités 1,3, suppression des intercommunalités et métropoles 1,15, compétences locales 1,9, autoroutes 4,4, audiovisuel 3,5, prélèvement de TVA à la source au-delà du gain déjà compté sur la fraude (15 annoncés), impôt sur les sociétés assis sur le chiffre d’affaires 6,35, agences au-delà de la valeur commune (8,8 annoncés). Suppression des taxes à faible rendement : 0 en 2030, objectif de 100 000 logements sociaux par an (19/11/2026, niveau et non supplément ; dépense nouvelle non publiée)",
     "n": 32,

@@ -7083,13 +7083,16 @@ for mid, libelle, montant, ancien in (
     ('demi_part_veufs', 'Demi-part des veuves et veufs', 1, (-1, -1.5, -.5)),
 ):
     m = M('le-pen', mid)
-    k = _val91('le-pen', mid, ancien, -montant, -round(montant * 1.5, 2), -round(montant / 2, 2))
+    # Une enveloppe de crédits vaut son montant (même règle que les enveloppes de Mélenchon et de Glucksmann).
+    enveloppe = mid in ('recherche', 'mesures-sectorielles', 'outre-mer')
+    bas, haut = (montant, montant) if enveloppe else (round(montant * 1.5, 2), round(montant / 2, 2))
+    k = _val91('le-pen', mid, ancien, -montant, -bas, -haut)
     assert k['method'] in ('camp', 'enveloppe (camp)')
-    k['method'] = 'camp'
+    k['method'] = 'enveloppe (camp)' if enveloppe else 'camp'
     repere = {'recherche': 'Enveloppe annoncée', 'mesures-sectorielles': 'Enveloppe annoncée', 'outre-mer': 'objectif à fin de mandat',
               'demi_part_veufs': 'Ligne de 1,0'}.get(mid, 'Seul chiffrage')
     _texte91(k, 'formula', repere,
-             f"Colonne 2030 de la trajectoire : −{_fr(montant)} Md€. Chiffre du camp, bornes ±50 %.")
+             f"Colonne 2030 de la trajectoire : −{_fr(montant)} Md€. " + ('Une enveloppe vaut son montant.' if enveloppe else 'Chiffre du camp, bornes ±50 %.'))
     _texte91(m, 'claimed', '2032' if mid == 'outre-mer' else 'contre-budget', f"{_fr(montant)} Md€ en 2030 (trajectoire du 6/10/2026)")
     m['claimed_md'] = -montant
     m['estimates'].append(ZE(rns91, rn91, f"{libelle} : {_fr(montant)} Md€ en 2030", -montant, -montant))
@@ -7106,7 +7109,7 @@ _r61('le-pen', 'prisons', 'note', [('Calendrier non publié (le camp inscrit 1,0
 _r61('le-pen', 'pret-3e-enfant', 'formula', [('1,6, année 2027', '3,43 en 2030')])
 k = _val91('le-pen', 'ticpe', (-2, -3.6, -1.8), 0, -2, 0)
 _texte91(k, 'formula', '2,07 × 37 %', '3,9 Md€ en 2027 puis zéro chaque année, donc 0 en 2030. Si la baisse était prolongée : 2,07 Md€ d’accise aux volumes de 2025 + 0,07 de TVA (63 % × 5,5 %) − 0,15 d’impôt sur les sociétés récupéré (37 % × 20 %) ≈ −2,0 Md€.')
-_texte91(k, 'note', 'Le RN inscrit', 'Le simulateur montre la baisse par litre pour 2027 uniquement. La baisse de TVA sur les énergies est en revanche maintenue dans les cinq colonnes de la trajectoire.')
+_texte91(k, 'note', 'Le RN inscrit', 'Le tableau détaillé (p. 24) inscrit la baisse en 2027 seulement, mais la page 14 du même dossier la range avec la TVA parmi les « nouveaux droits durables » : le tableau, seul à donner un montant par année, est retenu ; une baisse durable est en borne basse. Le simulateur montre la baisse par litre de 2027.')
 k['inputs'].append(_src91('Durée de la baisse', 'Un an, en 2027', 'Sénat, amendement I-672 au PLF 2027, objet', 'https://www.senat.fr/amendements/2026-2027/155/Amdt_I-672.html'))
 _r61('le-pen', 'ticpe', 'proposal', [('Ramener la taxe', 'Ramener en 2027 la taxe')], M('le-pen', 'ticpe'))
 _r61('le-pen', 'ticpe', 'note', [('Taxe sur les carburants ramenée', 'Taxe sur les carburants en 2027 seulement, ramenée')], C['le-pen']['sim']['accise_carburant'])

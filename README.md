@@ -9,7 +9,7 @@ Données à jour au 2 janvier 2027 : 8 candidats, 212 mesures.
 
 | Candidat | Parti | Mesures chiffrées | Effet sur le déficit en 2030 (Md€/an) | Fourchette à 80 % |
 | --- | --- | --- | --- | --- |
-| Marine Le Pen | RN | 32 | −112,5 | −141,9 à −92,3 |
+| Marine Le Pen | RN | 32 | −112,5 | −141,1 à −93,5 |
 | Jean-Luc Mélenchon | LFI | 38 | −271,0 | −300,3 à −226,4 |
 | David Lisnard | Nouvelle Énergie | 16 | −80,5 | −93,9 à −73,5 |
 | Raphaël Glucksmann | PS-Place publique | 9 | −97,6 | −121,9 à −77,5 |

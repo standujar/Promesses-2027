@@ -8203,6 +8203,7 @@
     "philippe",
     "zemmour",
     "lisnard",
+    "glucksmann",
     "retailleau"
    ],
    "mesure": [
@@ -8211,10 +8212,11 @@
     "cotisations",
     "impots",
     "foncier",
+    "heritages",
     "menages"
    ],
    "sujet": "Baisses de prélèvements contre économies : quelle règle commune pour une contrepartie non identifiée ?",
-   "detail": "Décision du porteur requise. Philippe : production 0 contre −40 sans aides retirées ; Zemmour : IR et IS −2,9 contre −30,9 sans niches ; Lisnard : cotisations 0 hors CSG contre −74,8 de plus (sur la base du rapprochement), production −4,5 contre −30,2, foncier non chiffrable contre environ −15,8. Retailleau : baisses de cotisations déjà comptées à −12,0 et −13,35 malgré le gage annoncé. Aucune de ces fiches modifiée. Distinguer une réforme indivisible d’une baisse financée par une simple enveloppe.",
+   "detail": "Décision du porteur requise. Philippe : production 0 contre −40 sans aides retirées ; Zemmour : IR et IS −2,9 contre −30,9 sans niches ; Lisnard : cotisations 0 hors CSG contre −74,8 de plus (sur la base du rapprochement), production −4,5 contre −30,2, foncier non chiffrable contre environ −15,8. Retailleau : baisses de cotisations déjà comptées à −12,0 et −13,35 malgré le gage annoncé. Aucune de ces fiches modifiée. Glucksmann : la recette sur les héritages (15 annoncés, taux non publiés), qui finance la baisse de CSG, n’est plus comptée depuis la revue 91 : la lecture stricte lui est donc déjà appliquée, solde −97,6 ; si ses 15 étaient crédités comme les 28 de Zemmour, −82,6. La décision doit valoir aussi pour lui, dans un sens ou dans l’autre. Distinguer une réforme indivisible d’une baisse financée par une simple enveloppe.",
    "echeance": "2027-01-31",
    "statut": "ouvert",
    "cree": "2027-01-02",
@@ -8610,6 +8612,21 @@
    "mesure": "mesures-sectorielles",
    "sujet": "Ventilation des mesures sectorielles et des dépenses familiales",
    "detail": "12 Md€ en 2030 sans détail des secteurs et 5,3 pour les familles de travailleurs sur une ligne distincte. Vérifier les recoupements avec les fiches existantes dès publication des critères.",
+   "echeance": "2027-01-31",
+   "statut": "ouvert",
+   "cree": "2027-01-02",
+   "maj": "2027-01-02",
+   "resolution": null
+  },
+  {
+   "id": "S517",
+   "type": "a_verifier",
+   "candidats": [
+    "le-pen"
+   ],
+   "mesure": "ticpe",
+   "sujet": "Carburants : baisse d’un an ou durable",
+   "detail": "Dossier de presse du 6/10/2026 : p. 24, « Retour de la TICPE au niveau de 2017 » 3,90 en 2027 puis 0 chaque année ; p. 14, « TVA et TICPE Macron sur les énergies » parmi les « nouveaux droits durables » (16,0 = 12,2 + 3,9). Amendement I-672 du Sénat : un an. Retenu : le tableau, 0 en 2030, borne basse −2,0. Chercher une déclaration de la candidate sur la durée ; si la baisse est durable, revenir à −2,0 et mettre à jour le quiz et le simulateur.",
    "echeance": "2027-01-31",
    "statut": "ouvert",
    "cree": "2027-01-02",
