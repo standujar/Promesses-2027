@@ -14,11 +14,17 @@ def M(cid, mid): return next(m for m in C[cid]['measures'] if m['id'] == mid)
 
 def _nb(s): return s.replace('\xa0', ' ').replace('\u202f', ' ')
 
-def val(cid, mid, ancien, central, low, high):
-    """Change le chiffrage (central, bas, haut) d'une mesure ; renvoie son bloc de calcul."""
+def val(cid, mid, ancien, central, low, high, methode=None):
+    """Change le chiffrage (central, bas, haut) d'une mesure ; renvoie son bloc de calcul.
+    Une fiche non chiffrable qui reçoit un chiffre entre dans le total : préciser alors sa méthode ('ascendant', 'camp'…)."""
     k = M(cid, mid)['claude']
     assert (k['central'], k['low'], k['high']) == ancien and low <= central <= high, (cid, mid)
     k.update(central=central, low=low, high=high)
+    if methode: k['method'] = methode
+    if (central, low, high) != (0, 0, 0):
+        assert k['method'] != 'nc', f"{cid}.{mid} : préciser la méthode du chiffrage"
+        assert not k.get('exclude'), f"{cid}.{mid} : hors total (doublon) ; retirer « exclude » avant de chiffrer"
+        k.pop('nc', None)
     return k
 
 def texte(objet, champ, *paires):
