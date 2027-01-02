@@ -110,10 +110,10 @@ OVR.update({
 })
 # S117 (29/10) : une même proposition n'est affichée que dans un thème, le plus précis (énergie et nucléaire : « environnement »)
 # --- review 23 : « casseur-payeur » et propositions oubliées (29/10/2026) ; registre S097 à S119
-# Au plus 5 propositions par thème (décision du porteur du 29/10, la même pour tous). Règle d'ordre quand un thème dépasse cinq propositions :
-# d'abord celles de 2026 (les non reconfirmées passent après), parmi elles les précises avant les intentions, puis les plus récentes ;
-# à égalité ou à date inconnue, l'ordre déjà affiché est gardé (une page de programme mise à jour n'est pas une nouvelle annonce).
-# Une proposition remplacée par sa version précise (ou celle du programme) n'est pas gardée en double. Ce qui reste hors affichage : registre S106.
+# Au plus 5 propositions par thème. Règle stable du 2/01/2027 (S106) : une précise de 2026 reste, même si une annonce est plus récente.
+# Seules des précises de 2026 complètent un thème et remplacent les non reconfirmées (intentions d’abord), puis les intentions de 2026.
+# Date de l’annonce, puis ordre du document pour départager les entrantes ; pas de doublon, même dans un autre thème, ni de simple détail.
+# Une version précise remplace sa version antérieure. Le statut affiché ne change que sur source de 2026. Hors affichage : registre S106.
 # Les listes ci-dessous remplacent celles de data/life-*.json pour ces thèmes (même forme que norm_prop : text, verifiable, old).
 # texte raccourci le 29/10 pour tous, même contenu (décision du porteur ; avant : « l'auteur et les parents d'un mineur doivent déjà réparer ;
 # recours de l'État (2019) jamais utilisé ; dégâts à sa charge : 4,1 M€ par an en moyenne ; effet dissuasif non évalué »)
@@ -2009,7 +2009,7 @@ _so('attal', 'logement', add=[_s("attalpresident.fr, mesure « Loi de programmat
 # accord nommé et ce qui y change) est précis ; un objectif, une orientation ou une création sans paramètre (plan, pôle, fonds) reste une intention.
 # Chaque entrée doit servir (merge échoue sinon) : review 34, entrées des propositions retirées ou réécrites ôtées (blocage des réseaux sociaux
 # et contrôle du Conseil constitutionnel, déjà hors affichage ; FED-EDIP-SAFE, contribution à l'UE de Retailleau : S106 ; pays sûrs : texte réécrit).
-VFLIP = {'Assistant médical fondé sur l': False, 'Police de proximité modernisée': False, "Fonds national d'acquisition foncière": False,
+VFLIP = {"Fonds national d'acquisition foncière": False,
          "commandement intégré de l'OTAN": True, "Sortir de l'OTAN": True,
          "Supprimer le droit de veto au sein de l'UE": True, "Aucune intervention militaire sans mandat de l'ONU": True,
          "Accord UE-Mercosur : en exclure l'élevage": True}
@@ -2251,6 +2251,196 @@ MEDIAS += ('legrandcontinent.eu',)
 _so('lisnard', 'libertes', add=[_s('Le Grand Continent, entretien de David Lisnard (28/12/2026)',
     'https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/')])
 
+# --- review 91 : Vie quotidienne, sélection stable pour les huit (2/01/2027) ; S106, S476, S480, S481
+# Les textes fournis sont les propositions précises de 2026 retenues après contrôle des sources et des doublons,
+# par date d’annonce décroissante puis dans l’ordre du document. Corriger d’abord sur place les versions reconfirmées.
+def _precision(p, vus=None):
+    for extrait, precise in VFLIP.items():
+        if extrait in p['text']:
+            p['verifiable'] = precise
+            if vus is not None: vus.add(extrait)
+
+def _places(cid, th, textes, sources):
+    ps = _cur(cid, th)
+    # Même statut de départ que sur le site, y compris les corrections de VFLIP appliquées à la fusion.
+    for p in ps: _precision(p)
+    faibles = [i for i, p in enumerate(ps) if p['old'] or not p['verifiable']]
+    # À statut égal, conserver en priorité celles affichées en premier.
+    faibles.sort(key=lambda i: (not ps[i]['old'], ps[i]['verifiable'], -i))
+    sorties = max(0, len(ps) + len(textes) - 5)
+    assert sorties <= len(faibles), (cid, th, 'une proposition précise de 2026 ne peut pas sortir')
+    # Conserver les positions des autres propositions, notamment les renvois du quiz.
+    for i, texte in zip(sorted(faibles[:sorties]), textes): ps[i] = _p(texte)
+    ps.extend(_p(t) for t in textes[sorties:])
+    ps.sort(key=lambda p: (p['old'], not p['verifiable']))
+    _put(cid, th, ps)
+    _so(cid, th, add=sources)
+
+_BOUENI = _s('Marine Le Pen, discours de Bouéni à Mayotte (13/12)', 'https://marinelepen.com/actualites/discours-de-marine-a')
+_LYON = _s('Nouvelle Énergie, meeting de Lyon du 13 décembre (compte rendu du 18/12/2026)', 'https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/')
+_LISNARD_GC = _s('Le Grand Continent, entretien de David Lisnard (28/12/2026)', 'https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/')
+_PLAN_SEPT = _s('budget2027.fr, plan de 140 Md€ repris par le candidat (17/09) (copie archivée)', BUDGET_ZEMMOUR_ARCHIVE)
+_CARNET = _s('Éric Zemmour, carnet de Noël (décembre 2026)', 'https://www.ericzemmour.fr/noel')
+_PLAN_DEC = _s('budget2027.fr, plan de Sarah Knafo repris dans le carnet de Noël (décembre 2026, copie archivée)', 'https://web.archive.org/web/20270101231335/https://www.budget2027.fr/')
+MEDIAS += ('zinfos974.com', 'infooutremer.fr')
+# Résumés écrits sur la chaîne de la candidate, pas les transcriptions automatiques ; comptes et copies précis.
+OFFICIEL_U['le-pen'] = ('https://www.youtube.com/watch?v=fR3PVXB6m94', 'https://www.youtube.com/watch?v=Re2w_SvGyKk')
+OFFICIEL_U['melenchon'] = ('https://web.archive.org/web/20261212223411id_/https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf',)
+OFFICIEL_U['zemmour'] += ('https://t.me/EricZemmourOfficiel/', _PLAN_DEC['url'])
+
+_places('le-pen', 'sante', [
+    'Créer un deuxième pôle hospitalier à Mayotte et moderniser le centre hospitalier existant',
+    'Remplacer l’aide médicale de l’État par une aide médicale d’urgence',
+    'Supprimer le visa pour soins',
+    'Réduire de 10 % en cinq ans les postes administratifs des hôpitaux publics, à raison de 2 % par an'], [
+    _BOUENI, CB_RN])
+_txt('le-pen', 'ecole', 'Uniforme obligatoire du primaire à la troisième',
+     "Tenue unique obligatoire à l'école", v=True, o=False)
+_places('le-pen', 'ecole', [
+    'Verser un chèque d’apprentissage ou d’alternance de 230 à 330 € par mois selon l’âge et autant à l’entreprise'], [
+    _s('Jordan Bardella, discours d’Orléans (25/10)', 'https://marinelepen.com/actualites/discours-de-jordan-bardella-a-orleans'),
+    _s('Marine Le Pen, discours aux Jeunes Bleu Marine, résumé de sa chaîne officielle (2/12)', 'https://www.youtube.com/watch?v=fR3PVXB6m94'),
+    _s('Groupe RN, « La France entreprend », p. 12 (livret non daté)', 'https://rassemblementnational.fr/documents/WEB-GRN-LIVRET-ENTREPRISE.pdf')])
+_places('le-pen', 'environnement', [
+    'Supprimer par ordonnance ou décret les normes françaises d’environnement et de santé plus strictes que le minimum européen'], [
+    _s('Zinfos974, Marine Le Pen face aux agriculteurs réunionnais (16/12)', 'https://www.zinfos974.com/face-aux-agriculteurs-reunionnais-marine-le-pen-sen-prend-a-lecologisme-radical/')])
+_places('le-pen', 'logement', [
+    'Rétablir l’eau courante partout à Mayotte en dix-huit mois par une loi d’urgence'], [
+    _s('Marine Le Pen sur Kwezi TV, résumé de sa chaîne officielle (14/12)', 'https://www.youtube.com/watch?v=Re2w_SvGyKk'),
+    _s('Mayotte La 1ère, meeting de Marine Le Pen à Bouéni (13/12)', 'https://la1ere.franceinfo.fr/mayotte/fregate-en-mer-fin-du-droit-du-sol-plus-de-crise-de-l-eau-dans-18-mois-les-annonces-de-marine-le-pen-lors-de-son-meeting-a-boueni-1767023.html')])
+_places('le-pen', 'libertes', [
+    'Supprimer les subventions aux associations jugées engagées politiquement et les réorienter vers les associations de quartier'], [
+    _s('Info Outre-mer, entretien de Marine Le Pen à Réunion La 1ère (15/12)', 'https://infooutremer.fr/marine-le-pen-a-la-reunion-vie-chere-fiscalite-immigration-et-transports-au-coeur-de-ses-propositions')])
+_places('le-pen', 'rayonnement', [
+    'Suspendre les aides françaises aux Comores si elles ne coopèrent pas aux contrôles et aux réadmissions'], [
+    _BOUENI])
+
+_places('melenchon', 'rayonnement', [
+    'Faire prévaloir une décision du vote populaire en cas de contradiction avec une règle européenne',
+    'Ratifier la convention 169 de l’OIT sur les peuples autochtones'], [
+    _s('Le Grand Continent, entretien de Jean-Luc Mélenchon (21/12)', 'https://legrandcontinent.eu/fr/2026/12/21/comment-jean-luc-melenchon-veut-presider-la-france-entretien-exclusif/'),
+    _s('Mélenchon 2027, plan Outre-mer du 11/12 (copie archivée le 12/12)', 'https://web.archive.org/web/20261212223411id_/https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf')])
+
+_places('lisnard', 'sante', [
+    'Accès direct aux spécialistes, infirmiers en pratique avancée et kinésithérapeutes sans réduction du remboursement'], [
+    _LYON,
+    _s('Nouvelle Énergie, Livret Santé (6/05)', 'https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/05/Livret-Sante-Nouvelle-Energie.pdf')])
+_places('lisnard', 'environnement', [
+    'Supprimer la part revenant à l’État de l’accise sur l’électricité'], [
+    _LYON])
+_places('lisnard', 'logement', [
+    'Faire peser sur l’occupant sans titre et non le propriétaire la charge de la preuve en cas de squat',
+    'Rétablir un impôt résidentiel, exonérer les ménages modestes et ne faire payer aux propriétaires occupants que la différence avec la taxe foncière',
+    'Remplacer l’IFI et les droits de mutation par une taxe foncière sur la valeur réelle des biens, à taux abaissés et plafonnés par la loi'], [
+    _LISNARD_GC,
+    _s('LCP, propositions de David Lisnard à Lyon (14/12)', 'https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793'),
+    _s('Capital, David Lisnard et l’impôt résidentiel (24/12)', 'https://www.capital.fr/immobilier/des-gros-hypocrites-accuse-de-retablir-la-taxe-d-habitation-david-lisnard-detaille-son-impot-residentiel-1532880'),
+    _s('Capital, David Lisnard et la fiscalité foncière (29/12)', 'https://www.capital.fr/immobilier/frais-de-notaire-david-lisnard-veut-supprimer-les-droits-de-mutation-ce-qu-il-promet-aussi-aux-proprietaires-1532938'),
+    _s('Nouvelle Énergie, « Changer de logiciel fiscal » (16/04)', 'https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/')])
+_places('lisnard', 'social', [
+    'Accueillir 20 000 enfants handicapés supplémentaires dans des structures spécialisées sur le quinquennat'], [
+    _s('Nouvelle Énergie, entretien de David Lisnard à Valeurs actuelles (18/12)', 'https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/')])
+_txt('lisnard', 'rayonnement', 'Hausser le budget des armées, combat aérien souverain autour du Rafale F5',
+     "Porter l'effort de défense à 3 % du PIB en trois ans", v=True, o=False)
+_places('lisnard', 'rayonnement', [
+    'Inscrire une charte de l’immigration dans le préambule de la Constitution pour autoriser des quotas et modifier le regroupement familial'], [
+    _LYON, _LISNARD_GC])
+
+_places('glucksmann', 'securite', [
+    'Investir un milliard d’euros dans la sécurité civile dès juin 2027 contre les incendies et les canicules'], [
+    G_LIVRET])
+_places('glucksmann', 'ecole', [
+    'Augmenter tous les enseignants d’au moins 10 %, jusqu’à 25 % en milieu de carrière, notamment en primaire',
+    'Ne supprimer aucun poste et réduire le nombre d’élèves par classe, d’abord en primaire'], [
+    _CN, FI_GL])
+_places('glucksmann', 'environnement', [
+    'Passer des contrats avec les régions pour au moins doubler les capacités de production d’énergie renouvelable d’ici 2035'], [
+    _CN, G_LIVRET])
+_places('glucksmann', 'logement', [
+    'Proposer un million de pompes à chaleur à 1 € par jour, en priorité aux logements chauffés au fioul ou au gaz ou exposés aux fortes chaleurs'], [
+    _CN, G_LIVRET])
+_places('glucksmann', 'rayonnement', [
+    'Instaurer un service civique obligatoire de dix mois pour les jeunes Français, avec un volet militaire volontaire',
+    'Imposer des clauses de réciprocité sur les normes sociales, sanitaires et environnementales dans les accords commerciaux',
+    'Créer un dispositif européen pour imposer en quelques jours quotas et droits de douane en cas de surcapacités industrielles'], [
+    _CN,
+    _s('Public Sénat, propositions Glucksmann', 'https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann'),
+    _s('LCP, premières lignes du programme', 'https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme'),
+    G_LIVRET,
+    _s('Le Grand Continent, Raphaël Glucksmann et les surcapacités industrielles (6/10)', 'https://legrandcontinent.eu/fr/2026/10/06/quelle-geopolitique-pour-la-primaire-socialiste/')])
+
+_places('philippe', 'ecole', [
+    'Créer un statut d’école publique autonome pour les établissements volontaires'], [
+    _s("Site de campagne d'Édouard Philippe, programme « École » (12/11)", 'https://www.edouardphilippe.fr/programme/ecole'),
+    _s('Sud Radio avec AFP, extraits du Pari de la vérité (9/12/2026)', 'https://www.sudradio.fr/societe/presidentielle-edouard-philippe-le-pari-de-la-verite-livre-pour-rebondir')])
+_places('philippe', 'environnement', [
+    'Exclure l’industrie de l’objectif de zéro artificialisation nette'], [
+    _s('Édouard Philippe devant France Industrie (2/12)', 'https://www.edouardphilippe.fr/actualites/devant-france-industrie-edouard-philippe-veut-redonner-aux-industriels-un-cadre-stable-et-favorable')])
+
+_txt('attal', 'sante', 'Élargir les compétences des pharmaciens et autres soignants non médecins',
+     'Confier aux infirmiers, pharmaciens et kinésithérapeutes le renouvellement d’ordonnances, certaines prescriptions d’antibiotiques et le traitement des affections bénignes', v=True, o=False)
+_places('attal', 'sante', [
+    'Porter le nombre d’assistants médicaux à plus de 20 000',
+    'Affecter 3 000 docteurs juniors aux territoires où les médecins manquent'], [
+    _s('Attal Président, lettre de Jean-François Rousset aux médecins et soignants (20/12)', 'https://attalpresident.fr/actualites/jean-francois-rousset-lettre-medecins-soignants')])
+_places('attal', 'logement', [
+    'Créer une Banque nationale pour le logement qui achèterait avec les ménages jusqu’à la moitié de leur logement'], [
+    _s('Attal Président, Banque nationale pour le logement (31/12)', 'https://attalpresident.fr/actualites/gabriel-attal-video-resolutions-devenir-proprietaire')])
+
+_places('zemmour', 'sante', [
+    'Exonérer d’impôt les revenus d’activité des médecins retraités qui reprennent le travail',
+    'Autoriser les pharmaciens et les infirmiers à traiter les petites affections',
+    'Supprimer les agences régionales de santé (ARS)'], [
+    _s('Le JDD, entretien d’Éric Zemmour (15/11)', 'https://www.lejdd.fr/politique/eric-zemmour-au-jdd-tout-faire-pour-que-notre-avenir-soit-francais-188724'),
+    FI_ZE,
+    _PLAN_SEPT])
+_txt('zemmour', 'ecole', "Retour à la dictée, au calcul mental et à la récitation ; autonomie des chefs d'établissement ; concurrence entre public et privé",
+     '75 % du temps en primaire consacré au français et aux mathématiques ; méthode syllabique, dictée et calcul mental chaque jour', v=True, o=False)
+_rem('zemmour', 'ecole', "Plus d'heures de français et de mathématiques")  # fusion avec la dictée
+_places('zemmour', 'ecole', [
+    'Doubler le nombre d’élèves en CAP en cinq ans'], [
+    _CARNET])
+_txt('zemmour', 'environnement', 'Abroger le marché carbone européen sur les carburants et le chauffage (SEQE 2) avant 2028', o=False)
+_txt('zemmour', 'environnement', 'Renégocier le calendrier européen de fin des voitures thermiques neuves en 2035',
+     "Abroger l'interdiction de vendre des voitures thermiques neuves dès 2035", v=True, o=False)
+_places('zemmour', 'environnement', [
+    'Baisser d’un tiers l’accise sur les carburants pour les ménages et les entreprises'], [
+    _s('Éric Zemmour, pétition sur les carburants, canal officiel (17/09)', 'https://t.me/EricZemmourOfficiel/7784'),
+    _s('Éric Zemmour, voitures thermiques, canal officiel (14/10)', 'https://t.me/EricZemmourOfficiel/7863'),
+    _CARNET])
+_places('zemmour', 'logement', [
+    'Mettre fin à la politique de la ville',
+    'Supprimer MaPrimeRénov’',
+    'Supprimer l’Agence nationale de l’habitat (Anah)',
+    'Exclure les étrangers en situation irrégulière de l’hébergement d’urgence'], [
+    _CARNET, _PLAN_DEC, _PLAN_SEPT])
+_places('zemmour', 'economie', [
+    'Réduire les dépenses publiques de 280 Md€ par an et les impôts de 140 Md€ ; viser un excédent de 0,7 % en 2032',
+    'Supprimer la CSG sur les revenus d’activité des salariés, fonctionnaires et indépendants',
+    'Supprimer les droits de succession entre parents et enfants',
+    'Supprimer l’impôt sur la fortune immobilière (IFI)'], [
+    _CARNET, _PLAN_DEC])
+_txt('zemmour', 'social', 'Doubler le plafond du quotient familial, allocations familiales universelles',
+     'Doubler le plafond du quotient familial', o=True)
+_places('zemmour', 'social', [
+    'Rétablir les allocations familiales pour toutes les familles, sans condition de ressources'], [
+    _s('Éric Zemmour, allocations familiales, canal officiel (12/11)', 'https://t.me/EricZemmourOfficiel/7998')])
+_txt('zemmour', 'rayonnement', 'Défense à 70 Md€ par an en 2030',
+     'Augmenter le budget de la défense de 16 Md€ par an en 2032', v=True, o=False)
+_places('zemmour', 'rayonnement', [
+    'Ramener à 25 000 par an le nombre d’entrées d’étrangers en France et contrôler les frontières',
+    'Réduire de deux millions le nombre d’étrangers en France sur le quinquennat',
+    'Limiter à quelques milliers les visas familiaux et étudiants au total, sans préciser la part de chacun'], [
+    _PLAN_DEC, _CARNET])
+
+_places('retailleau', 'sante', [
+    'Rembourser une thérapie préventive confidentielle pour les personnes attirées par les enfants, via 27 centres spécialisés, avec évaluation indépendante',
+    'Rendre obligatoire la prise en compte des risques de violences sexuelles sur enfants par la protection maternelle et infantile',
+    'Après la fin d’activité ou un départ, maintenir l’assurance maladie des étrangers au prorata de la durée de cotisation, dans la limite d’un plafond'], [
+    _s('Bruno Retailleau, prévenir le passage à l’acte pédocriminel (15/12)', 'https://www.avecretailleau.fr/projet/mesure/prevenir-le-passage-a-l-acte-pedocriminel'),
+    _s('Bruno Retailleau, « Protéger nos enfants » (14/12)', 'https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf'),
+    R_LIV])
+
 CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'attal': 'attalpresident.fr', 'lisnard': 'lisnard.cards'}
 
 def merge(D):
@@ -2285,9 +2475,8 @@ def merge(D):
                     th['sources'] += [s for s in o.get('add', []) if s['url'] not in {x['url'] for x in th['sources']}]
                 # test « précis » appliqué après les réécritures (review 32) : toutes les propositions affichées
                 th['proposals'] = [dict(p) for p in th['proposals']]
-                for p in th['proposals']:
-                    for k0, v0 in VFLIP.items():
-                        if k0 in p['text']: p['verifiable'] = v0; vused.add(k0)
+                assert len(th['proposals']) <= 5, (cid, th['theme'], 'plus de cinq propositions')
+                for p in th['proposals']: _precision(p, vused)
                 olds = [d for d in ORIG if any(d in x['url'] for x in th['sources'])]
                 if olds:
                     used.update(olds)
