@@ -1,5 +1,5 @@
 """Fusionne la dimension « vie quotidienne » dans D (D.life, D.baseline).
-Entrées : data/life-a.json, data/life-b.json, data/life-eco.json, data/life-social.json, data/baseline.json, data/evidence_levels.json,
+Entrées : data/life-a.json, data/life-b.json, data/life-eco.json, data/life-social.json, data/baseline.json,
 data/life-attribution.json (pour chaque proposition affichée, les sources qui parlent pour le candidat : contrôle du bloc « review 34 »)
 Même test « vérifiable » appliqué à toutes les propositions, quel que soit le candidat."""
 import json, re, os
@@ -2450,7 +2450,6 @@ CAMP = {'melenchon': 'melenchon2027.fr', 'philippe': 'edouardphilippe.fr', 'atta
 def merge(D):
     parts = [f for f in ('life-a.json', 'life-b.json', 'life-eco.json', 'life-social.json') if os.path.exists(os.path.join(H, 'data', f))]
     if not parts: return D
-    ev = J('evidence_levels.json') if os.path.exists(os.path.join(H, 'data', 'evidence_levels.json')) else {}
     WEAKD[:] = D.get('weak_domains', [])
     # étiquetage des sites faibles (la Vie quotidienne peut ne plus en citer aucun : le mécanisme est vérifié ici, review 34)
     assert (NOFF('https://votons-2027.fr/x', 'x'), NOFF('https://www.wikiglucksmann.fr/x', 'x'), NOFF('https://www.franceinfo.fr/x', 'x'), NOFF('https://votons-2027.fr/x', 'x (agrégateur)')) \
@@ -2463,13 +2462,12 @@ def merge(D):
                 th['proposals'] = [norm_prop(p) for p in th.get('proposals', []) if (p['text'] if isinstance(p, dict) else p).strip()]
                 th['evidence'] = html.unescape(th.get('evidence') or '')
                 if th.get('indicator'): th['indicator'] = html.unescape(th['indicator'])
-                lvl = ev.get(cid, {}).get(th['theme']) or th.get('evidence_level')
+                lvl = th.get('evidence_level')
                 if lvl not in ('prouvee', 'mitigee', 'non_demontree', 'pas_d_etude'): lvl = None
                 if not th['proposals']: lvl = None
                 th['evidence_level'] = lvl
                 th['sources'] = [dict(s, label=html.unescape(s.get('label', '')) + NOFF(s.get('url',''), s.get('label',''))) for s in th.get('sources', []) if s.get('url', '').startswith('http')]
                 # pas de site d'un camp rival comme source d'un candidat
-                own = {d for k, d in CAMP.items() if k == cid}
                 keep = [x for x in th['sources'] if not any(d in x['url'] for k, d in CAMP.items() if k != cid)]
                 if keep: th['sources'] = keep
                 o = OVR.get((cid, th['theme']))
