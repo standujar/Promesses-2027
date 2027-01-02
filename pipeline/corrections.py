@@ -132,7 +132,6 @@ m=M('lisnard','allocation'); m['proposal']="Allocation sociale unique plafonnée
 m=M('lisnard','ame'); m['verdict']='bloque'; m['proposal']="AME remplacée par une aide d'urgence ; titres de séjour divisés par 8 ; aides non contributives réservées aux résidents de plus de 5 ans."
 m['obstacle']="Chemin : révision de la Constitution (égalité devant les aides, censurée en 2024) et renégociation de la CEDH et du droit de l'UE."
 k=M('le-pen','immigration')['claude']; k.update(central=8.3,low=2.6,high=15,formula="Si la mesure passe : allocations familiales 3,8 + RSA 2,6 + asile 1,2 + AME 0,7 = 8,3 Md€ (Montaigne) ; borne basse 2,6 (variante restreinte), haute 15 (montant 2027 du RN)",note="Même règle que pour Zemmour : comptée si elle passe ; bloquée en l'état du droit (voir le total « si les révisions sont bloquées »)")
-k=M('lisnard','cotisations')['claude']; k['formula']=k['formula'].replace('.',',',1) if False else k['formula']
 ORD=['le-pen','melenchon','glucksmann','philippe','retailleau','attal','lisnard','zemmour']
 D['candidates'].sort(key=lambda c:ORD.index(c['id']))
 # --- simulateur : cohérence avec le chiffrage
@@ -1896,8 +1895,7 @@ LV='https://melenchon2027.fr/programme/livre/'
 LV_SECU1=LV+'mettre-en-securite-sociale/chapitre1'; LV_SECU2=LV+'mettre-en-securite-sociale/chapitre2'; LV_SECU3=LV+'mettre-en-securite-sociale/chapitre3'; LV_SECU4=LV+'mettre-en-securite-sociale/chapitre4'
 LV_ECO2=LV+'une-economie-au-service-des-besoins/chapitre2'; LV_ECO3=LV+'une-economie-au-service-des-besoins/chapitre3'
 LV_FUT2=LV+'le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2'; LV_FUT3=LV+'le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3'
-LV_6R1=LV+'fonder-la-6e-republique/chapitre1'; LV_6R3=LV+'fonder-la-6e-republique/chapitre3'; LV_MONDE3=LV+'un-monde-ordonne/chapitre3'
-LV_BIF2=LV+'pour-une-bifurcation-ecologique-et-sociale/chapitre2'
+LV_6R1=LV+'fonder-la-6e-republique/chapitre1'; LV_MONDE3=LV+'un-monde-ordonne/chapitre3'
 PSANTE='https://melenchon2027.fr/programme/plans-thematiques/sante/'
 PBTP='https://melenchon2027.fr/programme/plans-investissement/btp-logement/'; PAUTO='https://melenchon2027.fr/programme/plans-investissement/automobile/'
 SRC_LV="La France insoumise, « L'Avenir en commun », programme publié le 6/11/2026"
@@ -2036,7 +2034,6 @@ k=M('retailleau','menages')['claude']
 k['inputs'].append({"label":"Gain annoncé","value":"« La moitié revient directement aux salariés, soit environ 500 euros nets par an au salaire médian »","source":"Site de Bruno Retailleau, « Rendre 30 milliards d'euros aux salariés et aux entreprises » (mise à jour du 24/09/2026)","url":RET500})
 # Lisnard : promesse du 3/11, sans gain calculé (baisse des cotisations non chiffrée)
 CAP0411='https://www.capital.fr/votre-carriere/vous-gagnez-2-200-euros-net-david-lisnard-vous-promet-jusqua-400-euros-de-plus-par-mois-1531546'
-NE0411='https://www.unenouvelleenergie.fr/toc-toc-on-arrive-david-lisnard-annonce-plus-de-100-000-adherents-a-nouvelle-energie-sur-bfmtv/'
 sl=C['lisnard']['sim']; a0="Baisse des cotisations : 250 à 400 € net par mois promis selon les interventions ; au-delà de la baisse de CSG, aucun paramètre publié : non calculé ici."; assert sl['tous'].count(a0)==1
 sl['tous']=[x.replace(a0,"Baisse des cotisations : « entre 200 et 400 euros par mois » nets de plus pour un salaire médian de 2 200 € net (BFMTV, 3/11/2026), 250 à 400 € selon d'autres interventions ; au-delà de la baisse de CSG, aucun paramètre publié : non calculé ici.") for x in sl['tous']]
 k=M('lisnard','cotisations')['claude']
@@ -2213,7 +2210,6 @@ sl['retraites_actuels']=sl['retraites_actuels'].replace(a0,"impôt en hausse pou
 C['melenchon']['sim']['chomage_duree']={"mois":round(18/0.75),"avant":55,"note":"baisse de 25 % de la durée décidée en 2023 annulée (18 mois ÷ 0,75)"}
 C['melenchon']['sim']['carence_note']="Arrêts maladie payés à 100 % et fin des jours de carence (programme du 6/11/2026) : gain seulement en cas d'arrêt, coût non publié, non calculé ici."
 # (8) notes sans montant, même forme pour tous, pour les mesures comptées que le simulateur ne sait pas calculer
-SP_FR='https://www.service-public.gouv.fr/particuliers/actualites/A17166'
 sm=C['melenchon']['sim']
 sm['tous'].append("« 100 % Sécu » : soins prescrits remboursés à 100 % et mutuelle remplacée par la Sécurité sociale, financée par une cotisation dont le taux n'est pas publié : gain ou perte selon votre mutuelle, non calculé ici ; franchises médicales et participations forfaitaires supprimées (jusqu'à 140 € par an et par personne, 70 € pour chacune depuis le 1/10/2026).")
 sm['logement']=(sm.get('logement') or [])+[{"when":["credit","proprio"],"t":"Aides à l'isolation des logements et au remplacement des chaudières au fioul et au gaz (plan d'investissement publié) : montant par ménage non publié, non calculé ici."}]
@@ -2373,7 +2369,6 @@ MISS_ADD('melenchon',"service public de la petite enfance : 500 000 places d'acc
 MT22G='https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/assurer-la-gratuite-de-leducation-publique-et-du-materiel-scolaire/'
 LCP0109='https://lcp.fr/actualites/50-milliards-pour-renover-les-ecoles-salaires-en-hausse-de-20-le-plan-de-lfi-pour-l'
 m=M('melenchon','cantine'); k=m['claude']; assert (k['central'],k['low'],k['high'])==(-3.9,-4.65,-3.6) and m['verdict']=='sous_conditions'
-CIT_GRAT="Assurer la gratuité réelle de l’éducation publique, y compris de la cantine, du transport, des activités périscolaires, des manuels et des fournitures"
 m.update(title="Gratuité réelle de l'école",proposal="Gratuité de l'éducation publique : cantine, transport scolaire, activités périscolaires, manuels et fournitures.",
          claimed="« Une dizaine de milliards » (groupe LFI, 1/09/2026, cantine comprise) ; cantine : 3,6 Md€ (note LFI du 14/10/2026)",claimed_md=-10.0,
          obstacle="Par la loi de finances ; cantine, transport scolaire et périscolaire organisés par les collectivités (communes, départements, régions) : mise en œuvre avec elles ; financement non précisé dans la mesure.")
@@ -2520,7 +2515,6 @@ srt['ria']={"sans":300,"activite":550,"taux":0.3,"fin":1833,
 srt['minima_sociaux']="RSA, prime d'activité et ASS remplacés par le revenu d'incitation à l'activité : 300 € sans activité, 550 € avec 15 h de formation ou de recherche d'emploi, 550 € moins 30 % du salaire en emploi (nul à 1 833 €) ; total des aides non contributives plafonné à 70 % du SMIC net par adulte, hors handicap, dépendance et vieillesse."
 m=M('retailleau','travail'); m['claude'].setdefault('inputs',[]).append({"label":"Barème du revenu d'incitation à l'activité","value":"« Sans activité ni revenu : 300 euros par mois, complétés par 250 euros dès quinze heures de formation ou de recherche d'emploi. Dès la reprise d'un emploi, l'allocation devient un complément diminué de 30 % du salaire. […] L'allocation s'annule au-delà de 1 833 euros de revenus d'activité mensuels. »","source":"avecretailleau.fr, mesure 03.03 (11/09/2026)","url":RIA})
 # (c) plafond de 70 % du SMIC : handicap, dépendance et vieillesse exclus (site) : l'AAH n'est pas concernée ; coquille de l'exemple (1 865 €)
-PLAF70='https://www.avecretailleau.fr/projet/mesure/plafonner-les-aides-sociales-a-70-du-smic'
 srt['aah_nc']="Total des aides non contributives plafonné à 70 % du SMIC net « hors handicap, dépendance et vieillesse » (site du candidat) : l'AAH n'est pas concernée."
 srt['plafond_aides']['famille']=_nb(srt['plafond_aides']['famille']); a0="de 2 375 à 1 685 €"; assert srt['plafond_aides']['famille'].count(a0)==1; srt['plafond_aides']['famille']=srt['plafond_aides']['famille'].replace(a0,"de 2 375 à 1 865 €")
 # (d) intérêts d'emprunt : réduction d'impôt de 50 % (1 enfant mineur), 75 % (2), 100 % (3 et plus) des intérêts de la résidence principale, plafonnée à
@@ -3360,13 +3354,10 @@ LFG = 'https://www.lefigaro.fr/elections/presidentielles/en-direct-presidentiell
 LFG_S = "Le Figaro, direct de la présentation de la réforme des retraites du RN (17/11/2026)"
 BFR = 'https://www.bfmtv.com/economie/patrimoine/retraite/direct-age-de-depart-a-62-ou-60-ans-capitalisation-le-rassemblement-national-devoile-son-projet-de-reforme-pour-reparer-le-systeme-de-retraites_LN-202611170426.html'
 BFR_S = "BFMTV, direct de la présentation de la réforme des retraites du RN (17/11/2026)"
-LPR = 'https://www.leparisien.fr/elections/presidentielle/direct-presidentielle-2027-suivez-la-presentation-de-la-reforme-des-retraites-du-rassemblement-national-17-11-2026-PEYTNR2FCRAFRHF3CUWW6R4Q4I.php'
-LPR_S = "Le Parisien, direct de la présentation de la réforme des retraites du RN (17/11/2026)"
 TFR = 'https://www.tf1info.fr/politique/elections/presidentielle/presidentielle-2027-60-a-62-ans-capitalisation-marine-le-pen-devoile-son-projet-de-reforme-des-retraites-2476352.html'
 TFR_S = "TF1 Info, réforme des retraites de M. Le Pen (17/11/2026)"
 LPV = 'https://www.laprovence.com/article/elections/4511042206382814/presidentielle-2027-lage-de-depart-a-la-retraite-sera-compris-entre-60-et-62-ans-promet-marine-le-pen'
 LPV_S = "La Provence, réforme des retraites de M. Le Pen (17/11/2026)"
-IFRAP_RET = 'https://www.ifrap.org/retraite/retraites-et-si-lon-arretait-de-mentir-aux-francais'
 m = M('le-pen', 'retraites'); k = m['claude']
 assert (k['central'], k['low'], k['high'], m['verdict']) == (-15.8, -38.2, -12.2, 'faisable'), (k['central'], k['low'], k['high'], m['verdict'])
 assert not any(x['id'] in ('capitalisation', 'formation', 'action_logement') for x in C['le-pen']['measures'])
@@ -3548,9 +3539,6 @@ MISS('le-pen', _m85, "8,5 Md€ d'économies en 2032 selon le camp : plancher 5,
 #       suspendu pour les délinquants condamnés et 30 % d'allocataires du RSA en moins : non comptés (économie sans chiffrage indépendant ni
 #       paramètre suffisant), Vie quotidienne selon le plafond (non affichés, S106) ; livret derrière un formulaire, non téléchargé : registre.
 PHCP = 'https://www.edouardphilippe.fr/programme/comptes-publics'; PHCP_S = "Site de campagne d'Édouard Philippe, programme « Finances publiques » (18/11/2026)"
-FIPH18 = 'https://www.franceinfo.fr/politique/edouard-philippe/priorite-donnee-a-l-ecole-retablissement-des-comptes-publics-edouard-philippe-met-en-lumiere-plusieurs-mesures-de-son-programme-presidentiel_8287970.html'
-FIPH18_S = "franceinfo, présentation du programme d'É. Philippe (18/11/2026)"
-SEN126 = 'https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/NP/NP_CCE_PLF_2027.pdf'
 CIT_RO = "Ramener le déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, soit près de 150 milliards d’économies."
 CIT_AG = "Édouard Philippe veut fusionner, supprimer ou privatiser une trentaine d’agences et d’opérateurs de l’État qui font doublon, avec par exemple la privatisation de France Travail et la suppression du CESE."
 m = M('philippe', 'regle_or'); assert m['verdict'] == 'bloque' and m['claimed'] == "Déficit de 2 % du PIB en fin de quinquennat"
@@ -3599,7 +3587,6 @@ m['estimates'].append({"source": GEX_S, "year": 2026, "value": "« pour un âge 
 #     7 % par année manquante » : l'écrit prime, fiche et simulateur inchangés (registre) ; « deux mois de facture électrique en moins » par
 #     l'arrêt des subventions aux renouvelables : sans montant ni calcul publié, non compté (simulateur : note ; liste) ; conseil juridique dans
 #     les centres de rétention confié à l'OFII : Vie quotidienne (life.py).
-SRR = 'https://www.sudradio.fr/sud-radio/bruno-retailleau-la-primaire-naura-pas-lieu-si-on-inclut-eric-zemmour'
 k = M('retailleau', 'retraites')['claude']
 k['note'] += " Sud Radio (18/11/2026) : départ à 63 ans « avec une décote de -7 % » à l'oral ; les fiches presse écrites du camp (12/10/2026) disent « une décote de 7 % par année manquante » : l'écrit prime, 7 % par an retenus."
 srt = C['retailleau']['sim']; srt['tous'] = (srt.get('tous') or []) + ["Électricité : « deux mois de facture électrique en moins » par an annoncés (Sud Radio, 18/11/2026), par l'arrêt des subventions aux énergies renouvelables : montant et calcul non publiés, non calculé ici."]
@@ -3772,7 +3759,6 @@ MISS_ADD('attal', "« année blanche » des dépenses de l'État la première an
 #       de répit par an pour les proches aidants les plus mobilisés, 100 000 logements adaptés d'ici 2035 : coûts non publiés, aucune base
 #       officielle ouverte des allocataires qui reprennent un emploi : listés non comptés.
 RLSP = 'https://www.edouardphilippe.fr/programme/logement'; RLSP_S = "Site de campagne d'Édouard Philippe, programme « Logement » (mis à jour le 20/11/2026)"
-HANP = 'https://www.edouardphilippe.fr/programme/handicap'
 PAP26 = 'https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1087954/file/PAP2026_BG_Cohesion_territoires_VA.pdf'
 BDT = 'https://www.banquedesterritoires.fr/face-au-senat-vincent-jeanbrun-tente-de-defendre-un-budget-de-responsabilite-pour-le-logement'
 SEN26L = 'https://www.senat.fr/rap/l25-139-35-1/l25-139-35-11.pdf'
@@ -4000,7 +3986,6 @@ m['estimates'].append({"source": "J.-P. Delsol (IREF), Contrepoints (22/11/2026)
 k['note'] += (" J.-P. Delsol (IREF, Contrepoints, 22/11/2026) : 23 à 33 Md€ par an en 2028 pour un départ à 60 ans de trois générations, cotisations "
               "non perçues comprises : champ et année différents de la fiche, non retenu dans la médiane.")
 # (4) Philippe : pages Outre-mer, IA, Protection de l'enfance (18/11)
-MAYO = 'https://solidarites.gouv.fr/mise-en-oeuvre-de-la-convergence-sociale-mayotte'
 MISS_ADD('philippe', "SMIC et retraites de Mayotte alignés sur l'Hexagone « de façon maîtrisée et financée » (page « Outre-mer », 18/11/2026 : sans échéance ; "
          "la loi du 11 août 2025 de programmation pour la refondation de Mayotte prévoit déjà l'alignement du SMIC d'ici à 2031, ministère des Solidarités : "
          "écart avec le droit en vigueur non publié), deuxième hôpital à Combani, nouvelle piste d'aéroport sur Grande-Terre, financement de l'eau de "
@@ -6779,7 +6764,6 @@ assert D['asof'] == '1er janvier 2027'
 D['asof'] = '2 janvier 2027'
 B90 = 'https://web.archive.org/web/20270101231335/https://www.budget2027.fr/'
 B90_S = 'budget2027.fr, plan de Sarah Knafo (version de décembre 2026, copie archivée le 2/01/2027)'
-RQ90 = 'https://www.parti-reconquete.fr/'
 REPRISE90 = {'label': 'Reprise du plan par le candidat', 'value': "Carnet de campagne, colonne « Éric Zemmour » : « 280 Md€ détaillés ligne par ligne » (p. 8) ; site de son parti, rubrique « Nos sites » : « Budget 2027 ». Message du candidat (19/12/2026) : « D’ici la fin du quinquennat, je baisserai les dépenses publiques de 280 milliards par an ».",
              'source': Z89_S + ' ; parti-reconquete.fr ; compte Telegram du candidat', 'url': Z89}
 # Même test que pour le contre-budget du RN ou les notes de LFI : un document publié par la campagne ou le parti comme le sien vaut pour le candidat.
