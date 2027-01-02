@@ -7211,6 +7211,58 @@ for extrait in ('taxe Gafam 3,9, ', "plan d'urgence du groupe LFI pour l'éducat
                 'suppression de la décote des pensions, ', ' et sixième semaine de congés payés', 'majoration des allocations familiales rétablie à 14 ans, ', 'garantie universelle des loyers (coût non publié), '):
     MISS('melenchon', extrait, '')
 
+# --- review 92 : baisses de prélèvements et contreparties non identifiées, même règle pour les 8 (2/01/2027) ; S493
+# Une baisse compte à son montant publié ; la contrepartie compte seulement si elle est identifiée, sinon elle est en borne haute.
+k = _val91('philippe', 'production', (0, -26.0, 0), -36.8, -38.0, 0)
+k['formula'] = ("50 Md€ d'impôts de production en moins, moins la CVAE, déjà supprimée par la loi (4,0) = 46 Md€, nets de l'impôt sur les sociétés récupéré "
+                "(20 %, règle commune) : −36,8 Md€. Aides retirées : liste non publiée, non comptées. Borne basse : impôt récupéré à 17,5 % (−38,0) ; "
+                "borne haute : échange équilibré, comme annoncé (0).")
+k['inputs'].append(_src91('Impôts visés', 'CVAE, C3S et CFE citées parmi les impôts de production « dans le viseur d’Horizons »', 'Public Sénat',
+                          'https://www.publicsenat.fr/actualites/economie/entreprises-un-deal-a-250-milliards-deuros-sur-un-quinquennat-que-represente-la-proposition-dedouard-philippe'))
+k['note'] = ("Une contrepartie n'est comptée que si elle est identifiée (mesures nommées, taux ou liste publiés) : même règle pour Glucksmann, Lisnard, Zemmour et "
+             "Retailleau. Si la liste des aides supprimées est publiée, leur montant s'ajoute.")
+
+k = _val91('zemmour', 'ir_is', (-2.9, -30.9, 0), -30.9, -32.3, -2.9)
+k['formula'] = ("Impôt sur le revenu : 4 × 6,4 ≈ 25,6 Md€ (effet par point de l'IPP appliqué en sens inverse). Impôt sur les sociétés : même base que pour Lisnard, "
+                "médiane de 3 × 1,3 et de 56,2 × 3/25 ≈ 5,3 Md€. Total : −30,9 Md€. Niches supprimées (28 Md€ annoncés) : liste non publiée, non comptées. "
+                "Borne basse : impôt sur les sociétés au rendement moyen (−25,6 − 6,7 = −32,3) ; borne haute : 28 Md€ de niches supprimées, comme annoncé (−2,9).")
+k['note'] = ("Une contrepartie n'est comptée que si elle est identifiée : même règle pour Glucksmann, Lisnard, Philippe et Retailleau. Le plan repris par le candidat "
+             "inscrit 28 Md€ de niches fiscales pour 2032, sans les nommer.")
+
+k = _val91('glucksmann', 'heritages', (-21.4, -24.0, -18.2), -21.4, -24.0, -6.4)
+_r61('glucksmann', 'heritages', 'formula', [(
+    "Bornes : sans impôt récupéré (−24,0) et hors salaires sous 1 300 €, sur 93,671 Md€ avec 17,1 % récupérés (−18,2).",
+    "Borne basse : sans impôt récupéré (−24,0) ; borne haute : 15 Md€ de recette sur les héritages, comme annoncé (−21,4 + 15 = −6,4).")])
+
+# Lisnard : 60 % des économies en baisses de cotisations, 20 % en baisse des impôts de production ; 80 Md€ la première année, 200 en fin de mandat.
+partage92 = _src91('Partage des économies', '« 60 % rendus aux actifs en pouvoir d’achat net, soit 120 milliards, 20 % en baisse des impôts de production, soit 40 milliards, à commencer par la suppression de la C3S »',
+                   'unenouvelleenergie.fr, « Que ferait David Lisnard des 200 milliards d’économies annoncés ? » (mise à jour du 27/11/2026)',
+                   'https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/')
+k = _val91('lisnard', 'cotisations', (0, 0, 0), -42.7, -74.8, -10.7)
+k.pop('exclude'); k.pop('nc', None)
+k['formula'] = ("60 % des économies rendus en baisses de cotisations : 48 Md€ la première année, 120 Md€ en fin de mandat, soit 84 Md€ en 2030 (70 % de 120). "
+                "Moins la baisse de CSG déjà chiffrée dans sa fiche (36,0) = 48 Md€, nets de l'impôt sur le revenu récupéré (11,0 %) : −42,7 Md€. "
+                "Borne basse : montant de fin de mandat, (120 − 36) × 0,89 = −74,8 ; borne haute : montant de la première année, (48 − 36) × 0,89 = −10,7.")
+_r61('lisnard', 'cotisations', 'note', [(
+    "Non compté dans le total pour éviter un double compte (comme la fiche « Économies ») : chaque instrument publié est chiffré dans sa propre fiche. "
+    "Le gain promis (200 à 400 € net par mois pour 2 200 € net) suppose les 200 Md€ d'économies réalisés. Si le reste était paramétré, une baisse de cotisations salariales ou de CSG déductible "
+    "serait comptée nette de l'impôt sur le revenu récupéré (règle commune des prélèvements déductibles du revenu imposable).",
+    "Compté en plus de la baisse de CSG, sans double compte. Les 200 Md€ d'économies qui doivent la financer ne sont comptés que pour les mesures identifiées, chacune dans sa fiche : même règle pour "
+    "Glucksmann, Philippe, Zemmour et Retailleau. Part salariale supposée, le candidat parlant de salaire net.")])
+k['inputs'].append(partage92)
+k = _val91('lisnard', 'impots', (-4.5, -4.7, -4.5), -20.2, -31.0, -4.5)
+M('lisnard', 'impots')['title'] = "Baisse des impôts de production"
+k['formula'] = ("20 % des économies rendus en baisse des impôts de production : 40 Md€ en fin de mandat, soit 28 Md€ en 2030 (70 %), C3S comprise. Moins la CVAE, déjà supprimée "
+                "par la loi (4,0) = 24 Md€, nets de l'impôt sur les sociétés récupéré au taux du programme (20 % × 20/25 = 16 %) : −20,2 Md€. "
+                "Borne basse : montant de fin de mandat, impôt récupéré à 14 %, (40 − 4) × 0,86 = −31,0 ; borne haute : C3S seule, 5,34 × 0,84 = −4,5.")
+_r61('lisnard', 'impots', 'note', [("Les 40 Md€ annoncés ne sont identifiés qu'à hauteur de C3S et CVAE.",
+    "Seules la C3S et la CVAE sont nommées ; le reste de la baisse compte au montant publié, comme les enveloppes des autres candidats.")])
+k['inputs'].append(partage92)
+_r61('lisnard', 'foncier', 'note', [("Indicatif :", "Un impôt en remplace un autre : sans taux publié, la réforme entière reste non chiffrable. Indicatif :")])
+# Attal : 20 Md€ connus par une seule reprise de presse qui ne le cite pas (règle « à confirmer ») ; l'absence de liste ne suffirait plus à l'écarter.
+M('attal', 'production')['claude']['formula'] = ("Non chiffrable : les 20 Md€ de baisse ne sont connus que par une reprise de presse qui ne cite pas le candidat, et aucune série officielle disponible "
+    "ne rapporte ces impôts à la valeur ajoutée entreprise par entreprise. Impôts plafonnés et place de la CVAE non publiés.")
+
 # --- quiz : texte en langage courant, appliqué après toutes les corrections (mesures ajoutées comprises)
 for c0 in D['candidates']:
     for m in c0['measures']:
@@ -7263,7 +7315,7 @@ for c0 in D['candidates']:
 # paramètre non publié ou l'identification d'économies. Contrôle à la fin de ce bloc.
 P={'le-pen':("Promet 140 Md€ d'économies nettes d'ici 2032, 30 Md€ de baisses d'impôts, la retraite entre 60 et 62 ans et la TVA à 5,5 % sur l'énergie.","la révision de la Constitution, pour la priorité nationale, le prêt réservé aux jeunes ménages français et la règle d'or."),
 'melenchon':("Promet la retraite à 60 ans, un SMIC à 1 700 € net et 106 Md€ de recettes nouvelles, surtout sur les hauts patrimoines.","la modification des traités européens à l'unanimité des 27, pour l'annulation de la dette, et la révision de la Constitution, pour la VIe République."),
-'philippe':("Promet la retraite à 65 ans, un départ sur trois non remplacé dans la fonction publique, une allocation familiale dès le premier enfant et zéro impôt pour les jeunes parents.","la révision de la Constitution, pour le moratoire sur le regroupement familial et la règle d'or."),
+'philippe':("Promet la retraite à 65 ans, un départ sur trois non remplacé dans la fonction publique, 50 Md€ d'impôts de production en moins contre autant d'aides aux entreprises, une allocation familiale dès le premier enfant et zéro impôt pour les jeunes parents.","la révision de la Constitution, pour le moratoire sur le regroupement familial et la règle d'or."),
 'glucksmann':("Promet le retour à 62 ans, un SMIC à 1 700 € net, 200 Md€ d'investissement public écologique sur le quinquennat et une taxe sur les très gros héritages pour baisser la CSG sur les salaires.","l'accord des autres pays européens, pour la saisie des avoirs russes, et le risque de censure, pour la CSG progressive."),
 'retailleau':("Promet 197 Md€ d'économies par an en 2032, 51 Md€ de baisses d'impôts, un âge minimal de 63 ans et un référendum sur l'immigration.","la révision de la Constitution, pour le référendum sur l'immigration, les aides réservées après cinq ans, les peines planchers et la règle d'or."),
 'attal':("Promet la suppression de la CSG sur les salaires, jusqu'à 270 € nets par mois, la fin de l'âge légal de départ, 100 000 postes publics en moins, le gel des prestations en 2028 et l'équilibre budgétaire en 2037.","la révision de la Constitution, pour la règle d'or, les quotas d'immigration et les États-Unis d'Europe, qui demandent aussi un nouveau traité européen."),

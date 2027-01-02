@@ -11,11 +11,11 @@ Données à jour au 2 janvier 2027 : 8 candidats, 212 mesures.
 | --- | --- | --- | --- | --- |
 | Marine Le Pen | RN | 32 | −112,5 | −141,1 à −93,5 |
 | Jean-Luc Mélenchon | LFI | 38 | −271,0 | −300,3 à −226,4 |
-| David Lisnard | Nouvelle Énergie | 16 | −80,5 | −93,9 à −73,5 |
-| Raphaël Glucksmann | PS-Place publique | 9 | −97,6 | −121,9 à −77,5 |
-| Édouard Philippe | Horizons | 12 | −1,7 | −27,9 à +1,7 |
+| David Lisnard | Nouvelle Énergie | 17 | −138,9 | −176,3 à −103,8 |
+| Raphaël Glucksmann | PS-Place publique | 9 | −97,6 | −119,8 à −71,7 |
+| Édouard Philippe | Horizons | 12 | −38,5 | −42,4 à −1,3 |
 | Gabriel Attal | Renaissance | 11 | −72,9 | −84,5 à −68,4 |
-| Éric Zemmour | Reconquête | 25 | −131,6 | −162,9 à −102,1 |
+| Éric Zemmour | Reconquête | 25 | −159,6 | −173,4 à −112,7 |
 | Bruno Retailleau | LR | 24 | −27,6 | −35,1 à −15,1 |
 <!-- totaux:fin -->
 
